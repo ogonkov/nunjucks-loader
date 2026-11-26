@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import {describe, expect, jest, test} from '@jest/globals';
+import {afterEach, describe, expect, jest, test} from '@jest/globals';
 
 
 import compiler from './compiler.js';
@@ -14,6 +14,10 @@ const registry = createTestRegistry(path.resolve(import.meta.dirname, '..'));
 const loaderBaseOptions = {
     esModule: __USE_ES__
 };
+
+afterEach(() => {
+    jest.useRealTimers();
+});
 
 describe('Simple compilation', function() {
     test('should compile single files', async function() {
@@ -174,7 +178,6 @@ describe('Advanced compilation', function() {
 
             await expect(asyncRender).resolves.toMatchSnapshot();
 
-            jest.useRealTimers();
         });
     });
 
@@ -210,7 +213,6 @@ describe('Advanced compilation', function() {
 
             expect(result).toMatchSnapshot();
 
-            jest.useRealTimers();
         });
     });
 });
