@@ -1,7 +1,7 @@
-import {randomUUID} from 'crypto';
 import path from 'path';
 
-import webpack, {type Stats} from 'webpack';
+import {createFsFromVolume, Volume} from 'memfs';
+import webpack, {type OutputFileSystem, type Stats} from 'webpack';
 
 import {createTestRegistry} from './registry.js';
 import type {CompilerOptions} from './types.js';
@@ -15,11 +15,13 @@ export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
         throw new Error(`Unknown test case: ${fixture}`);
     }
 
-    const bundleName = randomUUID();
+    const outputFileSystem = createFsFromVolume(new Volume());
+    const bundlePath = path.join(import.meta.dirname, 'bundles/bundle.cjs');
 
-    const {promise, resolve, reject} = Promise.withResolvers<{bundleName: string; stats: Stats}>();
+    const {promise, resolve, reject} = Promise.withResolvers<{outputFileSystem: typeof outputFileSystem; bundlePath: string; stats: Stats}>();
 
     webpack({
+        plugins: [compiler => { compiler.outputFileSystem = outputFileSystem as unknown as OutputFileSystem; }],
         mode: 'development',
         devtool: false,
         target: 'node',
@@ -28,7 +30,7 @@ export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
         output: {
             libraryTarget: 'commonjs2',
             path: path.join(import.meta.dirname, 'bundles'),
-            filename: `${bundleName}.cjs`,
+            filename: path.basename(bundlePath),
             assetModuleFilename: 'bundles/[path][name][ext]'
         },
         module: {
@@ -57,7 +59,8 @@ export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
         }
 
         resolve({
-            bundleName,
+            outputFileSystem,
+            bundlePath,
             stats
         });
     });

@@ -6,7 +6,7 @@ import globals from 'globals';
 
 export default [
     {
-        ignores: ['lib/**', 'public/**', 'index.js', 'test/.coverage/**', 'test/bundles/**', 'test/integration/consumers/*/dist/**', 'test/integration/consumers/*/tests/**', 'test/integration/consumers/*/test/**']
+        ignores: ['lib/**', 'public/**', 'index.js', 'test/.coverage/**', 'test/integration/consumers/*/dist/**', 'test/integration/consumers/*/tests/**', 'test/integration/consumers/*/test/**']
     },
     js.configs.recommended,
     importPlugin.flatConfigs.recommended,

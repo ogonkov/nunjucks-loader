@@ -16,7 +16,6 @@
     "lint": "eslint .",
     "pretest": "node contrib/clean-build.js test/.coverage && npm run lint",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
-    "posttest": "node contrib/clean-build.js test/bundles",
     "preversion": "./contrib/good-to-go.sh && npm test",
     "postversion": "git push && git push --tags",
     "prepack": "npm run build",
@@ -58,6 +57,7 @@
     "eslint-plugin-import": "^2.32.0",
     "globals": "^17.13.0",
     "jest": "^30.5.2",
+    "memfs": "^4.80.1",
     "nunjucks": "^3.2.4",
     "typescript": "^6.0.3",
     "webpack": "^5.111.1"
