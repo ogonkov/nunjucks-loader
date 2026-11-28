@@ -2,7 +2,7 @@ import path from 'path';
 
 import {ImportLiteral} from './ImportLiteral';
 import {ImportSymbol} from './ImportSymbol';
-import {ImportWrapper} from './ImportWrapper';
+import type {ImportWrapper} from './ImportWrapper';
 import {normalizeTrailingSlash} from './normalize-trailing-slash';
 import type {ImportLiteralOrSymbol} from './types';
 

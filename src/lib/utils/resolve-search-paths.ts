@@ -1,6 +1,6 @@
 import path from 'path';
 
-import {ImportWrapper} from '../import-wrapper/ImportWrapper';
+import type {ImportWrapper} from '../import-wrapper/ImportWrapper';
 import {resolve} from '../import-wrapper/resolve';
 
 

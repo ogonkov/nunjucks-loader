@@ -23,6 +23,7 @@ export default [
             sourceType: 'module'
         },
         rules: {
+            'import/no-duplicates': ['error', {'prefer-inline': true}],
             quotes: [
                 'error',
                 'single',
@@ -52,7 +53,16 @@ export default [
         files: ['src/public/**/*.ts'],
         ignores: ['src/public/**/*.spec.ts'],
         languageOptions: {globals: globals.browser},
-        rules: {'import/no-nodejs-modules': 'error'}
+        rules: {
+            'import/no-nodejs-modules': 'error',
+            '@typescript-eslint/no-restricted-imports': ['error', {
+                paths: [{
+                    name: 'nunjucks',
+                    allowTypeImports: true,
+                    message: 'Use nunjucks/browser/nunjucks-slim for browser runtime imports.'
+                }]
+            }]
+        }
     },
     {
         files: ['**/*.ts'],
@@ -61,6 +71,12 @@ export default [
         rules: {
             'no-unused-vars': 'off',
             '@typescript-eslint/no-unused-vars': 'error',
+            '@typescript-eslint/no-import-type-side-effects': 'error',
+            '@typescript-eslint/consistent-type-imports': ['error', {
+                prefer: 'type-imports',
+                fixStyle: 'inline-type-imports',
+                disallowTypeAnnotations: false
+            }],
             '@typescript-eslint/no-non-null-assertion': 'error',
             'no-undef': 'off',
             'no-dupe-class-members': 'off',

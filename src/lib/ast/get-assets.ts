@@ -1,4 +1,4 @@
-import nunjucks, {NodeType} from 'nunjucks';
+import nunjucks, {type NodeType} from 'nunjucks';
 
 import {StaticExtension} from '../../public/static-extension/StaticExtension';
 import {ERROR_MODULE_NOT_FOUND} from '../constants';

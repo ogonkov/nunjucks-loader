@@ -1,4 +1,4 @@
-import nunjucks from 'nunjucks';
+import type nunjucks from 'nunjucks';
 
 /**
  * Find nodes of the requested type and extract a value from each matching node.
