@@ -13,17 +13,10 @@ This Webpack loader compiles [Nunjucks][nunjucks-github] templates.
 
 ## Install
 
-Requires Node.js 22 or later.
+Requires Node.js 22.17.0 or later.
 
 ```bash
 npm install --save-dev simple-nunjucks-loader
-```
-
-If you don't use [dynamic assets](#dynamic-assets) in your code, then you could
-save a bit on optional `glob` dependency:
-
-```bash
-npm install --no-optional --save-dev simple-nunjucks-loader
 ```
 
 ## Usage
