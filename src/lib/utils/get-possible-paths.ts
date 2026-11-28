@@ -1,4 +1,4 @@
-import {ImportWrapper} from '../import-wrapper/ImportWrapper';
+import type {ImportWrapper} from '../import-wrapper/ImportWrapper';
 
 import {resolveSearchPaths} from './resolve-search-paths';
 

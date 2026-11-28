@@ -1,7 +1,7 @@
 import fs from 'fs';
 import {promisify} from 'util';
 
-import {ImportWrapper} from '../import-wrapper/ImportWrapper';
+import type {ImportWrapper} from '../import-wrapper/ImportWrapper';
 
 import {getGlob} from './get-glob';
 

@@ -3,7 +3,7 @@ import type {LoaderContext} from 'webpack';
 import {stringifyRequest} from '../utils/stringify-request';
 
 import {ImportLiteral} from './ImportLiteral';
-import {ImportWrapper} from './ImportWrapper';
+import type {ImportWrapper} from './ImportWrapper';
 import {isSymbol} from './is-symbol';
 import {normalizeTrailingSlash} from './normalize-trailing-slash';
 import type {ImportLiteralOrSymbol} from './types';

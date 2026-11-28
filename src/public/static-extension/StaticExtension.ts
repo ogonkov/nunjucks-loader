@@ -1,4 +1,4 @@
-import {Extension, parser, nodes as NunjucksNodes} from 'nunjucks';
+import type {Extension, parser, nodes as NunjucksNodes} from 'nunjucks';
 
 import {getModule} from '../utils/get-module';
 import {getRegexMatches} from '../utils/get-regex-matches';
