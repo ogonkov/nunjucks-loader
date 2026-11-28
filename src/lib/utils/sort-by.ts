@@ -1,18 +1,12 @@
 import type {ComparisonFunction} from './types';
 
-/**
- * Compare numeric property values in ascending order.
- */
 function numericalComparison(a: number, b: number): number {
     return a - b;
 }
 
 /**
- * Create a comparator that orders objects by the selected property.
- *
- * Property values are passed to comparison in the same order as the objects.
- * A null or undefined object supplies undefined as its property value.
- * Without a custom comparison, property values are compared by subtraction.
+ * Compare objects by a property, using numeric order by default.
+ * Null or undefined objects supply undefined to the comparison.
  */
 export function sortBy<K extends PropertyKey>(attribute: K): ComparisonFunction<Record<K, number>>;
 export function sortBy<K extends PropertyKey, V>(attribute: K, comparison: ComparisonFunction<V>): ComparisonFunction<Record<K, V>>;
