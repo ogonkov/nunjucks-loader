@@ -1,4 +1,4 @@
-import type {ConfigureOptions, Extension, TokenizerOptions} from 'nunjucks';
+import type {ConfigureOptions, Extension} from 'nunjucks';
 import type {LoaderContext} from 'webpack';
 
 import type {AddonWrapper} from '../addons-wrapper/AddonWrapper';
@@ -41,4 +41,3 @@ export interface UsedDependenciesOptions {
 }
 
 export type ASTExtensions = AddonWrapper<Extension>[];
-export type ASTOptions = TokenizerOptions;
