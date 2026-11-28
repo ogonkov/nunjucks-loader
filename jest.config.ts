@@ -25,16 +25,9 @@ const config: Config = {
   // An array of glob patterns indicating a set of files for which coverage information should be collected
   collectCoverageFrom: [
     'src/**/*.ts',
-    'index.js',
-    'lib/**/*.js',
-    'public/**/*.js',
     '!**/*.{spec,test}.ts',
-    '!**/*.d.ts',
-    '!**/types.{ts,js}'
+    '!**/*.d.ts'
   ],
-
-  // Capture native ESM loader execution and map built files back to TypeScript.
-  coverageProvider: 'v8',
 
   // The directory where Jest should output its coverage files
   coverageDirectory: 'test/.coverage',
@@ -105,7 +98,7 @@ const config: Config = {
     {
       extensionsToTreatAsEsm: ['.ts'],
       transform: {},
-      moduleNameMapper: {'^(\\.{1,2}/.*)\\.js$': '$1'},
+      moduleNameMapper: {'^(.*)\\.js$': '$1'},
       displayName: 'cjs',
       testPathIgnorePatterns: ['/node_modules/', '<rootDir>/test/integration/'],
       roots: ['<rootDir>/src', '<rootDir>/test'],
@@ -116,7 +109,7 @@ const config: Config = {
     {
       extensionsToTreatAsEsm: ['.ts'],
       transform: {},
-      moduleNameMapper: {'^(\\.{1,2}/.*)\\.js$': '$1'},
+      moduleNameMapper: {'^(.*)\\.js$': '$1'},
       displayName: 'es',
       testPathIgnorePatterns: ['/node_modules/', '<rootDir>/test/integration/'],
       roots: ['<rootDir>/test'],

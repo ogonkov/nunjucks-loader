@@ -10,11 +10,11 @@
     "types"
   ],
   "scripts": {
-    "build:esm": "babel src --source-maps inline --extensions .ts --out-dir=. --copy-files --no-copy-ignored --ignore \"src/**/*.spec.ts,src/**/*.d.ts\"",
+    "build:esm": "babel src --env-name esm --extensions .ts --out-dir=. --copy-files --no-copy-ignored --ignore \"src/**/*.spec.ts,src/**/*.d.ts\"",
     "build:clean": "node contrib/clean-build.js",
     "build": "npm run build:clean && npm run build:esm",
     "lint": "eslint .",
-    "pretest": "node contrib/clean-build.js test/.coverage && npm run lint && npm run build",
+    "pretest": "node contrib/clean-build.js test/.coverage && npm run lint",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "posttest": "node contrib/clean-build.js test/bundles",
     "preversion": "./contrib/good-to-go.sh && npm test",
@@ -49,6 +49,7 @@
   "devDependencies": {
     "@babel/cli": "^8.0.6",
     "@babel/core": "^8.0.7",
+    "@babel/plugin-transform-dynamic-import": "^8.0.1",
     "@babel/preset-env": "^8.0.7",
     "@babel/preset-typescript": "^8.0.7",
     "@jest/globals": "^30.5.2",
@@ -59,6 +60,7 @@
     "@typescript-eslint/eslint-plugin": "^8.73.0",
     "@typescript-eslint/parser": "^8.73.0",
     "ajv": "^8.20.0",
+    "babel-loader": "^10.1.1",
     "babel-plugin-polyfill-corejs3": "^1.0.0",
     "eslint": "^9.39.5",
     "eslint-import-resolver-node": "^0.3.10",
