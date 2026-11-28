@@ -29,7 +29,8 @@ const config: Config = {
     'lib/**/*.js',
     'public/**/*.js',
     '!**/*.{spec,test}.ts',
-    '!**/*.d.ts'
+    '!**/*.d.ts',
+    '!**/types.{ts,js}'
   ],
 
   // Capture native ESM loader execution and map built files back to TypeScript.
