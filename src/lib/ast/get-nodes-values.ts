@@ -5,17 +5,6 @@ import type nunjucks from 'nunjucks';
  *
  * Mapping follows the order returned by findAll. All falsy mapped values are
  * discarded, including false, zero, empty strings, null, undefined, and NaN.
- *
- * @template Node
- * @template Result
- * @param {nunjucks.nodes.Root} nodes
- *     Root of the template syntax tree to search.
- * @param {Function} nodeType
- *     Constructor identifying the kind of syntax node to collect.
- * @param {function(Node): Result} getValue
- *     Extract a value from each matching syntax node.
- * @returns {Result[]}
- *     Truthy mapped values, preserving the order of their matching nodes.
  */
 export function getNodesValues<T extends nunjucks.nodes.Node<any, any>, Result>(
     nodes: nunjucks.nodes.Root,

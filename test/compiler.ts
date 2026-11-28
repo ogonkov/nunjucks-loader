@@ -1,17 +1,15 @@
 import {statsCompiler} from './stats-compiler';
-import type {T, O} from './types';
+import type {CompiledTemplate, CompilerOptions} from './types';
 
 
-export default async (fixture: string, options: O = {}): Promise<T> => {
+export default async (fixture: string, options: CompilerOptions = {}): Promise<CompiledTemplate> => {
     const {stats, bundleName} = await statsCompiler(fixture, options);
 
     if (stats.hasErrors()) {
         const [error] = stats.toJson().errors ?? [];
-        const errorCopy = new Error(error?.message) as Error & Record<string, unknown>;
+        const errorCopy = new Error(error?.message);
 
-        Object.entries(error ?? {}).forEach(([k, v]) => {
-            errorCopy[k] = v;
-        });
+        Object.assign(errorCopy, error);
 
         throw errorCopy;
     }
