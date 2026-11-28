@@ -1,19 +1,19 @@
 import fs from 'fs';
+import {glob} from 'node:fs/promises';
 import {promisify} from 'util';
 
 import type {ImportWrapper} from '../import-wrapper/ImportWrapper';
-
-import {getGlob} from './get-glob';
 
 
 const fsAccess = promisify(fs.access);
 
 async function isExists(path: ImportWrapper) {
     if (path.isDynamic()) {
-        const glob = await getGlob();
-        const files = await glob(path.toGlob(), {windowsPathsNoEscape: process.platform === 'win32'});
+        for await (const file of glob(path.toGlob())) {
+            return Boolean(file);
+        }
 
-        return files.length > 0;
+        return false;
     }
 
     try {

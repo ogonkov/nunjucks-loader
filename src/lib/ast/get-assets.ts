@@ -1,7 +1,6 @@
 import nunjucks, {type NodeType} from 'nunjucks';
 
 import {StaticExtension} from '../../public/static-extension/StaticExtension';
-import {ERROR_MODULE_NOT_FOUND} from '../constants';
 import {ImportWrapper} from '../import-wrapper/ImportWrapper';
 import {getFirstExistedPath} from '../utils/get-first-existed-path';
 import {getPossiblePaths} from '../utils/get-possible-paths';
@@ -50,20 +49,12 @@ function getNodeValue(node: nunjucks.nodes.CallExtensionAsync) {
     return value;
 }
 
-function isModuleNotFoundError(error: unknown) {
-    return error instanceof Error && 'code' in error && error.code === ERROR_MODULE_NOT_FOUND;
-}
-
 async function filterPaths([path, paths]: [ImportWrapper, ImportWrapper[]]): Promise<[ImportWrapper, ImportWrapper]> {
     try {
         const importPath = await getFirstExistedPath(paths);
         return [path, importPath];
     } catch (error) {
-        if (!isModuleNotFoundError(error)) {
-            throw new Error(`Asset "${path}" not found`, {cause: error});
-        }
-
-        throw error;
+        throw new Error(`Asset "${path}" not found`, {cause: error});
     }
 }
 

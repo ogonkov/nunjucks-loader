@@ -2,7 +2,6 @@ import path from 'path';
 
 import type {LoaderContext} from 'webpack';
 
-import {ERROR_MODULE_NOT_FOUND} from './lib/constants';
 import {doTransform} from './lib/do-transform';
 import {getLoaderOptions} from './lib/get-loader-options';
 import type {NullableLoaderOptions} from './lib/types';
@@ -30,15 +29,7 @@ export default function nunjucksLoader(this: LoaderContext<NullableLoaderOptions
         options
     }).then(function(result) {
         callback(null, result);
-    }, function(error: NodeJS.ErrnoException) {
-        if (error.code === ERROR_MODULE_NOT_FOUND &&
-            error.message.includes("'glob'")) {
-            return callback(new Error(
-                'Attempt to use dynamic assets ' +
-                'without optional "glob" dependency installed'
-            ));
-        }
-
+    }, function(error: Error) {
         callback(error);
     });
 }
