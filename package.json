@@ -10,7 +10,7 @@
     "types"
   ],
   "scripts": {
-    "build:esm": "babel src --extensions .ts --out-dir=. --copy-files --no-copy-ignored --ignore \"src/**/*.spec.ts,src/**/*.d.ts\"",
+    "build:esm": "babel src --source-maps inline --extensions .ts --out-dir=. --copy-files --no-copy-ignored --ignore \"src/**/*.spec.ts,src/**/*.d.ts\"",
     "build:clean": "node contrib/clean-build.mjs",
     "build": "npm run build:clean && npm run build:esm",
     "lint": "eslint .",
