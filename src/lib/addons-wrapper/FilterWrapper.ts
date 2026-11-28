@@ -1,5 +1,5 @@
-import {AddonWrapper} from './AddonWrapper';
-import type {FilterFunction, FilterWrapperOptions} from './types';
+import {AddonWrapper} from './AddonWrapper.js';
+import type {FilterFunction, FilterWrapperOptions} from './types.js';
 
 export class FilterWrapper extends AddonWrapper<FilterFunction> {
     constructor(options: FilterWrapperOptions) {

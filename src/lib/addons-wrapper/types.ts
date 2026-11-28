@@ -1,7 +1,7 @@
 import type {Environment} from 'nunjucks';
 import type {LoaderContext} from 'webpack';
 
-import type {AddonWrapper} from './AddonWrapper';
+import type {AddonWrapper} from './AddonWrapper.js';
 
 export interface AddonWrapperOptions {
     name: string;

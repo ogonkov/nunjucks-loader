@@ -1,9 +1,9 @@
 import type {LoaderContext} from 'webpack';
 
-import {normalizeLoaderOptions} from './normalize-loader-options';
-import schema from './schema';
-import type {LoaderCallback, NullableLoaderOptions, ResolvedLoaderOptions} from './types';
-import {hasOwnProperty} from './utils/has-own-property';
+import {normalizeLoaderOptions} from './normalize-loader-options.js';
+import schema from './schema.js';
+import type {LoaderCallback, NullableLoaderOptions, ResolvedLoaderOptions} from './types.js';
+import {hasOwnProperty} from './utils/has-own-property.js';
 
 /**
  * Validate options, remove nulls, and apply missing defaults in place.

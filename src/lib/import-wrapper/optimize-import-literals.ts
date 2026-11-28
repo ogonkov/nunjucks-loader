@@ -1,6 +1,6 @@
-import {ImportLiteral} from './ImportLiteral';
-import {getType} from './get-type';
-import type {ImportLiteralOrSymbol} from './types';
+import {ImportLiteral} from './ImportLiteral.js';
+import {getType} from './get-type.js';
+import type {ImportLiteralOrSymbol} from './types.js';
 
 /**
  * Squash literals and symbols

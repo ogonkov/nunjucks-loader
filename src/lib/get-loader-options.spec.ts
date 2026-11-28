@@ -2,9 +2,9 @@ import {expect, it, jest} from '@jest/globals';
 import Ajv from 'ajv';
 import type {LoaderContext} from 'webpack';
 
-import {getLoaderOptions} from './get-loader-options';
-import schema from './schema';
-import type {LoaderCallback, NullableLoaderOptions} from './types';
+import {getLoaderOptions} from './get-loader-options.js';
+import schema from './schema.js';
+import type {LoaderCallback, NullableLoaderOptions} from './types.js';
 
 const validate = new Ajv({allowUnionTypes: true}).compile(schema);
 

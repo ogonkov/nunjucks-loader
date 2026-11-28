@@ -1,14 +1,14 @@
 import nunjucks, {type NodeType} from 'nunjucks';
 
-import {StaticExtension} from '../../public/static-extension/StaticExtension';
-import {ImportWrapper} from '../import-wrapper/ImportWrapper';
-import {getFirstExistedPath} from '../utils/get-first-existed-path';
-import {getPossiblePaths} from '../utils/get-possible-paths';
-import {isUniqueAsset} from '../utils/is-unique-asset';
+import {StaticExtension} from '../../public/static-extension/StaticExtension.js';
+import {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
+import {getFirstExistedPath} from '../utils/get-first-existed-path.js';
+import {getPossiblePaths} from '../utils/get-possible-paths.js';
+import {isUniqueAsset} from '../utils/is-unique-asset.js';
 
-import {getAddNodeValue} from './get-add-node-value';
-import {getNodesValues} from './get-nodes-values';
-import {isLiteral} from './is-literal';
+import {getAddNodeValue} from './get-add-node-value.js';
+import {getNodesValues} from './get-nodes-values.js';
+import {isLiteral} from './is-literal.js';
 
 function isExtension(node: NodeType, ExtensionClass: Function) {
     return 'extName' in node ? (

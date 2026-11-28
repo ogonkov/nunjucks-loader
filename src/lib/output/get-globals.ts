@@ -1,4 +1,4 @@
-import type {AddonOutput} from './types';
+import type {AddonOutput} from './types.js';
 
 export function getGlobals(globals: AddonOutput[]) {
     function imports() {

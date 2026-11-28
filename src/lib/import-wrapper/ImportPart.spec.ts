@@ -1,6 +1,6 @@
 import {expect, it} from '@jest/globals';
 
-import {ImportPart} from './ImportPart';
+import {ImportPart} from './ImportPart.js';
 
 
 function getInstance(value?: unknown) {

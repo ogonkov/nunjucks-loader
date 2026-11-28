@@ -96,6 +96,9 @@ const config: Config = {
   // Run tests from one or more projects
   projects: [
     {
+      extensionsToTreatAsEsm: ['.ts'],
+      transform: {},
+      moduleNameMapper: {'^(\\.{1,2}/.*)\\.js$': '$1'},
       displayName: 'cjs',
       testPathIgnorePatterns: ['/node_modules/', '<rootDir>/test/integration/'],
       roots: ['<rootDir>/src', '<rootDir>/test'],
@@ -104,6 +107,9 @@ const config: Config = {
       }
     },
     {
+      extensionsToTreatAsEsm: ['.ts'],
+      transform: {},
+      moduleNameMapper: {'^(\\.{1,2}/.*)\\.js$': '$1'},
       displayName: 'es',
       testPathIgnorePatterns: ['/node_modules/', '<rootDir>/test/integration/'],
       roots: ['<rootDir>/test'],

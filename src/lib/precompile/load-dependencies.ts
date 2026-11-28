@@ -1,5 +1,5 @@
-import {getAddonsMeta} from './get-addons-meta';
-import type {AddonPaths, DependencyOptions} from './types';
+import {getAddonsMeta} from './get-addons-meta.js';
+import type {AddonPaths, DependencyOptions} from './types.js';
 
 /**
  * Load filters and extensions modules

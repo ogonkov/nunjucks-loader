@@ -1,4 +1,4 @@
-import type {FilterOutput} from './types';
+import type {FilterOutput} from './types.js';
 
 export function getFilters(filters: FilterOutput[]) {
     async function imports() {

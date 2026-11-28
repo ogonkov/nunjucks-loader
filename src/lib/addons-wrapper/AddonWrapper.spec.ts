@@ -3,8 +3,8 @@ import path from 'path';
 import {describe, expect, it} from '@jest/globals';
 import type {LoaderContext} from 'webpack';
 
-import {AddonWrapper} from './AddonWrapper';
-import {addonsLoader} from './addons-loader';
+import {AddonWrapper} from './AddonWrapper.js';
+import {addonsLoader} from './addons-loader.js';
 
 describe('constructor', function() {
     it('should throw with wrong name', function() {

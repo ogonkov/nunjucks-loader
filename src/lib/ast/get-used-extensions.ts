@@ -1,7 +1,7 @@
 import nunjucks from 'nunjucks';
 
-import {getUsagesOf} from './get-usages-of';
-import type {ExtensionAddon} from './types';
+import {getUsagesOf} from './get-usages-of.js';
+import type {ExtensionAddon} from './types.js';
 
 export function getUsedExtensions<T extends ExtensionAddon>(nodes: nunjucks.nodes.Root, instances: T[]) {
     return getUsagesOf(nunjucks.nodes.CallExtension, nodes)(

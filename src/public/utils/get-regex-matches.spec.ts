@@ -1,6 +1,6 @@
 import {expect, it} from '@jest/globals';
 
-import {getRegexMatches} from './get-regex-matches';
+import {getRegexMatches} from './get-regex-matches.js';
 
 it('should return matches', function() {
     const matches = getRegexMatches('foobar', /f([^b]+)b([^b]+)/g);

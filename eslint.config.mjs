@@ -59,7 +59,7 @@ export default [
                 paths: [{
                     name: 'nunjucks',
                     allowTypeImports: true,
-                    message: 'Use nunjucks/browser/nunjucks-slim for browser runtime imports.'
+                    message: 'Use nunjucks/browser/nunjucks-slim.js for browser runtime imports.'
                 }]
             }]
         }

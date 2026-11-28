@@ -1,5 +1,5 @@
-import {getPathRemover} from './get-path-remover';
-import {sortBy} from './sort-by';
+import {getPathRemover} from './get-path-remover.js';
+import {sortBy} from './sort-by.js';
 
 
 const isWindows = process.platform === 'win32';

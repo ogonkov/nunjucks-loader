@@ -1,7 +1,7 @@
 import {describe, expect, jest, test} from '@jest/globals';
 import type {ContextBlock} from 'nunjucks';
 
-import runtime from './runtime';
+import runtime from './runtime.js';
 
 describe('render', function() {
     test('should render template', async function() {

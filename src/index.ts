@@ -2,10 +2,10 @@ import path from 'path';
 
 import type {LoaderContext} from 'webpack';
 
-import {doTransform} from './lib/do-transform';
-import {getLoaderOptions} from './lib/get-loader-options';
-import type {NullableLoaderOptions} from './lib/types';
-import {getImportPath} from './lib/utils/get-import-path';
+import {doTransform} from './lib/do-transform.js';
+import {getLoaderOptions} from './lib/get-loader-options.js';
+import type {NullableLoaderOptions} from './lib/types.js';
+import {getImportPath} from './lib/utils/get-import-path.js';
 
 
 export default function nunjucksLoader(this: LoaderContext<NullableLoaderOptions>, source: string) {

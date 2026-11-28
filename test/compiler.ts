@@ -1,5 +1,5 @@
-import {statsCompiler} from './stats-compiler';
-import type {CompiledTemplate, CompilerOptions} from './types';
+import {statsCompiler} from './stats-compiler.js';
+import type {CompiledTemplate, CompilerOptions} from './types.js';
 
 
 export default async (fixture: string, options: CompilerOptions = {}): Promise<CompiledTemplate> => {
@@ -14,7 +14,7 @@ export default async (fixture: string, options: CompilerOptions = {}): Promise<C
         throw errorCopy;
     }
 
-    const module = await import(`./bundles/${bundleName}.js`);
+    const {default: module} = await import(`./bundles/${bundleName}.cjs`);
 
     return module.default || module;
 }

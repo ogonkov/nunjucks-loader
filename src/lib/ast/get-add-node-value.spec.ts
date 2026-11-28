@@ -1,7 +1,7 @@
 import {expect, it} from '@jest/globals';
 import nunjucks from 'nunjucks';
 
-import {getAddNodeValue} from './get-add-node-value';
+import {getAddNodeValue} from './get-add-node-value.js';
 
 
 it('should join add tag', function() {

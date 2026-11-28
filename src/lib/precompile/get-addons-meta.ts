@@ -1,9 +1,9 @@
 import type {Extension} from 'nunjucks';
 
-import {AddonWrapper} from '../addons-wrapper/AddonWrapper';
-import {FilterWrapper} from '../addons-wrapper/FilterWrapper';
+import {AddonWrapper} from '../addons-wrapper/AddonWrapper.js';
+import {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
 
-import type {AddonMetaOptions, AddonPaths, ExtensionMetaOptions, FilterMetaOptions, GlobalMetaOptions} from './types';
+import type {AddonMetaOptions, AddonPaths, ExtensionMetaOptions, FilterMetaOptions, GlobalMetaOptions} from './types.js';
 
 export function getAddonsMeta(addons: AddonPaths, options: FilterMetaOptions): FilterWrapper[];
 export function getAddonsMeta(addons: AddonPaths, options: ExtensionMetaOptions): AddonWrapper<Extension>[];

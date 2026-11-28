@@ -1,10 +1,10 @@
 import path from 'path';
 
-import {ImportLiteral} from './ImportLiteral';
-import {ImportSymbol} from './ImportSymbol';
-import type {ImportWrapper} from './ImportWrapper';
-import {normalizeTrailingSlash} from './normalize-trailing-slash';
-import type {ImportLiteralOrSymbol} from './types';
+import {ImportLiteral} from './ImportLiteral.js';
+import {ImportSymbol} from './ImportSymbol.js';
+import type {ImportWrapper} from './ImportWrapper.js';
+import {normalizeTrailingSlash} from './normalize-trailing-slash.js';
+import type {ImportLiteralOrSymbol} from './types.js';
 
 /**
  * Joins template import with another path

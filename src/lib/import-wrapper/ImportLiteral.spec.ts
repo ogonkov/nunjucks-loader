@@ -1,6 +1,6 @@
 import {describe, expect, it} from '@jest/globals';
 
-import {ImportLiteral} from './ImportLiteral';
+import {ImportLiteral} from './ImportLiteral.js';
 
 
 describe('toString', function() {

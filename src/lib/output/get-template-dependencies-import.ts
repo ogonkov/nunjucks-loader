@@ -1,11 +1,11 @@
 import type {LoaderContext} from 'webpack';
 
-import {IMPORTS_PREFIX, TEMPLATE_DEPENDENCIES} from '../constants';
-import {getImportStr} from '../utils/get-import-str';
-import {stringifyRequest} from '../utils/stringify-request';
-import {toVar} from '../utils/to-var';
+import {IMPORTS_PREFIX, TEMPLATE_DEPENDENCIES} from '../constants.js';
+import {getImportStr} from '../utils/get-import-str.js';
+import {stringifyRequest} from '../utils/stringify-request.js';
+import {toVar} from '../utils/to-var.js';
 
-import type {Assignments, ImportPair, ImportsAndAssignments} from './types';
+import type {Assignments, ImportPair, ImportsAndAssignments} from './types.js';
 
 
 function getAssignments(assignments: string) {

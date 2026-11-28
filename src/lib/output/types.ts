@@ -1,6 +1,6 @@
-import type {AddonWrapper} from '../addons-wrapper/AddonWrapper';
-import type {FilterWrapper} from '../addons-wrapper/FilterWrapper';
-import type {ImportWrapper} from '../import-wrapper/ImportWrapper';
+import type {AddonWrapper} from '../addons-wrapper/AddonWrapper.js';
+import type {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
+import type {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
 
 export type ImportPair = [path: ImportWrapper, importPath: ImportWrapper];
 export type AddonOutput = Pick<AddonWrapper, 'importStatement' | 'dependencyInject'>;

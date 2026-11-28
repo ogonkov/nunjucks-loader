@@ -3,13 +3,13 @@ import path from 'node:path';
 import {describe, expect, jest, test} from '@jest/globals';
 
 
-import compiler from './compiler';
-import {createTestRegistry} from './registry';
-import {statsCompiler} from './stats-compiler';
+import compiler from './compiler.js';
+import {createTestRegistry} from './registry.js';
+import {statsCompiler} from './stats-compiler.js';
 
 jest.setTimeout(30000);
 
-const registry = createTestRegistry(path.resolve(__dirname, '..'));
+const registry = createTestRegistry(path.resolve(import.meta.dirname, '..'));
 
 const loaderBaseOptions = {
     esModule: __USE_ES__

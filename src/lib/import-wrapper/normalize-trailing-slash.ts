@@ -1,6 +1,6 @@
-import {unquote} from '../utils/unquote';
+import {unquote} from '../utils/unquote.js';
 
-import type {ImportLiteral} from './ImportLiteral';
+import type {ImportLiteral} from './ImportLiteral.js';
 
 
 export function normalizeTrailingSlash(filePath: string, firstPart: string | ImportLiteral) {

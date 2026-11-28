@@ -1,13 +1,13 @@
 import type {nodes} from 'nunjucks';
 import type {LoaderContext} from 'webpack';
 
-import type {ImportWrapper} from '../import-wrapper/ImportWrapper';
-import {getFirstExistedPath} from '../utils/get-first-existed-path';
-import {getPossiblePaths} from '../utils/get-possible-paths';
-import {isUniqueTemplate} from '../utils/is-unique-template';
+import type {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
+import {getFirstExistedPath} from '../utils/get-first-existed-path.js';
+import {getPossiblePaths} from '../utils/get-possible-paths.js';
+import {isUniqueTemplate} from '../utils/is-unique-template.js';
 
-import {getDependenciesTemplates} from './get-dependencies-templates';
-import type {TemplateImport, TemplatePaths} from './types';
+import {getDependenciesTemplates} from './get-dependencies-templates.js';
+import type {TemplateImport, TemplatePaths} from './types.js';
 
 
 /**

@@ -1,13 +1,13 @@
 import type {LoaderContext} from 'webpack';
 
 
-import {getAssets} from './get-assets';
-import {getExtensions} from './get-extensions';
-import {getFilters} from './get-filters';
-import {getGlobals} from './get-globals';
-import {getRuntimeImport} from './get-runtime-import';
-import {getTemplateDependenciesImport} from './get-template-dependencies-import';
-import type {TemplateImportsOptions} from './types';
+import {getAssets} from './get-assets.js';
+import {getExtensions} from './get-extensions.js';
+import {getFilters} from './get-filters.js';
+import {getGlobals} from './get-globals.js';
+import {getRuntimeImport} from './get-runtime-import.js';
+import {getTemplateDependenciesImport} from './get-template-dependencies-import.js';
+import type {TemplateImportsOptions} from './types.js';
 
 export async function getTemplateImports(loader: LoaderContext<unknown>, esModule: boolean, {
     assets,

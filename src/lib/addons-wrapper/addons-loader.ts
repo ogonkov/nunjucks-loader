@@ -1,5 +1,5 @@
-import type {AddonWrapper} from './AddonWrapper';
-import type {LoadedAddon} from './types';
+import type {AddonWrapper} from './AddonWrapper.js';
+import type {LoadedAddon} from './types.js';
 
 /**
  * Await addon instances and return their wrappers in input order.

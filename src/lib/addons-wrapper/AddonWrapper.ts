@@ -1,13 +1,13 @@
 import type {LoaderContext} from 'webpack';
 
-import {getModule} from '../../public/utils/get-module';
-import {IMPORTS_PREFIX, TEMPLATE_DEPENDENCIES} from '../constants';
-import {getModuleOutput} from '../output/get-module-output';
-import {getImportStr} from '../utils/get-import-str';
-import {stringifyRequest} from '../utils/stringify-request';
-import {toVar} from '../utils/to-var';
+import {getModule} from '../../public/utils/get-module.js';
+import {IMPORTS_PREFIX, TEMPLATE_DEPENDENCIES} from '../constants.js';
+import {getModuleOutput} from '../output/get-module-output.js';
+import {getImportStr} from '../utils/get-import-str.js';
+import {stringifyRequest} from '../utils/stringify-request.js';
+import {toVar} from '../utils/to-var.js';
 
-import type {AddonWrapperOptions} from './types';
+import type {AddonWrapperOptions} from './types.js';
 
 
 export class AddonWrapper<T = unknown> {

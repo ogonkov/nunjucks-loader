@@ -1,6 +1,6 @@
 import type {PrecompiledTemplate} from 'nunjucks';
 
-import {TEMPLATE_DEPENDENCIES} from '../constants';
+import {TEMPLATE_DEPENDENCIES} from '../constants.js';
 
 
 export function localVarWrapper(templates: PrecompiledTemplate[]) {

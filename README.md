@@ -273,7 +273,7 @@ module.exports = {
                     loader: 'simple-nunjucks-loader',
                     options: {
                         extensions: {
-                            CustomExtension: path.join(__dirname, 'extension.js')
+                            CustomExtension: path.join(__dirname, 'extension.mjs')
                         }
                     }
                 }]
@@ -283,19 +283,21 @@ module.exports = {
 };
 ```
 
-> :boom: Using ES modules syntax for extensions
-> [is not yet possible](https://github.com/ogonkov/nunjucks-loader/issues/81)
+Extensions can use CommonJS (`module.exports = instance`) or ES modules
+(`export default instance`). For ES modules, use `.mjs` or `.js` within a
+package with `"type": "module"`. The loader's `esModule` option controls
+generated template code independently of the extension's module format.
 
-**extension.js**
+**extension.mjs**
 ```js
 // You should use slim bundle to make it work in browser
-const nunjucks = require('nunjucks/browser/nunjucks-slim');
+import nunjucks from 'nunjucks/browser/nunjucks-slim.js';
 
 // See example in docs
 // https://mozilla.github.io/nunjucks/api.html#custom-tags
 class CustomExtension {}
 
-module.exports = new CustomExtension();
+export default new CustomExtension();
 ```
 
 Loader trying to guess which extensions are really used, and keep only required
@@ -319,7 +321,7 @@ module.exports = {
                     loader: 'simple-nunjucks-loader',
                     options: {
                         filters: {
-                            filter: path.join(__dirname, 'filter.js')
+                            filter: path.join(__dirname, 'filter.mjs')
                         }
                     }
                 }]
@@ -329,15 +331,16 @@ module.exports = {
 };
 ```
 
-> :boom: Using ES modules syntax for filters
-> [is not yet possible](https://github.com/ogonkov/nunjucks-loader/issues/81)
+Filters can use CommonJS (`module.exports = filter`) or ES modules
+(`export default filter`). As with extensions, use `.mjs` or `.js` within a
+package with `"type": "module"` for ES modules.
 
-**filter.js**
+**filter.mjs**
 
 ```js
-module.exports = function filter(val, param) {
+export default function filter(val, param) {
     return `${val + param}`;
-};
+}
 ```
 
 **template.njk**
@@ -347,10 +350,10 @@ module.exports = function filter(val, param) {
 ```
 
 Nunjucks is not aware that filter is asynchronous when parse template to AST. 
-Because of that, you should mark filter as async. To do that, filter module
-should export `async` flag:
+Because of that, set the `async` property on the exported filter function
+to `true` (rather than exporting a separate named `async` flag):
 
-**async-filter.js**
+**async-filter.mjs**
 
 ```js
 function asyncFilter(val, param, callback) {
@@ -361,7 +364,7 @@ function asyncFilter(val, param, callback) {
 
 asyncFilter.async = true;
 
-module.exports = asyncFilter;
+export default asyncFilter;
 ```
 
 [nunjucks-github]:https://github.com/mozilla/nunjucks

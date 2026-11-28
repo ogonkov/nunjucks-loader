@@ -1,9 +1,9 @@
 import {describe, expect, test} from '@jest/globals';
 import {Environment} from 'nunjucks';
 
-import {StaticExtension} from './StaticExtension';
-import {ASSETS_KEY} from './contants';
-import type {AssetMeta} from './types';
+import {StaticExtension} from './StaticExtension.js';
+import {ASSETS_KEY} from './contants.js';
+import type {AssetMeta} from './types.js';
 
 function render(template: string, assets: AssetMeta[]) {
     const environment = new Environment();
