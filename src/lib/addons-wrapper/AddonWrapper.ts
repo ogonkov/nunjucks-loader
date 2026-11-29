@@ -5,6 +5,7 @@ import {IMPORTS_PREFIX, TEMPLATE_DEPENDENCIES} from '../constants.js';
 import {getModuleOutput} from '../output/get-module-output.js';
 import {getImportStr} from '../utils/get-import-str.js';
 import {stringifyRequest} from '../utils/stringify-request.js';
+import {toImportUrl} from '../utils/to-import-url.js';
 import {toVar} from '../utils/to-var.js';
 
 import type {AddonWrapperOptions} from './types.js';
@@ -53,7 +54,7 @@ export class AddonWrapper<T = unknown> {
         }
 
         return new Promise<T>((resolve, reject) => {
-            import(this.#importPath)
+            import(toImportUrl(this.#importPath))
                 .then((instance) => getModule(instance) as T)
                 .then((_instance) => {
                     this.#instance = _instance;
