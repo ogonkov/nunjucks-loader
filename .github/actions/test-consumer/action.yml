@@ -1,0 +1,35 @@
+name: Test package consumer
+description: Install the packed loader and test it with Webpack and Rspack
+inputs:
+  consumer:
+    description: Consumer directory name (cjs or esm)
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Install package in consumer
+      working-directory: test/integration/consumers/${{ inputs.consumer }}
+      shell: bash
+      run: npm install --no-save --package-lock=false --no-audit --no-fund "$GITHUB_WORKSPACE"/package-artifact/*.tgz
+
+    - name: Build consumer
+      working-directory: test/integration/consumers/${{ inputs.consumer }}
+      shell: bash
+      run: npm run build
+
+    - name: Test consumer
+      working-directory: test/integration/consumers/${{ inputs.consumer }}
+      shell: bash
+      run: npm test
+
+    - name: Build consumer with Rspack
+      working-directory: test/integration/consumers/${{ inputs.consumer }}
+      shell: bash
+      run: npm run build:rspack
+
+    - name: Test consumer with Rspack
+      working-directory: test/integration/consumers/${{ inputs.consumer }}
+      shell: bash
+      env:
+        NODE_OPTIONS: --conditions=rspack
+      run: npm test

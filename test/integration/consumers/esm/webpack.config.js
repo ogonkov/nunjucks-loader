@@ -1,3 +1,3 @@
 import createOptions from '../../webpack-options.cjs';
 
-export default createOptions;
+export default (env) => createOptions(env?.bundler);

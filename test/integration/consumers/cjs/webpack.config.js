@@ -1,3 +1,3 @@
 const createOptions = require('../../webpack-options.cjs');
 
-module.exports = createOptions;
+module.exports = (env) => createOptions(env?.bundler);

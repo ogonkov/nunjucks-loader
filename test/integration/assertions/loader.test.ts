@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import path from 'node:path';
 
 import {renders} from './loader-renders.js';
 import {describe, test} from './node-testing.js';
 import {snapshotOptions, snapshotPath} from './snapshot.js';
 import type {BuildStats} from './types.js';
+
+const {resolve} = createRequire(path.resolve('package.json'));
 
 for (const [mode, compiler] of renders) {
     const loaderBaseOptions = {
@@ -84,7 +88,7 @@ for (const [mode, compiler] of renders) {
         });
 
         test('should output warning for dynamic templates imports', async function() {
-            const stats: BuildStats = JSON.parse(await readFile('dist/stats.json', 'utf8'));
+            const stats: BuildStats = JSON.parse(await readFile(resolve('#dist/stats.json'), 'utf8'));
             const warnings = stats.children.find(child => child.name === `${mode}-warnings`)?.warnings;
 
             assert.ok(warnings?.some(warning => warning.message.includes('Skipping "test/fixtures/assets/" + name.')));
