@@ -17,7 +17,9 @@ export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
 
     const bundleName = randomUUID();
 
-    const compiler = webpack({
+    const {promise, resolve, reject} = Promise.withResolvers<{bundleName: string; stats: Stats}>();
+
+    webpack({
         mode: 'development',
         devtool: false,
         target: 'node',
@@ -48,22 +50,20 @@ export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
         resolve: {
             extensions: ['.ts', '...']
         }
-    });
+    }, function(error, stats) {
+        if (error) {
+            return reject(error);
+        }
 
-    return new Promise<{bundleName: string; stats: Stats}>(function(resolve, reject) {
-        compiler.run(function(error, stats) {
-            if (error) {
-                return reject(error);
-            }
+        if (!stats) {
+            return reject(new Error('Webpack did not return compilation stats'));
+        }
 
-            if (!stats) {
-                return reject(new Error('Webpack did not return compilation stats'));
-            }
-
-            resolve({
-                bundleName,
-                stats
-            });
+        resolve({
+            bundleName,
+            stats
         });
     });
+
+    return promise;
 }
