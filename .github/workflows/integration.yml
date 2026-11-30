@@ -57,6 +57,7 @@ jobs:
           path: package-artifact
 
       - name: Copy fixtures into consumers
+        id: fixtures
         shell: bash
         run: |
           mkdir -p test/integration/consumers/cjs/test/fixtures test/integration/consumers/esm/test/fixtures
@@ -69,6 +70,7 @@ jobs:
           consumer: cjs
 
       - name: Test ESM consumer
+        if: ${{ !cancelled() && steps.fixtures.outcome == 'success' }}
         uses: ./.github/actions/test-consumer
         with:
           consumer: esm

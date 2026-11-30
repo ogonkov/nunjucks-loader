@@ -35,12 +35,14 @@ cp -R test/fixtures/. test/integration/consumers/cjs/test/fixtures/
 cp -R test/fixtures/. test/integration/consumers/esm/test/fixtures/
 cd test/integration/consumers/cjs
 npm install --no-save --package-lock=false ../../../../simple-nunjucks-loader-3.2.0.tgz
+npm run build:tests
 npm run build
 npm test
 npm run build:rspack
 NODE_OPTIONS=--conditions=rspack npm test
 cd ../esm
 npm install --no-save --package-lock=false ../../../../simple-nunjucks-loader-3.2.0.tgz
+npm run build:tests
 npm run build
 npm test
 npm run build:rspack
