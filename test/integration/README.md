@@ -11,13 +11,10 @@ with both values of the loader's `esModule` option. The consumer
 against both modes, including globals, extensions, filters, assets, Jinja syntax,
 and compilation warnings.
 
-Expected HTML under `expected/` preserves the rendered
-string values from the original Jest snapshots. Line endings are normalized for
-comparison; expectations are ordinary reviewable HTML files.
-`expect(value, this).toMatchSnapshot()` compares synchronous output;
-`.resolves.toMatchSnapshot()` awaits asynchronous output. Both derive the filename
-from the full test name, excluding the loader-mode suffix so all four variants
-share expectations. Webpack's CLI writes
+Node's `this.assert.fileSnapshot()` compares rendered HTML directly with the files
+under `expected/`. The snapshot path excludes the loader-mode suffix, so all
+four variants share these files. Async renders are awaited before comparison.
+Webpack's CLI writes
 `dist/stats.json` for the dynamic-template warning assertions.
 
 An explicit CI step copies the shared fixtures into each consumer’s `test/fixtures`. Their package manifest keeps the fixture JavaScript in CommonJS mode,
