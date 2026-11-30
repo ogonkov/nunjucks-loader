@@ -8,7 +8,3 @@ export interface BuildStats {
         warnings: {message: string}[];
     }[];
 }
-
-export interface CompilerOptions {
-    esModule: boolean;
-}

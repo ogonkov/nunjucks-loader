@@ -10,14 +10,10 @@ import type {BuildStats} from './types.js';
 
 const {resolve} = createRequire(path.resolve('package.json'));
 
-for (const [mode, compiler] of renders) {
-    const loaderBaseOptions = {
-        esModule: mode === 'esm'
-    };
-
+for (const [mode, templates] of renders) {
     describe(`Simple compilation (${mode})`, function() {
         test('should compile single files', function() {
-            const output = compiler('fixtures/single.njk', loaderBaseOptions);
+            const output = templates['fixtures/single.njk'];
 
             this.assert.fileSnapshot(output({
                 title: 'App',
@@ -26,7 +22,7 @@ for (const [mode, compiler] of renders) {
         });
 
         test('should compile templates with inheritance', function() {
-            const output = compiler('fixtures/child.njk', loaderBaseOptions);
+            const output = templates['fixtures/child.njk'];
 
             this.assert.fileSnapshot(output({
                 parent_link: 'https://example.com/1',
@@ -35,7 +31,7 @@ for (const [mode, compiler] of renders) {
         });
 
         test('should inherit from parent with super', function() {
-            const output = compiler('fixtures/inheritance.njk', loaderBaseOptions);
+            const output = templates['fixtures/inheritance.njk'];
 
             this.assert.fileSnapshot(output({
                 name: 'Joe'
@@ -43,7 +39,7 @@ for (const [mode, compiler] of renders) {
         });
 
         test('should compile templates with multiple includes', function() {
-            const output = compiler('fixtures/multiple-same-includes.njk', loaderBaseOptions);
+            const output = templates['fixtures/multiple-same-includes.njk'];
 
             this.assert.fileSnapshot(output({
                 parent_link: 'https://example.com/parent',
@@ -52,7 +48,7 @@ for (const [mode, compiler] of renders) {
         });
 
         test('should compile templates with filters', function() {
-            const output = compiler('fixtures/builtin-filters.njk', loaderBaseOptions);
+            const output = templates['fixtures/builtin-filters.njk'];
 
             this.assert.fileSnapshot(output({
                 text: 'nunjucks foolter'
@@ -60,7 +56,7 @@ for (const [mode, compiler] of renders) {
         });
 
         test('should compile builtin tags', function() {
-            const output = compiler('fixtures/builtin-tags.njk', loaderBaseOptions);
+            const output = templates['fixtures/builtin-tags.njk'];
 
             this.assert.fileSnapshot(output({
                 tired: true
@@ -68,13 +64,13 @@ for (const [mode, compiler] of renders) {
         });
 
         test('should compile macro', function() {
-            const output = compiler('fixtures/macro.njk', loaderBaseOptions);
+            const output = templates['fixtures/macro.njk'];
 
             this.assert.fileSnapshot(output(), snapshotPath(this), snapshotOptions);
         });
 
         test('should install Jinja compat', function() {
-            const output = compiler('fixtures/jinja-syntax.njk', loaderBaseOptions);
+            const output = templates['fixtures/jinja-syntax.njk'];
 
             this.assert.fileSnapshot(output({}), snapshotPath(this), snapshotOptions);
         })
@@ -82,7 +78,7 @@ for (const [mode, compiler] of renders) {
 
     describe(`Advanced compilation (${mode})`, function() {
         test('should compile templates with non-relative paths', function() {
-            const output = compiler('fixtures/django_project/app_example/templates/main/main.njk', loaderBaseOptions);
+            const output = templates['fixtures/django_project/app_example/templates/main/main.njk'];
 
             this.assert.fileSnapshot(output(), snapshotPath(this), snapshotOptions);
         });
@@ -97,19 +93,19 @@ for (const [mode, compiler] of renders) {
 
         describe('globals', function() {
             test('should compile with given globals', function() {
-                const output = compiler('fixtures/globals/base.njk', loaderBaseOptions);
+                const output = templates['fixtures/globals/base.njk'];
 
                 this.assert.fileSnapshot(output(), snapshotPath(this), snapshotOptions);
             });
 
             test('should compile globals in parent templates', function() {
-                const output = compiler('fixtures/globals/child.njk', loaderBaseOptions);
+                const output = templates['fixtures/globals/child.njk'];
 
                 this.assert.fileSnapshot(output(), snapshotPath(this), snapshotOptions);
             });
 
             test('should compile multiple instances of same global', function() {
-                const output = compiler('fixtures/globals/multiple.njk', loaderBaseOptions);
+                const output = templates['fixtures/globals/multiple.njk'];
 
                 this.assert.fileSnapshot(output(), snapshotPath(this), snapshotOptions);
             })
@@ -117,25 +113,25 @@ for (const [mode, compiler] of renders) {
 
         describe('extensions', function() {
             test('should compile custom tags', function() {
-                const output = compiler('fixtures/extensions/base.njk', loaderBaseOptions);
+                const output = templates['fixtures/extensions/base.njk'];
 
                 this.assert.fileSnapshot(output(), snapshotPath(this), snapshotOptions);
             });
 
             test('should compile custom tags from parent template', function() {
-                const output = compiler('fixtures/extensions/child.njk', loaderBaseOptions);
+                const output = templates['fixtures/extensions/child.njk'];
 
                 this.assert.fileSnapshot(output(), snapshotPath(this), snapshotOptions);
             });
 
             test('should compile multiple instances of same tag', function() {
-                const output = compiler('fixtures/extensions/multiple.njk', loaderBaseOptions);
+                const output = templates['fixtures/extensions/multiple.njk'];
 
                 this.assert.fileSnapshot(output(), snapshotPath(this), snapshotOptions);
             });
 
             test('should compile async extensions', async function() {
-                const output = compiler('fixtures/extensions/multiple.njk?async', loaderBaseOptions);
+                const output = templates['fixtures/extensions/multiple.njk?async'];
 
                 this.assert.fileSnapshot(await output(), snapshotPath(this), snapshotOptions);
             });
@@ -143,19 +139,19 @@ for (const [mode, compiler] of renders) {
 
         describe('filters', function() {
             test('should compile single filter instance', function() {
-                const output = compiler('fixtures/filters/single.njk', loaderBaseOptions);
+                const output = templates['fixtures/filters/single.njk'];
 
                 this.assert.fileSnapshot(output(), snapshotPath(this), snapshotOptions);
             });
 
             test('should compile multiple instances of same filter', function() {
-                const output = compiler('fixtures/filters/multiple.njk', loaderBaseOptions);
+                const output = templates['fixtures/filters/multiple.njk'];
 
                 this.assert.fileSnapshot(output(), snapshotPath(this), snapshotOptions);
             });
 
             test('should compile filters in inherited templates', function() {
-                const output = compiler('fixtures/filters/children.njk', loaderBaseOptions);
+                const output = templates['fixtures/filters/children.njk'];
 
                 this.assert.fileSnapshot(output({
                     title: 'Foobar',
@@ -164,7 +160,7 @@ for (const [mode, compiler] of renders) {
             });
 
             test('should compile async filters', async function() {
-                const output = compiler('fixtures/filters/children.njk?async', loaderBaseOptions);
+                const output = templates['fixtures/filters/children.njk?async'];
 
                 const asyncRender = output({
                     title: 'Foobar',

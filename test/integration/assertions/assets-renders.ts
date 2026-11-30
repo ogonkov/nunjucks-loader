@@ -1,7 +1,3 @@
-import assert from 'node:assert/strict';
-
-import type {CompilerOptions} from './types.js';
-
 import assetDynamicCJS from '#dist/cjs/assetDynamic.cjs';
 import assetDynamicAsCJS from '#dist/cjs/assetDynamicAs.cjs';
 import assetDynamicTrailingSlashCJS from '#dist/cjs/assetDynamicTrailingSlash.cjs';
@@ -15,7 +11,7 @@ import assetStaticESM from '#dist/esm/assetStatic.cjs';
 import assetStaticAsESM from '#dist/esm/assetStaticAs.cjs';
 import assetVariablesESM from '#dist/esm/assetVariables.cjs';
 
-const bundles = [
+export const renders = [
     ['cjs', {
         'fixtures/assets/template.njk': assetStaticCJS,
         'fixtures/assets/template-as.njk': assetStaticAsCJS,
@@ -33,11 +29,3 @@ const bundles = [
         'fixtures/assets/dynamic-variable.njk': assetVariablesESM,
     }],
 ] as const;
-
-export const renders = bundles.map(([mode, templates]) => [
-    mode,
-    (fixture: keyof typeof templates, options: CompilerOptions) => {
-        assert.equal(options.esModule, mode === 'esm');
-        return templates[fixture];
-    }
-] as const);

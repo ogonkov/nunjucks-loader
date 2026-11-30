@@ -1,7 +1,3 @@
-import assert from 'node:assert/strict';
-
-import type {CompilerOptions} from './types.js';
-
 import asyncExtensionsCJS from '#dist/cjs/asyncExtensions.cjs';
 import asyncFiltersCJS from '#dist/cjs/asyncFilters.cjs';
 import builtinFiltersCJS from '#dist/cjs/builtinFilters.cjs';
@@ -43,7 +39,7 @@ import multipleIncludesESM from '#dist/esm/multipleIncludes.cjs';
 import nonRelativeESM from '#dist/esm/nonRelative.cjs';
 import singleESM from '#dist/esm/single.cjs';
 
-const bundles = [
+export const renders = [
     ['cjs', {
         'fixtures/single.njk': singleCJS,
         'fixtures/child.njk': childCJS,
@@ -89,11 +85,3 @@ const bundles = [
         'fixtures/filters/children.njk?async': asyncFiltersESM,
     }],
 ] as const;
-
-export const renders = bundles.map(([mode, templates]) => [
-    mode,
-    (fixture: keyof typeof templates, options: CompilerOptions) => {
-        assert.equal(options.esModule, mode === 'esm');
-        return templates[fixture];
-    }
-] as const);
