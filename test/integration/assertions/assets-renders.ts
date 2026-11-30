@@ -2,17 +2,17 @@ import assert from 'node:assert/strict';
 
 import type {CompilerOptions} from './types.js';
 
+import assetDynamicCJS from '#dist/cjs/assetDynamic.cjs';
+import assetDynamicAsCJS from '#dist/cjs/assetDynamicAs.cjs';
+import assetDynamicTrailingSlashCJS from '#dist/cjs/assetDynamicTrailingSlash.cjs';
 import assetStaticCJS from '#dist/cjs/assetStatic.cjs';
 import assetStaticAsCJS from '#dist/cjs/assetStaticAs.cjs';
-import assetDynamicCJS from '#dist/cjs/assetDynamic.cjs';
-import assetDynamicTrailingSlashCJS from '#dist/cjs/assetDynamicTrailingSlash.cjs';
-import assetDynamicAsCJS from '#dist/cjs/assetDynamicAs.cjs';
 import assetVariablesCJS from '#dist/cjs/assetVariables.cjs';
+import assetDynamicESM from '#dist/esm/assetDynamic.cjs';
+import assetDynamicAsESM from '#dist/esm/assetDynamicAs.cjs';
+import assetDynamicTrailingSlashESM from '#dist/esm/assetDynamicTrailingSlash.cjs';
 import assetStaticESM from '#dist/esm/assetStatic.cjs';
 import assetStaticAsESM from '#dist/esm/assetStaticAs.cjs';
-import assetDynamicESM from '#dist/esm/assetDynamic.cjs';
-import assetDynamicTrailingSlashESM from '#dist/esm/assetDynamicTrailingSlash.cjs';
-import assetDynamicAsESM from '#dist/esm/assetDynamicAs.cjs';
 import assetVariablesESM from '#dist/esm/assetVariables.cjs';
 
 const bundles = [
