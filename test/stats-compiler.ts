@@ -3,8 +3,18 @@ import path from 'path';
 
 import webpack, {type Stats} from 'webpack';
 
+import {createTestRegistry} from './registry';
+import type {CompilerOptions} from './types';
 
-export function statsCompiler(fixture: string, options: Record<string, unknown> = {}) {
+const registry = createTestRegistry(path.resolve(__dirname, '..'));
+
+export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
+    const testCase = registry[fixture];
+
+    if (!testCase) {
+        throw new Error(`Unknown test case: ${fixture}`);
+    }
+
     const bundleName = randomUUID();
 
     const compiler = webpack({
@@ -12,7 +22,7 @@ export function statsCompiler(fixture: string, options: Record<string, unknown> 
         devtool: false,
         target: 'node',
         context: __dirname,
-        entry: `./${fixture}`,
+        entry: `./${testCase.fixture}`,
         output: {
             libraryTarget: 'commonjs2',
             path: path.join(__dirname, 'bundles'),
@@ -24,7 +34,7 @@ export function statsCompiler(fixture: string, options: Record<string, unknown> 
                 test: /\.njk$/,
                 use: {
                     loader: path.resolve(__dirname, '../src/index.ts'),
-                    options: options
+                    options: {...testCase.options, ...options}
                 }
             }, {
                 test: /\.ts$/,

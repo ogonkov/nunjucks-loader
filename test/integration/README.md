@@ -1,8 +1,12 @@
 # Package integration
 
 Pack once, then test that tarball in CommonJS and ESM consumer
-projects. Each project's native Webpack config builds the shared `test/fixtures`
-with both values of the loader's `esModule` option. The migrated
+projects. `test/registry.ts` defines each case's fixture and loader options, shared
+by the Jest compiler helper and consumer builds. Paths are resolved against the
+repository root for Jest and the consumer root for packed-package builds. Async
+variants use `?async` in their case keys while compiling the same fixture file.
+Each project's native Webpack config builds the shared `test/fixtures`
+with both values of the loader's `esModule` option. The consumer
 `assertions/loader.test.ts` and `assertions/assets.test.ts` run every original case
 against both modes, including globals, extensions, filters, assets, Jinja syntax,
 and compilation warnings.
@@ -52,4 +56,6 @@ does not discover copied fixture JavaScript as tests. Each consumer keeps its ge
 
 CI uploads the tarball once, then runs explicit copy, install, build, and test steps for each
 consumer in four jobs:
-Windows/Ubuntu × Node 22/24. Jest now runs source unit tests only; integration assertions use Node’s test runner.
+Windows/Ubuntu × Node 22/24. Jest runs source unit tests and the original integration
+suites against the source loader, preserving coverage and Jest snapshots. Consumer
+assertions run separately with Node’s test runner against the installed package.

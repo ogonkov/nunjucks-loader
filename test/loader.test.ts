@@ -1,5 +1,3 @@
-import path from 'path';
-
 import {describe, expect, jest, test} from '@jest/globals';
 
 
@@ -71,10 +69,7 @@ describe('Simple compilation', function() {
     });
 
     test('should install Jinja compat', async function() {
-        const output = await compiler('fixtures/jinja-syntax.njk', {
-            ...loaderBaseOptions,
-            jinjaCompat: true
-        });
+        const output = await compiler('fixtures/jinja-syntax.njk', loaderBaseOptions);
 
         expect(output({})).toMatchSnapshot();
     })
@@ -82,24 +77,13 @@ describe('Simple compilation', function() {
 
 describe('Advanced compilation', function() {
     test('should compile templates with non-relative paths', async function() {
-        const output = await compiler('fixtures/django_project/app_example/templates/main/main.njk', {
-            ...loaderBaseOptions,
-            searchPaths: [
-                'test/fixtures/django_project/app_example/templates',
-                '.'
-            ]
-        });
+        const output = await compiler('fixtures/django_project/app_example/templates/main/main.njk', loaderBaseOptions);
 
         expect(output()).toMatchSnapshot();
     });
 
     test('should output warning for dynamic templates imports', async function() {
-        const {stats} = await statsCompiler('fixtures/templates/dynamic.njk', {
-            ...loaderBaseOptions,
-            assetsPaths: [
-                'test/fixtures/django_project/app_example/static'
-            ]
-        });
+        const {stats} = await statsCompiler('fixtures/templates/dynamic.njk', loaderBaseOptions);
 
         expect(stats.toJson().warnings).toContainEqual(expect.objectContaining({
             message: expect.stringContaining('Skipping "test/fixtures/assets/" + name.')
@@ -110,65 +94,46 @@ describe('Advanced compilation', function() {
     });
 
     describe('globals', function() {
-        const loaderOptions = {
-            ...loaderBaseOptions,
-            globals: {
-                foobar: path.join(__dirname, './fixtures/globals/globals.js')
-            }
-        };
-
         test('should compile with given globals', async function() {
-            const output = await compiler('fixtures/globals/base.njk', loaderOptions);
+            const output = await compiler('fixtures/globals/base.njk', loaderBaseOptions);
 
             expect(output()).toMatchSnapshot();
         });
 
         test('should compile globals in parent templates', async function() {
-            const output = await compiler('fixtures/globals/child.njk', loaderOptions);
+            const output = await compiler('fixtures/globals/child.njk', loaderBaseOptions);
 
             expect(output()).toMatchSnapshot();
         });
 
         test('should compile multiple instances of same global', async function() {
-            const output = await compiler('fixtures/globals/multiple.njk', loaderOptions);
+            const output = await compiler('fixtures/globals/multiple.njk', loaderBaseOptions);
 
             expect(output()).toMatchSnapshot();
         })
     });
 
     describe('extensions', function() {
-        const loaderOptions = {
-            ...loaderBaseOptions,
-            extensions: {
-                RemoteExtension: path.join(__dirname, './fixtures/extensions/RemoteExtension.js')
-            }
-        };
-
         test('should compile custom tags', async function() {
-            const output = await compiler('fixtures/extensions/base.njk', loaderOptions);
+            const output = await compiler('fixtures/extensions/base.njk', loaderBaseOptions);
 
             expect(output()).toMatchSnapshot();
         });
 
         test('should compile custom tags from parent template', async function() {
-            const output = await compiler('fixtures/extensions/child.njk', loaderOptions);
+            const output = await compiler('fixtures/extensions/child.njk', loaderBaseOptions);
 
             expect(output()).toMatchSnapshot();
         });
 
         test('should compile multiple instances of same tag', async function() {
-            const output = await compiler('fixtures/extensions/multiple.njk', loaderOptions);
+            const output = await compiler('fixtures/extensions/multiple.njk', loaderBaseOptions);
 
             expect(output()).toMatchSnapshot();
         });
 
         test('should compile async extensions', async function() {
-            const output = await compiler('fixtures/extensions/multiple.njk', {
-                ...loaderBaseOptions,
-                extensions: {
-                    RemoteExtension: path.join(__dirname, './fixtures/extensions/RemoteAsyncExtension.js')
-                }
-            });
+            const output = await compiler('fixtures/extensions/multiple.njk?async', loaderBaseOptions);
 
             jest.useFakeTimers();
 
@@ -183,27 +148,20 @@ describe('Advanced compilation', function() {
     });
 
     describe('filters', function() {
-        const loaderOptions = {
-            ...loaderBaseOptions,
-            filters: {
-                foo: path.join(__dirname, './fixtures/filters/foo-filter.js')
-            }
-        };
-
         test('should compile single filter instance', async function() {
-            const output = await compiler('fixtures/filters/single.njk', loaderOptions);
+            const output = await compiler('fixtures/filters/single.njk', loaderBaseOptions);
 
             expect(output()).toMatchSnapshot();
         });
 
         test('should compile multiple instances of same filter', async function() {
-            const output = await compiler('fixtures/filters/multiple.njk', loaderOptions);
+            const output = await compiler('fixtures/filters/multiple.njk', loaderBaseOptions);
 
             expect(output()).toMatchSnapshot();
         });
 
         test('should compile filters in inherited templates', async function() {
-            const output = await compiler('fixtures/filters/children.njk', loaderOptions);
+            const output = await compiler('fixtures/filters/children.njk', loaderBaseOptions);
 
             expect(output({
                 title: 'Foobar',
@@ -212,12 +170,7 @@ describe('Advanced compilation', function() {
         });
 
         test('should compile async filters', async function() {
-            const output = await compiler('fixtures/filters/children.njk', {
-                ...loaderBaseOptions,
-                filters: {
-                    foo: path.join(__dirname, './fixtures/filters/foo-filter-async.js')
-                }
-            });
+            const output = await compiler('fixtures/filters/children.njk?async', loaderBaseOptions);
 
             jest.useFakeTimers();
 
