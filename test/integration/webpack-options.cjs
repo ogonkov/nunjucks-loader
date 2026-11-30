@@ -28,7 +28,7 @@ module.exports = (bundler = 'webpack') => {
                 test: /\.njk$/,
                 use: {
                     loader,
-                    options: {...cases[0].options, esModule}
+                    options: {searchPaths: [consumer], ...cases[0].options, esModule}
                 }
             }, {
                 test: /\.(css|txt|md)$/,

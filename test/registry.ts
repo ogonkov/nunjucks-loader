@@ -101,7 +101,7 @@ export function createTestRegistry(root: string): Record<string, TestCase> {
             name,
             group: group.name,
             fixture: fixture.split('?')[0],
-            options: {searchPaths: [root], ...group.options}
+            options: group.options
         }
     ])));
 }
