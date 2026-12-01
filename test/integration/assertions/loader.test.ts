@@ -3,64 +3,52 @@ import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import path from 'node:path';
 
+import {createTestRegistry} from '../../registry.js';
+
 import {renders} from './loader-renders.js';
 import {describe, test} from './node-testing.js';
 import {snapshotOptions, snapshotPath} from './snapshot.js';
 import type {BuildStats} from './types.js';
 
 const {resolve} = createRequire(path.resolve('package.json'));
+const registry = createTestRegistry(process.cwd());
 
 for (const [mode, templates] of renders) {
     describe(`Simple compilation (${mode})`, function() {
         test('should compile single files', function() {
             const output = templates['fixtures/single.njk'];
 
-            this.assert.fileSnapshot(output({
-                title: 'App',
-                href: 'https://example.com'
-            }), snapshotPath(this), snapshotOptions);
+            this.assert.fileSnapshot(output(registry['fixtures/single.njk'].renderData), snapshotPath(this), snapshotOptions);
         });
 
         test('should compile templates with inheritance', function() {
             const output = templates['fixtures/child.njk'];
 
-            this.assert.fileSnapshot(output({
-                parent_link: 'https://example.com/1',
-                child_link: 'https://example.com/2'
-            }), snapshotPath(this), snapshotOptions);
+            this.assert.fileSnapshot(output(registry['fixtures/child.njk'].renderData), snapshotPath(this), snapshotOptions);
         });
 
         test('should inherit from parent with super', function() {
             const output = templates['fixtures/inheritance.njk'];
 
-            this.assert.fileSnapshot(output({
-                name: 'Joe'
-            }), snapshotPath(this), snapshotOptions);
+            this.assert.fileSnapshot(output(registry['fixtures/inheritance.njk'].renderData), snapshotPath(this), snapshotOptions);
         });
 
         test('should compile templates with multiple includes', function() {
             const output = templates['fixtures/multiple-same-includes.njk'];
 
-            this.assert.fileSnapshot(output({
-                parent_link: 'https://example.com/parent',
-                text: 'Button'
-            }), snapshotPath(this), snapshotOptions);
+            this.assert.fileSnapshot(output(registry['fixtures/multiple-same-includes.njk'].renderData), snapshotPath(this), snapshotOptions);
         });
 
         test('should compile templates with filters', function() {
             const output = templates['fixtures/builtin-filters.njk'];
 
-            this.assert.fileSnapshot(output({
-                text: 'nunjucks foolter'
-            }), snapshotPath(this), snapshotOptions);
+            this.assert.fileSnapshot(output(registry['fixtures/builtin-filters.njk'].renderData), snapshotPath(this), snapshotOptions);
         });
 
         test('should compile builtin tags', function() {
             const output = templates['fixtures/builtin-tags.njk'];
 
-            this.assert.fileSnapshot(output({
-                tired: true
-            }), snapshotPath(this), snapshotOptions);
+            this.assert.fileSnapshot(output(registry['fixtures/builtin-tags.njk'].renderData), snapshotPath(this), snapshotOptions);
         });
 
         test('should compile macro', function() {
@@ -72,7 +60,7 @@ for (const [mode, templates] of renders) {
         test('should install Jinja compat', function() {
             const output = templates['fixtures/jinja-syntax.njk'];
 
-            this.assert.fileSnapshot(output({}), snapshotPath(this), snapshotOptions);
+            this.assert.fileSnapshot(output(registry['fixtures/jinja-syntax.njk'].renderData), snapshotPath(this), snapshotOptions);
         })
     });
 
@@ -153,19 +141,13 @@ for (const [mode, templates] of renders) {
             test('should compile filters in inherited templates', function() {
                 const output = templates['fixtures/filters/children.njk'];
 
-                this.assert.fileSnapshot(output({
-                    title: 'Foobar',
-                    foo_var: 42
-                }), snapshotPath(this), snapshotOptions);
+                this.assert.fileSnapshot(output(registry['fixtures/filters/children.njk'].renderData), snapshotPath(this), snapshotOptions);
             });
 
             test('should compile async filters', async function() {
                 const output = templates['fixtures/filters/children.njk?async'];
 
-                const asyncRender = output({
-                    title: 'Foobar',
-                    foo_var: 100500
-                });
+                const asyncRender = output(registry['fixtures/filters/children.njk?async'].renderData);
 
                 const result = await asyncRender;
 

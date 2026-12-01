@@ -1,10 +1,15 @@
+import path from 'node:path';
+
 import {describe, expect, jest, test} from '@jest/globals';
 
 
 import compiler from './compiler';
+import {createTestRegistry} from './registry';
 import {statsCompiler} from './stats-compiler';
 
 jest.setTimeout(30000);
+
+const registry = createTestRegistry(path.resolve(__dirname, '..'));
 
 const loaderBaseOptions = {
     esModule: __USE_ES__
@@ -14,52 +19,37 @@ describe('Simple compilation', function() {
     test('should compile single files', async function() {
         const output = await compiler('fixtures/single.njk', loaderBaseOptions);
 
-        expect(output({
-            title: 'App',
-            href: 'https://example.com'
-        })).toMatchSnapshot();
+        expect(output(registry['fixtures/single.njk'].renderData)).toMatchSnapshot();
     });
 
     test('should compile templates with inheritance', async function() {
         const output = await compiler('fixtures/child.njk', loaderBaseOptions);
 
-        expect(output({
-            parent_link: 'https://example.com/1',
-            child_link: 'https://example.com/2'
-        })).toMatchSnapshot();
+        expect(output(registry['fixtures/child.njk'].renderData)).toMatchSnapshot();
     });
 
     test('should inherit from parent with super', async function() {
         const output = await compiler('fixtures/inheritance.njk', loaderBaseOptions);
 
-        expect(output({
-            name: 'Joe'
-        })).toMatchSnapshot();
+        expect(output(registry['fixtures/inheritance.njk'].renderData)).toMatchSnapshot();
     });
 
     test('should compile templates with multiple includes', async function() {
         const output = await compiler('fixtures/multiple-same-includes.njk', loaderBaseOptions);
 
-        expect(output({
-            parent_link: 'https://example.com/parent',
-            text: 'Button'
-        })).toMatchSnapshot()
+        expect(output(registry['fixtures/multiple-same-includes.njk'].renderData)).toMatchSnapshot()
     });
 
     test('should compile templates with filters', async function() {
         const output = await compiler('fixtures/builtin-filters.njk', loaderBaseOptions);
 
-        expect(output({
-            text: 'nunjucks foolter'
-        })).toMatchSnapshot();
+        expect(output(registry['fixtures/builtin-filters.njk'].renderData)).toMatchSnapshot();
     });
 
     test('should compile builtin tags', async function() {
         const output = await compiler('fixtures/builtin-tags.njk', loaderBaseOptions);
 
-        expect(output({
-            tired: true
-        })).toMatchSnapshot();
+        expect(output(registry['fixtures/builtin-tags.njk'].renderData)).toMatchSnapshot();
     });
 
     test('should compile macro', async function() {
@@ -71,7 +61,7 @@ describe('Simple compilation', function() {
     test('should install Jinja compat', async function() {
         const output = await compiler('fixtures/jinja-syntax.njk', loaderBaseOptions);
 
-        expect(output({})).toMatchSnapshot();
+        expect(output(registry['fixtures/jinja-syntax.njk'].renderData)).toMatchSnapshot();
     })
 });
 
@@ -163,10 +153,7 @@ describe('Advanced compilation', function() {
         test('should compile filters in inherited templates', async function() {
             const output = await compiler('fixtures/filters/children.njk', loaderBaseOptions);
 
-            expect(output({
-                title: 'Foobar',
-                foo_var: 42
-            })).toMatchSnapshot()
+            expect(output(registry['fixtures/filters/children.njk'].renderData)).toMatchSnapshot()
         });
 
         test('should compile async filters', async function() {
@@ -174,10 +161,7 @@ describe('Advanced compilation', function() {
 
             jest.useFakeTimers();
 
-            const asyncRender = output({
-                title: 'Foobar',
-                foo_var: 100500
-            });
+            const asyncRender = output(registry['fixtures/filters/children.njk?async'].renderData);
 
             jest.runAllTimers();
 

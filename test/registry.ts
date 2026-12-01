@@ -1,8 +1,39 @@
 import path from 'node:path';
 
-import type {TestCase} from './types';
+const renderData: Record<string, Record<string, unknown> | undefined> = {
+    'fixtures/single.njk': {
+        title: 'App',
+        href: 'https://example.com'
+    },
+    'fixtures/child.njk': {
+        parent_link: 'https://example.com/1',
+        child_link: 'https://example.com/2'
+    },
+    'fixtures/inheritance.njk': {
+        name: 'Joe'
+    },
+    'fixtures/multiple-same-includes.njk': {
+        parent_link: 'https://example.com/parent',
+        text: 'Button'
+    },
+    'fixtures/builtin-filters.njk': {
+        text: 'nunjucks foolter'
+    },
+    'fixtures/builtin-tags.njk': {
+        tired: true
+    },
+    'fixtures/jinja-syntax.njk': {},
+    'fixtures/filters/children.njk': {
+        title: 'Foobar',
+        foo_var: 42
+    },
+    'fixtures/filters/children.njk?async': {
+        title: 'Foobar',
+        foo_var: 100500
+    },
+};
 
-export function createTestRegistry(root: string): Record<string, TestCase> {
+export function createTestRegistry(root: string) {
     const fixture = (file: string) => path.join(root, 'test/fixtures', file);
     const assetsPaths = [fixture('django_project/app_example/static')];
     const groups = [
@@ -101,7 +132,8 @@ export function createTestRegistry(root: string): Record<string, TestCase> {
             name,
             group: group.name,
             fixture: fixture.split('?')[0],
-            options: group.options
+            options: group.options,
+            renderData: renderData[fixture]
         }
     ])));
 }

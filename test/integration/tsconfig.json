@@ -7,7 +7,7 @@
     "esModuleInterop": true,
     "noEmitOnError": true,
     "types": ["node"],
-    "rootDir": "./assertions"
+    "rootDir": ".."
   },
   "include": ["assertions/**/*.ts"]
 }

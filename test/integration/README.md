@@ -1,8 +1,9 @@
 # Package integration
 
 Pack once, then test that tarball in CommonJS and ESM consumer
-projects. `test/registry.ts` defines each case's fixture and loader options, shared
-by the Jest compiler helper and consumer builds. Paths are resolved against the
+projects. The shared registry at `test/registry.ts` defines
+fixtures, loader options, and optional render data for the Jest and consumer
+suites. Paths are resolved against the
 repository root for Jest and the consumer root for packed-package builds. Async
 variants use `?async` in their case keys while compiling the same fixture file.
 Webpack and Rspack build the shared `test/fixtures`
@@ -20,7 +21,7 @@ Both bundler CLIs write
 An explicit CI step copies the shared fixtures into each consumer’s `test/fixtures`. Their package manifest keeps the fixture JavaScript in CommonJS mode,
 including inside the ESM consumer. The build then runs Webpack followed by `tsc`. Its `tsconfig.json` extends
 shared settings and selects CommonJS or ES2022 modules. Tests are emitted to
-`tests/*.test.js`, where the consumer's package type determines how Node loads
+`tests/**/*.test.js`, where the consumer's package type determines how Node loads
 them. CommonJS uses emitted `require()` calls; ESM preserves `import` statements.
 Webpack exports the template function directly in both loader modes. The package
 import mapping `#dist/*` points at generated bundles under `dist/`; a single
