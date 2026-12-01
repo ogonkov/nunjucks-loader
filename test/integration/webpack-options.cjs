@@ -1,13 +1,9 @@
-const {createRequire} = require('node:module');
 const path = require('node:path');
 
 const {createTestRegistry} = require('../registry.ts');
 
 module.exports = (bundler = 'webpack') => {
     const consumer = process.cwd();
-    const loader = bundler === 'rspack'
-        ? createRequire(path.join(consumer, 'package.json')).resolve('simple-nunjucks-loader')
-        : 'simple-nunjucks-loader';
     const groups = Object.groupBy(Object.values(createTestRegistry(consumer)), testCase => testCase.group);
 
     return [false, true].flatMap(esModule => Object.entries(groups).map(([name, cases]) => ({
@@ -27,7 +23,7 @@ module.exports = (bundler = 'webpack') => {
             rules: [{
                 test: /\.njk$/,
                 use: {
-                    loader,
+                    loader: 'simple-nunjucks-loader',
                     options: {searchPaths: [consumer], ...cases[0].options, esModule}
                 }
             }, {
