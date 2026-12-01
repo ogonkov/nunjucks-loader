@@ -1,18 +1,18 @@
 const path = require('node:path');
 
-const {createTestRegistry} = require('../registry.ts');
+const {createTestGroups} = require('../registry.ts');
 
 module.exports = (bundler = 'webpack') => {
     const consumer = process.cwd();
-    const groups = Object.groupBy(Object.values(createTestRegistry(consumer)), testCase => testCase.group);
+    const groups = createTestGroups(consumer);
 
-    return [false, true].flatMap(esModule => Object.entries(groups).map(([name, cases]) => ({
+    return [false, true].flatMap(esModule => groups.map(({name, entry, options}) => ({
         name: `${esModule ? 'esm' : 'cjs'}-${name}`,
         mode: 'development',
         devtool: false,
         target: 'node',
         context: path.join(consumer, 'test'),
-        entry: Object.fromEntries(cases.map(testCase => [testCase.name, path.join(consumer, 'test', testCase.fixture)])),
+        entry: Object.fromEntries(Object.entries(entry).map(([bundle, fixture]) => [bundle, path.join(consumer, 'test', fixture.split('?')[0])])),
         output: {
             path: path.join(consumer, 'dist', bundler, esModule ? 'esm' : 'cjs'),
             filename: '[name].cjs',
@@ -24,7 +24,7 @@ module.exports = (bundler = 'webpack') => {
                 test: /\.njk$/,
                 use: {
                     loader: 'simple-nunjucks-loader',
-                    options: {searchPaths: [consumer], ...cases[0].options, esModule}
+                    options: {searchPaths: [consumer], ...options, esModule}
                 }
             }, {
                 test: /\.(css|txt|md)$/,

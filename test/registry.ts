@@ -33,10 +33,10 @@ const renderData: Record<string, Record<string, unknown> | undefined> = {
     },
 };
 
-export function createTestRegistry(root: string) {
+export function createTestGroups(root: string) {
     const fixture = (file: string) => path.join(root, 'test/fixtures', file);
     const assetsPaths = [fixture('django_project/app_example/static')];
-    const groups = [
+    return [
         {
             name: 'basic',
             options: {},
@@ -125,12 +125,12 @@ export function createTestRegistry(root: string) {
             }
         },
     ];
+}
 
-    return Object.fromEntries(groups.flatMap(group => Object.entries(group.entry).map(([name, fixture]) => [
+export function createTestRegistry(root: string) {
+    return Object.fromEntries(createTestGroups(root).flatMap(group => Object.values(group.entry).map(fixture => [
         fixture,
         {
-            name,
-            group: group.name,
             fixture: fixture.split('?')[0],
             options: group.options,
             renderData: renderData[fixture]
