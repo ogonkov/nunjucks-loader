@@ -2,8 +2,8 @@
 
 ## Run locally
 
-From the repository root, use Node 22 or 24 and a Bash-compatible shell. Install
-the root dependencies, then pack the loader and test it in both consumers.
+From the repository root, use Node 24.11 or later and a Bash-compatible shell.
+Install the root dependencies, then pack the loader and test it in both consumers.
 
 ```sh
 (
@@ -28,7 +28,9 @@ the root dependencies, then pack the loader and test it in both consumers.
 )
 ```
 
-Use the filename printed by `npm pack` if the version differs.
+Use the filename printed by `npm pack` if the version differs. To test on Node
+22, switch to Node 22.17 or later after packing and before running the consumer
+commands.
 
 ## Debug a CI failure
 
