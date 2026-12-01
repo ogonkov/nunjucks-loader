@@ -3,16 +3,28 @@ import path from 'path';
 
 import webpack, {type Stats} from 'webpack';
 
+import {createTestRegistry} from './registry';
+import type {CompilerOptions} from './types';
 
-export function statsCompiler(fixture: string, options: Record<string, unknown> = {}) {
+const registry = createTestRegistry(path.resolve(__dirname, '..'));
+
+export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
+    const testCase = registry[fixture];
+
+    if (!testCase) {
+        throw new Error(`Unknown test case: ${fixture}`);
+    }
+
     const bundleName = randomUUID();
 
-    const compiler = webpack({
+    const {promise, resolve, reject} = Promise.withResolvers<{bundleName: string; stats: Stats}>();
+
+    webpack({
         mode: 'development',
         devtool: false,
         target: 'node',
         context: __dirname,
-        entry: `./${fixture}`,
+        entry: `./${testCase.fixture}`,
         output: {
             libraryTarget: 'commonjs2',
             path: path.join(__dirname, 'bundles'),
@@ -24,7 +36,7 @@ export function statsCompiler(fixture: string, options: Record<string, unknown> 
                 test: /\.njk$/,
                 use: {
                     loader: path.resolve(__dirname, '../src/index.ts'),
-                    options: options
+                    options: {...testCase.options, ...options}
                 }
             }, {
                 test: /\.ts$/,
@@ -38,22 +50,20 @@ export function statsCompiler(fixture: string, options: Record<string, unknown> 
         resolve: {
             extensions: ['.ts', '...']
         }
-    });
+    }, function(error, stats) {
+        if (error) {
+            return reject(error);
+        }
 
-    return new Promise<{bundleName: string; stats: Stats}>(function(resolve, reject) {
-        compiler.run(function(error, stats) {
-            if (error) {
-                return reject(error);
-            }
+        if (!stats) {
+            return reject(new Error('Webpack did not return compilation stats'));
+        }
 
-            if (!stats) {
-                return reject(new Error('Webpack did not return compilation stats'));
-            }
-
-            resolve({
-                bundleName,
-                stats
-            });
+        resolve({
+            bundleName,
+            stats
         });
     });
+
+    return promise;
 }

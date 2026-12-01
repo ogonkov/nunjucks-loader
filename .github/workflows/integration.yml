@@ -1,0 +1,85 @@
+name: Package integration
+
+on:
+  push:
+    branches: [master, trunk-v*]
+  pull_request:
+    branches: [master, trunk-v*]
+    paths:
+      - '.github/workflows/**'
+      - '.github/actions/test-consumer/**'
+      - '*.js'
+      - '*.mjs'
+      - 'contrib/**'
+      - 'src/**'
+      - 'test/**'
+      - 'package*.json'
+      - '.nvmrc'
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+
+      - run: npm install
+
+      - run: npm pack
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: simple-nunjucks-loader-*.tgz
+          if-no-files-found: error
+
+  integration:
+    needs: pack
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        node-version: [22.x, 24.x]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: package-artifact
+
+      - name: Copy fixtures into consumers
+        id: fixtures
+        shell: bash
+        run: |
+          mkdir -p test/integration/consumers/cjs/test/fixtures test/integration/consumers/esm/test/fixtures
+          cp -R test/fixtures/. test/integration/consumers/cjs/test/fixtures/
+          cp -R test/fixtures/. test/integration/consumers/esm/test/fixtures/
+
+      - name: Test CommonJS consumer
+        uses: ./.github/actions/test-consumer
+        with:
+          consumer: cjs
+
+      - name: Test ESM consumer
+        if: ${{ !cancelled() && steps.fixtures.outcome == 'success' }}
+        uses: ./.github/actions/test-consumer
+        with:
+          consumer: esm
+
+      - name: Upload consumer builds
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: consumer-builds-${{ matrix.os }}-node-${{ matrix.node-version }}
+          path: |
+            test/integration/consumers/cjs/dist/
+            test/integration/consumers/esm/dist/

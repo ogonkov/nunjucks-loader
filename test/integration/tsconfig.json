@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "strict": true,
+    "noEmitOnError": true,
+    "types": ["node"],
+    "rootDir": ".."
+  },
+  "include": ["assertions/**/*.ts"]
+}

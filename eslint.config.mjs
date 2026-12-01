@@ -6,7 +6,7 @@ import globals from 'globals';
 
 export default [
     {
-        ignores: ['lib/**', 'public/**', 'index.js', 'test/.coverage/**', 'test/bundles/**']
+        ignores: ['lib/**', 'public/**', 'index.js', 'test/.coverage/**', 'test/bundles/**', 'test/integration/consumers/*/dist/**', 'test/integration/consumers/*/tests/**', 'test/integration/consumers/*/test/**']
     },
     js.configs.recommended,
     importPlugin.flatConfigs.recommended,
@@ -17,7 +17,7 @@ export default [
         }
     },
     {
-        files: ['**/*.{js,mjs,ts}'],
+        files: ['**/*.{js,mjs,cjs,ts}'],
         languageOptions: {
             ecmaVersion: 'latest',
             sourceType: 'module'
@@ -45,7 +45,7 @@ export default [
         }
     },
     {
-        files: ['**/*.{js,mjs,ts}'],
+        files: ['**/*.{js,mjs,cjs,ts}'],
         ignores: ['src/public/**', '!src/public/**/*.spec.ts'],
         languageOptions: {globals: globals.node}
     },
@@ -82,6 +82,13 @@ export default [
             'no-dupe-class-members': 'off',
             'no-redeclare': 'off',
             '@typescript-eslint/no-redeclare': 'error'
+        }
+    },
+    {
+        files: ['test/integration/assertions/*-renders.ts'],
+        rules: {
+            // These imports resolve inside each consumer after its bundles are built.
+            'import/no-unresolved': ['error', {ignore: ['^#dist/']}]
         }
     },
     {
