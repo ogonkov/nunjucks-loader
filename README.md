@@ -28,7 +28,7 @@ Add loader to your `webpack` config as follows:
 
 **webpack.config.js**
 ```js
-module.exports = {
+export default {
     module: {
         rules: [
             {
@@ -177,7 +177,7 @@ Path to file couldn't be outside of folders above.
 
 **webpack.config.js**
 ```js
-module.exports = {
+export default {
     module: {
         rules: [
             {
@@ -202,7 +202,7 @@ module.exports = {
 List of paths where loader should search for assets.
 
 ```js
-module.exports = {
+export default {
     module: {
         rules: [
             {
@@ -229,7 +229,9 @@ It the same function that [`env.addGlobal`][nunjucks-docs-addglobal] using.
 
 **webpack.config.js**
 ```js
-module.exports = {
+import {join} from 'node:path';
+
+export default {
     module: {
         rules: [
             {
@@ -239,7 +241,7 @@ module.exports = {
                     options: {
                         globals: {
                             _: 'lodash',
-                            globalFn: path.join(__dirname, 'global-fn.js')
+                            globalFn: join(import.meta.dirname, 'global-fn.js')
                         }
                     }
                 }]
@@ -251,7 +253,7 @@ module.exports = {
 
 **global-fn.js**
 ```js
-module.exports = function globalFn(foo, bar) {
+export default function globalFn(foo, bar) {
     return `Do anything with ${foo} and ${bar}`;
 };
 ```
@@ -264,7 +266,9 @@ Extension should return instance, that would be added via
 
 **webpack.config.js**
 ```js
-module.exports = {
+import {join} from 'node:path';
+
+export default {
     module: {
         rules: [
             {
@@ -273,7 +277,7 @@ module.exports = {
                     loader: 'simple-nunjucks-loader',
                     options: {
                         extensions: {
-                            CustomExtension: path.join(__dirname, 'extension.js')
+                            CustomExtension: join(import.meta.dirname, 'extension.js')
                         }
                     }
                 }]
@@ -286,13 +290,13 @@ module.exports = {
 **extension.js**
 ```js
 // You should use slim bundle to make it work in browser
-const nunjucks = require('nunjucks/browser/nunjucks-slim');
+import nunjucks from 'nunjucks/browser/nunjucks-slim.js';
 
 // See example in docs
 // https://mozilla.github.io/nunjucks/api.html#custom-tags
 class CustomExtension {}
 
-module.exports = new CustomExtension();
+export default new CustomExtension();
 ```
 
 Loader trying to guess which extensions are really used, and keep only required
@@ -307,7 +311,9 @@ Filter should return instance, that would be added via
 **webpack.config.js**
 
 ```js
-module.exports = {
+import {join} from 'node:path';
+
+export default {
     module: {
         rules: [
             {
@@ -316,7 +322,7 @@ module.exports = {
                     loader: 'simple-nunjucks-loader',
                     options: {
                         filters: {
-                            filter: path.join(__dirname, 'filter.js')
+                            filter: join(import.meta.dirname, 'filter.js')
                         }
                     }
                 }]
@@ -329,7 +335,7 @@ module.exports = {
 **filter.js**
 
 ```js
-module.exports = function filter(val, param) {
+export default function filter(val, param) {
     return `${val + param}`;
 };
 ```
@@ -355,7 +361,7 @@ function asyncFilter(val, param, callback) {
 
 asyncFilter.async = true;
 
-module.exports = asyncFilter;
+export default asyncFilter;
 ```
 
 [nunjucks-github]:https://github.com/mozilla/nunjucks
