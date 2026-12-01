@@ -11,21 +11,11 @@ import assetStaticESM from '#dist/esm/assetStatic.cjs';
 import assetStaticAsESM from '#dist/esm/assetStaticAs.cjs';
 import assetVariablesESM from '#dist/esm/assetVariables.cjs';
 
-export const renders = [
-    ['cjs', {
-        'fixtures/assets/template.njk': assetStaticCJS,
-        'fixtures/assets/template-as.njk': assetStaticAsCJS,
-        'fixtures/assets/dynamic.njk': assetDynamicCJS,
-        'fixtures/assets/dynamic-trailing-slash.njk': assetDynamicTrailingSlashCJS,
-        'fixtures/assets/dynamic-as.njk': assetDynamicAsCJS,
-        'fixtures/assets/dynamic-variable.njk': assetVariablesCJS,
-    }],
-    ['esm', {
-        'fixtures/assets/template.njk': assetStaticESM,
-        'fixtures/assets/template-as.njk': assetStaticAsESM,
-        'fixtures/assets/dynamic.njk': assetDynamicESM,
-        'fixtures/assets/dynamic-trailing-slash.njk': assetDynamicTrailingSlashESM,
-        'fixtures/assets/dynamic-as.njk': assetDynamicAsESM,
-        'fixtures/assets/dynamic-variable.njk': assetVariablesESM,
-    }],
-] as const;
+export const renders = {
+    'fixtures/assets/template.njk': {cjs: assetStaticCJS, esm: assetStaticESM},
+    'fixtures/assets/template-as.njk': {cjs: assetStaticAsCJS, esm: assetStaticAsESM},
+    'fixtures/assets/dynamic.njk': {cjs: assetDynamicCJS, esm: assetDynamicESM},
+    'fixtures/assets/dynamic-trailing-slash.njk': {cjs: assetDynamicTrailingSlashCJS, esm: assetDynamicTrailingSlashESM},
+    'fixtures/assets/dynamic-as.njk': {cjs: assetDynamicAsCJS, esm: assetDynamicAsESM},
+    'fixtures/assets/dynamic-variable.njk': {cjs: assetVariablesCJS, esm: assetVariablesESM},
+};

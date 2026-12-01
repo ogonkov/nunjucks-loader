@@ -2,9 +2,7 @@
   "compilerOptions": {
     "target": "ES2022",
     "module": "Node16",
-    "moduleResolution": "Node16",
     "strict": true,
-    "esModuleInterop": true,
     "noEmitOnError": true,
     "types": ["node"],
     "rootDir": ".."
