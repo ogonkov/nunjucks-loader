@@ -15,9 +15,10 @@ module.exports = (bundler = 'webpack') => {
         entry: Object.fromEntries(Object.entries(entry).map(([bundle, fixture]) => [bundle, path.join(consumer, 'test', fixture.split('?')[0])])),
         output: {
             path: path.join(consumer, 'dist', bundler, esModule ? 'esm' : 'cjs'),
-            filename: '[name].cjs',
+            filename: esModule ? '[name].mjs' : '[name].cjs',
+            publicPath: '',
             assetModuleFilename: 'bundles/[path][name][ext]',
-            library: {type: 'commonjs2', export: esModule ? 'default' : undefined}
+            library: {type: esModule ? 'module' : 'commonjs2'}
         },
         module: {
             rules: [{
