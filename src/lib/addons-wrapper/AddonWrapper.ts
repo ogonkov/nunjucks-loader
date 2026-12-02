@@ -8,6 +8,7 @@ import {stringifyRequest} from '../utils/stringify-request.js';
 import {toImportUrl} from '../utils/to-import-url.js';
 import {toVar} from '../utils/to-var.js';
 
+import {isExtension} from './is-extension.js';
 import type {AddonWrapperOptions} from './types.js';
 
 
@@ -56,6 +57,16 @@ export class AddonWrapper<T = unknown> {
         return new Promise<T>((resolve, reject) => {
             import(toImportUrl(this.#importPath))
                 .then((instance) => getModule(instance) as T)
+                .then((instance) => {
+                    if (this.isValid(instance)) {
+                        return instance;
+                    }
+                    const addon = getModule(instance) as T;
+                    if (this.isValid(addon)) {
+                        return addon;
+                    }
+                    throw new TypeError(`AddonWrapper: invalid ${this.#type} module "${this.#name}"`);
+                })
                 .then((_instance) => {
                     this.#instance = _instance;
                     return _instance;
@@ -63,6 +74,13 @@ export class AddonWrapper<T = unknown> {
                 .then(resolve)
                 .catch(reject);
         });
+    }
+
+    protected isValid(value: unknown): boolean {
+        if (this.#type === 'extensions') {
+            return isExtension(value);
+        }
+        return true;
     }
 
     get importVar() {

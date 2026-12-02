@@ -263,6 +263,8 @@ export default function globalFn(foo, bar) {
 Set map of extensions that would be imported before each template render.
 Extension should return instance, that would be added via
 [`env.addExtension`][nunjucks-docs-addextension].
+The loaded value is validated as an object with a `parse` method and a `tags`
+array containing at least one string. Invalid values cause a `TypeError`.
 
 **webpack.config.js**
 ```js
@@ -307,6 +309,7 @@ imports.
 Map of filters, that would be imported before each template render.
 Filter should return instance, that would be added via
 [`env.addFilter`][nunjucks-docs-addfilter].
+The loaded value is validated as a function. Invalid values cause a `TypeError`.
 
 **webpack.config.js**
 
