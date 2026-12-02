@@ -1,8 +1,8 @@
 import {expect, it} from '@jest/globals';
 
-import {ImportLiteral} from './ImportLiteral';
-import {ImportSymbol} from './ImportSymbol';
-import {optimizeImportLiterals} from './optimize-import-literals';
+import {ImportLiteral} from './ImportLiteral.js';
+import {ImportSymbol} from './ImportSymbol.js';
+import {optimizeImportLiterals} from './optimize-import-literals.js';
 
 
 it('should squash literals', function() {

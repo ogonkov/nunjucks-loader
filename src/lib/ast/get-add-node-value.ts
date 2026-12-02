@@ -1,8 +1,8 @@
 import nunjucks from 'nunjucks';
 
-import {ImportWrapper} from '../import-wrapper/ImportWrapper';
+import {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
 
-import {isLiteral} from './is-literal';
+import {isLiteral} from './is-literal.js';
 
 /**
  * Parse `Add` value to expression

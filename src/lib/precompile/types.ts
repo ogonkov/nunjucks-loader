@@ -1,8 +1,8 @@
 import type {ConfigureOptions, Extension} from 'nunjucks';
 import type {LoaderContext} from 'webpack';
 
-import type {AddonWrapper} from '../addons-wrapper/AddonWrapper';
-import type {FilterWrapper} from '../addons-wrapper/FilterWrapper';
+import type {AddonWrapper} from '../addons-wrapper/AddonWrapper.js';
+import type {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
 
 export type AddonPaths = Record<string, string>;
 

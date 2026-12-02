@@ -1,7 +1,7 @@
-import nunjucks from 'nunjucks/browser/nunjucks-slim';
+import nunjucks from 'nunjucks/browser/nunjucks-slim.js';
 
-import {WebpackPrecompiledLoader} from './WebpackPrecompiledLoader';
-import type {RenderContext, RuntimeDependencies, RuntimeOptions} from './types';
+import {WebpackPrecompiledLoader} from './WebpackPrecompiledLoader.js';
+import type {RenderContext, RuntimeDependencies, RuntimeOptions} from './types.js';
 
 
 export default function runtime(options: RuntimeOptions, {

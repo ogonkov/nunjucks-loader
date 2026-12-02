@@ -1,7 +1,7 @@
 import nunjucks from 'nunjucks';
 
-import {getUsagesOf} from './get-usages-of';
-import type {NamedAddon} from './types';
+import {getUsagesOf} from './get-usages-of.js';
+import type {NamedAddon} from './types.js';
 
 export function getUsedGlobals<T extends NamedAddon>(nodes: nunjucks.nodes.Root, globals: T[]) {
     return getUsagesOf(nunjucks.nodes.FunCall, nodes)(

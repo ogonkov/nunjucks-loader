@@ -1,6 +1,6 @@
-import type {TemplateImport} from '../ast/types';
+import type {TemplateImport} from '../ast/types.js';
 
-import {isUniqueObject} from './is-unique-object';
+import {isUniqueObject} from './is-unique-object.js';
 
 
 export const isUniqueTemplate = isUniqueObject(getTemplateIndex);

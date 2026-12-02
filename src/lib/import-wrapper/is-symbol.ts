@@ -1,4 +1,4 @@
-import {ImportSymbol} from './ImportSymbol';
+import {ImportSymbol} from './ImportSymbol.js';
 
 
 export function isSymbol(value: unknown): value is ImportSymbol {

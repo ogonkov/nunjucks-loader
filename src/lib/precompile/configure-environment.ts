@@ -1,8 +1,8 @@
 import nunjucks from 'nunjucks';
 
-import {addonsLoader} from '../addons-wrapper/addons-loader';
+import {addonsLoader} from '../addons-wrapper/addons-loader.js';
 
-import type {ConfigureEnvironmentOptions} from './types';
+import type {ConfigureEnvironmentOptions} from './types.js';
 
 
 export async function configureEnvironment({

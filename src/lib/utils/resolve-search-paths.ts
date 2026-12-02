@@ -1,7 +1,7 @@
 import path from 'path';
 
-import type {ImportWrapper} from '../import-wrapper/ImportWrapper';
-import {resolve} from '../import-wrapper/resolve';
+import type {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
+import {resolve} from '../import-wrapper/resolve.js';
 
 
 export function resolveSearchPaths(possiblePath: ImportWrapper, searchPaths: string[]) {

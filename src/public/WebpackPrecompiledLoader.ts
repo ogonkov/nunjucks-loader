@@ -1,6 +1,6 @@
-import type {PrecompiledLoader} from 'nunjucks/browser/nunjucks-slim';
+import type {PrecompiledLoader} from 'nunjucks/browser/nunjucks-slim.js';
 
-import type {PrecompiledSource, PrecompiledTemplates} from './types';
+import type {PrecompiledSource, PrecompiledTemplates} from './types.js';
 
 export class WebpackPrecompiledLoader implements PrecompiledLoader {
     precompiled: PrecompiledTemplates;

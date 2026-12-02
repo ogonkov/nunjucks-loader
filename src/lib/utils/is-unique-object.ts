@@ -1,4 +1,4 @@
-import type {IndexGetter} from './types';
+import type {IndexGetter} from './types.js';
 
 /**
  * Create a filter that keeps items whose index matches getIndex(list, item).

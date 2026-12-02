@@ -1,6 +1,6 @@
-import type {UsageMatcher} from '../ast/types';
+import type {UsageMatcher} from '../ast/types.js';
 
-import type {ItemFinder} from './types';
+import type {ItemFinder} from './types.js';
 
 export function toListItem<T, U>(
     list: readonly T[],

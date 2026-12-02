@@ -1,8 +1,8 @@
 import type {ConfigureOptions} from 'nunjucks';
 import type {LoaderContext} from 'webpack';
 
-import type {AddonPaths} from './precompile/types';
-import type schema from './schema';
+import type {AddonPaths} from './precompile/types.js';
+import type schema from './schema.js';
 
 export interface LoaderOptions extends Pick<ConfigureOptions,
     'dev' | 'autoescape' | 'throwOnUndefined' | 'trimBlocks' | 'lstripBlocks' | 'tags'

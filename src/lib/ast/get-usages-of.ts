@@ -1,8 +1,8 @@
 import type {nodes, NodeType} from 'nunjucks';
 
-import {toListItem} from '../utils/to-list-item';
+import {toListItem} from '../utils/to-list-item.js';
 
-import type {NamedAddon, NodeConstructor, UsageMatcher} from './types';
+import type {NamedAddon, NodeConstructor, UsageMatcher} from './types.js';
 
 /**
  * Filter list of nodes

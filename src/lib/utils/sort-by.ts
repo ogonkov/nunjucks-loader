@@ -1,4 +1,4 @@
-import type {ComparisonFunction} from './types';
+import type {ComparisonFunction} from './types.js';
 
 function numericalComparison(a: number, b: number): number {
     return a - b;

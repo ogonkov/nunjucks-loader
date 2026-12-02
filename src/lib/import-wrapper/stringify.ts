@@ -1,12 +1,12 @@
 import type {LoaderContext} from 'webpack';
 
-import {stringifyRequest} from '../utils/stringify-request';
+import {stringifyRequest} from '../utils/stringify-request.js';
 
-import {ImportLiteral} from './ImportLiteral';
-import type {ImportWrapper} from './ImportWrapper';
-import {isSymbol} from './is-symbol';
-import {normalizeTrailingSlash} from './normalize-trailing-slash';
-import type {ImportLiteralOrSymbol} from './types';
+import {ImportLiteral} from './ImportLiteral.js';
+import type {ImportWrapper} from './ImportWrapper.js';
+import {isSymbol} from './is-symbol.js';
+import {normalizeTrailingSlash} from './normalize-trailing-slash.js';
+import type {ImportLiteralOrSymbol} from './types.js';
 
 
 export function stringify(loaderContext: LoaderContext<unknown>, templateImport: ImportWrapper) {

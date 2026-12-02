@@ -3,10 +3,10 @@ import path from 'path';
 
 import webpack, {type Stats} from 'webpack';
 
-import {createTestRegistry} from './registry';
-import type {CompilerOptions} from './types';
+import {createTestRegistry} from './registry.js';
+import type {CompilerOptions} from './types.js';
 
-const registry = createTestRegistry(path.resolve(__dirname, '..'));
+const registry = createTestRegistry(path.resolve(import.meta.dirname, '..'));
 
 export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
     const testCase = registry[fixture];
@@ -23,19 +23,19 @@ export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
         mode: 'development',
         devtool: false,
         target: 'node',
-        context: __dirname,
+        context: import.meta.dirname,
         entry: `./${testCase.fixture}`,
         output: {
             libraryTarget: 'commonjs2',
-            path: path.join(__dirname, 'bundles'),
-            filename: `${bundleName}.js`,
+            path: path.join(import.meta.dirname, 'bundles'),
+            filename: `${bundleName}.cjs`,
             assetModuleFilename: 'bundles/[path][name][ext]'
         },
         module: {
             rules: [{
                 test: /\.njk$/,
                 use: {
-                    loader: path.resolve(__dirname, '../src/index.ts'),
+                    loader: path.resolve(import.meta.dirname, '../src/index.ts'),
                     options: {...testCase.options, ...options}
                 }
             }, {
@@ -48,6 +48,7 @@ export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
             }]
         },
         resolve: {
+            extensionAlias: {'.js': ['.ts', '.js']},
             extensions: ['.ts', '...']
         }
     }, function(error, stats) {

@@ -1,4 +1,4 @@
-import type {LoaderOptions} from '../src/lib/types';
+import type {LoaderOptions} from '../src/lib/types.js';
 
 export type CompiledTemplate = (context?: Record<string, unknown>) => string | Promise<string>;
 

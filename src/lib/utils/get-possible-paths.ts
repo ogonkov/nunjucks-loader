@@ -1,6 +1,6 @@
-import type {ImportWrapper} from '../import-wrapper/ImportWrapper';
+import type {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
 
-import {resolveSearchPaths} from './resolve-search-paths';
+import {resolveSearchPaths} from './resolve-search-paths.js';
 
 export function getPossiblePaths(paths: ImportWrapper[], searchPaths: string[]) {
     return paths.map(function(possiblePath): [ImportWrapper, ImportWrapper[]] {

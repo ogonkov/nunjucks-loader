@@ -1,5 +1,5 @@
-import type {NullableLoaderOptions} from './types';
-import {hasOwnProperty} from './utils/has-own-property';
+import type {NullableLoaderOptions} from './types.js';
+import {hasOwnProperty} from './utils/has-own-property.js';
 
 export function normalizeLoaderOptions(loaderOptions: NullableLoaderOptions) {
     // Treat explicit nulls as omitted options before applying defaults.

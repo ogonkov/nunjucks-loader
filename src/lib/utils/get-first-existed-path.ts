@@ -2,7 +2,7 @@ import fs from 'fs';
 import {glob} from 'node:fs/promises';
 import {promisify} from 'util';
 
-import type {ImportWrapper} from '../import-wrapper/ImportWrapper';
+import type {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
 
 
 const fsAccess = promisify(fs.access);

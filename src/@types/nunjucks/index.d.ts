@@ -1,5 +1,5 @@
 import 'nunjucks';
-import './browser';
+import './browser.js';
 
 declare module 'nunjucks' {
     export interface PrecompiledTemplate {

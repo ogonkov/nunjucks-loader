@@ -1,14 +1,14 @@
-import {getStringBase64Hash} from '../utils/get-string-base64-hash';
-import {toRegExpSource} from '../utils/to-regexp-source';
-import {unquote} from '../utils/unquote';
+import {getStringBase64Hash} from '../utils/get-string-base64-hash.js';
+import {toRegExpSource} from '../utils/to-regexp-source.js';
+import {unquote} from '../utils/unquote.js';
 
-import {ImportLiteral} from './ImportLiteral';
-import {ImportSymbol} from './ImportSymbol';
-import {getType} from './get-type';
-import {isSymbol} from './is-symbol';
-import {optimizeImportLiterals} from './optimize-import-literals';
-import {throwNotSymbolOrLiteral} from './throw-not-symbol-or-literal';
-import type {ImportLiteralOrSymbol, MapCallback} from './types';
+import {ImportLiteral} from './ImportLiteral.js';
+import {ImportSymbol} from './ImportSymbol.js';
+import {getType} from './get-type.js';
+import {isSymbol} from './is-symbol.js';
+import {optimizeImportLiterals} from './optimize-import-literals.js';
+import {throwNotSymbolOrLiteral} from './throw-not-symbol-or-literal.js';
+import type {ImportLiteralOrSymbol, MapCallback} from './types.js';
 
 function setImportValue(instance: ImportWrapper, importValue: ImportLiteralOrSymbol[]) {
     instance.importValue = importValue;

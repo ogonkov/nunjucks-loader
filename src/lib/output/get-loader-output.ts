@@ -1,8 +1,8 @@
-import {ASSETS_KEY} from '../../public/static-extension/contants';
-import {TEMPLATE_DEPENDENCIES} from '../constants';
+import {ASSETS_KEY} from '../../public/static-extension/contants.js';
+import {TEMPLATE_DEPENDENCIES} from '../constants.js';
 
-import {getModuleOutput} from './get-module-output';
-import type {LoaderOutputOptions} from './types';
+import {getModuleOutput} from './get-module-output.js';
+import type {LoaderOutputOptions} from './types.js';
 
 
 export function getLoaderOutput({

@@ -1,5 +1,5 @@
-import {isSymbolOrLiteral} from './is-symbol-or-literal';
-import type {ImportLiteralOrSymbol} from './types';
+import {isSymbolOrLiteral} from './is-symbol-or-literal.js';
+import type {ImportLiteralOrSymbol} from './types.js';
 
 export function throwNotSymbolOrLiteral(
     methodName: string,

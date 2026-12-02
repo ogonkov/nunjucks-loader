@@ -1,11 +1,11 @@
 import type {LoaderContext} from 'webpack';
 
-import {IMPORTS_PREFIX} from '../constants';
-import {toVar} from '../utils/to-var';
+import {IMPORTS_PREFIX} from '../constants.js';
+import {toVar} from '../utils/to-var.js';
 
-import {getDynamicImport} from './get-dynamic-import';
-import {getDynamicMeta} from './get-dynamic-meta';
-import type {ImportPair} from './types';
+import {getDynamicImport} from './get-dynamic-import.js';
+import {getDynamicMeta} from './get-dynamic-meta.js';
+import type {ImportPair} from './types.js';
 
 
 export function getAssets(assets: ImportPair[]) {

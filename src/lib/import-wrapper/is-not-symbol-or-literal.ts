@@ -1,6 +1,6 @@
-import {ImportLiteral} from './ImportLiteral';
-import {isSymbol} from './is-symbol';
-import type {Predicate, UnknownFunction} from './types';
+import {ImportLiteral} from './ImportLiteral.js';
+import {isSymbol} from './is-symbol.js';
+import type {Predicate, UnknownFunction} from './types.js';
 
 
 function and(...fns: Predicate[]): Predicate {

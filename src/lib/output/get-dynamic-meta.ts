@@ -1,7 +1,7 @@
-import {TEMPLATE_DEPENDENCIES} from '../constants';
-import type {ImportWrapper} from '../import-wrapper/ImportWrapper';
+import {TEMPLATE_DEPENDENCIES} from '../constants.js';
+import type {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
 
-import type {DynamicMetaOptions} from './types';
+import type {DynamicMetaOptions} from './types.js';
 
 
 

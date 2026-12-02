@@ -1,6 +1,6 @@
 import type {JSONSchemaType} from 'ajv';
 
-import type {NullableLoaderOptions} from './types';
+import type {NullableLoaderOptions} from './types.js';
 
 const schema = {
   title: 'Simple Nunjucks Loader options',

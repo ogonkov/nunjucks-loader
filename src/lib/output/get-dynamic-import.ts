@@ -1,11 +1,11 @@
 import type {LoaderContext} from 'webpack';
 
-import type {ImportWrapper} from '../import-wrapper/ImportWrapper';
-import {stringify} from '../import-wrapper/stringify';
-import {getImportStr} from '../utils/get-import-str';
-import {stringifyRequest} from '../utils/stringify-request';
+import type {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
+import {stringify} from '../import-wrapper/stringify.js';
+import {getImportStr} from '../utils/get-import-str.js';
+import {stringifyRequest} from '../utils/stringify-request.js';
 
-import type {DynamicImportOptions} from './types';
+import type {DynamicImportOptions} from './types.js';
 
 
 export function getDynamicImport(loaderContext: LoaderContext<unknown>, assetPath: ImportWrapper, assetImport: ImportWrapper, {

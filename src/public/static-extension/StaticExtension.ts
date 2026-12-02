@@ -1,10 +1,10 @@
 import type {Extension, parser, nodes as NunjucksNodes} from 'nunjucks';
 
-import {getModule} from '../utils/get-module';
-import {getRegexMatches} from '../utils/get-regex-matches';
+import {getModule} from '../utils/get-module.js';
+import {getRegexMatches} from '../utils/get-regex-matches.js';
 
-import {ASSETS_KEY} from './contants';
-import type {AssetMeta, StaticArguments} from './types';
+import {ASSETS_KEY} from './contants.js';
+import type {AssetMeta, StaticArguments} from './types.js';
 
 function isDynamicAsset(asset: AssetMeta): asset is Extract<AssetMeta, {path: RegExp}> {
     return typeof asset.path !== 'string';

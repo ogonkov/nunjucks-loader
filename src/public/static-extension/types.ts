@@ -1,6 +1,6 @@
 import type {Context} from 'nunjucks';
 
-import type {ASSETS_KEY} from './contants';
+import type {ASSETS_KEY} from './contants.js';
 
 export type AssetMeta =
     | {
