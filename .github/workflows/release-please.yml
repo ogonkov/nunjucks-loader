@@ -1,0 +1,19 @@
+name: Release Please
+
+on:
+  push:
+    branches: [trunk-v1]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@v5
+        with:
+          release-type: node
+          target-branch: trunk-v1
+          versioning-strategy: always-bump-minor

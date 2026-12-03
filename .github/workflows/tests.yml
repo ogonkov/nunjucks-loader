@@ -29,7 +29,7 @@ jobs:
       uses: actions/setup-node@v1
       with:
         node-version: ${{ matrix.node-version }}
-    - uses: actions/cache@v1
+    - uses: actions/cache@v4
       id: cache-node-modules
       with:
         path: node_modules
