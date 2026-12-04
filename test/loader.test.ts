@@ -77,6 +77,12 @@ describe('Advanced compilation', function() {
         await expect(output()).resolves.toMatchSnapshot();
     });
 
+    test('should render a macro imported with dynamic from import', async function() {
+        const output = await compiler('fixtures/templates/dynamic-from-import.njk', loaderBaseOptions);
+
+        await expect(output()).resolves.toMatchSnapshot();
+    });
+
     test('should distinguish dynamic includes with overlapping paths', async function() {
         const output = await compiler('fixtures/templates/overlapping-dynamic-includes.njk', loaderBaseOptions);
 

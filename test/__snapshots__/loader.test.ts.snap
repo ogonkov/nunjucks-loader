@@ -181,6 +181,18 @@ SECOND
 "
 `;
 
+exports[`Advanced compilation should render a macro imported with dynamic from import 1`] = `
+"
+
+
+<div class="field">
+  <input type="text" name="user"
+         value="" />
+</div>
+
+"
+`;
+
 exports[`Advanced compilation should render dynamic template dependencies 1`] = `
 "<!DOCTYPE html>
 <html lang="en">

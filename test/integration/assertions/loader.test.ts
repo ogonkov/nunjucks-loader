@@ -27,6 +27,7 @@ for (const mode of ['cjs', 'esm'] as const) {
         testTemplate('should compile templates with non-relative paths', 'fixtures/django_project/app_example/templates/main/main.njk');
 
         testTemplate('should render dynamic template dependencies', 'fixtures/templates/dynamic.njk');
+        testTemplate('should render a macro imported with dynamic from import', 'fixtures/templates/dynamic-from-import.njk');
         testTemplate('should distinguish dynamic includes with overlapping paths', 'fixtures/templates/overlapping-dynamic-includes.njk');
 
         describe('globals', function() {
