@@ -1,8 +1,6 @@
 import nunjucks from 'nunjucks';
 
-import {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
-
-import {getAddNodeValue} from './get-add-node-value.js';
+import {getPathExpression} from './get-path-expression.js';
 
 
 export function getDependenciesTemplates(nodes: nunjucks.nodes.Root) {
@@ -21,16 +19,9 @@ export function getDependenciesTemplates(nodes: nunjucks.nodes.Root) {
         if (template === null) {
             throw new TypeError('Template node has no template expression');
         }
-        if (!('value' in template) || typeof template.value !== 'string') {
-            const templateImport = getAddNodeValue(template);
-
-            return new Error(
-                `Dynamic templates expressions is not yet supported. Skipping ${
-                    templateImport.toString()
-                }.`
-            );
-        }
-
-        return new ImportWrapper().addLiteral(template.value);
+        const templateImport = getPathExpression(template);
+        return templateImport?.importValue.length
+            ? templateImport
+            : new Error('Unsupported template path expression');
     });
 }

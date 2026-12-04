@@ -1,9 +1,11 @@
-{% set name = 'base.njk' %}
-{% extends 'test/fixtures/assets/' + name %}
+{% set name = 'se' %}
+{% extends 'test/fixtures/ba' + name + '.njk' %}
 
-{% block body %}
+{% block content %}
     {% set macroName = 'simple' %}
     {% import 'test/fixtures/' + macroName + '-macro.njk' as form %}
 
     {{ form.field('user') }}
+    {% set partial = 'ton' %}
+    {% include 'test/fixtures/but' + partial + '.njk' %}
 {% endblock %}

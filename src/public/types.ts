@@ -5,12 +5,18 @@ export interface CompiledTemplate {
     [block: string]: ContextBlock;
 }
 
+interface CompiledTemplateModule {
+    __nunjucks_precompiled_template__: CompiledTemplate;
+}
+
+type LoadedTemplate = CompiledTemplateModule | {default: CompiledTemplateModule};
+
 export type TemplateDependency = {
     path: string;
     module: CompiledTemplate;
 } | {
     path: RegExp;
-    module: (...args: string[]) => Promise<CompiledTemplate>;
+    module: (...args: string[]) => LoadedTemplate | Promise<LoadedTemplate>;
 };
 
 export type PrecompiledTemplates = Record<string, TemplateDependency>;

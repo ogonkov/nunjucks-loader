@@ -1,14 +1,13 @@
 import nunjucks, {type NodeType} from 'nunjucks';
 
 import {StaticExtension} from '../../public/static-extension/StaticExtension.js';
-import {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
+import type {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
 import {getFirstExistedPath} from '../utils/get-first-existed-path.js';
 import {getPossiblePaths} from '../utils/get-possible-paths.js';
 import {isUniqueAsset} from '../utils/is-unique-asset.js';
 
-import {getAddNodeValue} from './get-add-node-value.js';
 import {getNodesValues} from './get-nodes-values.js';
-import {isLiteral} from './is-literal.js';
+import {getPathExpression} from './get-path-expression.js';
 
 function isExtension(node: NodeType, ExtensionClass: Function) {
     return 'extName' in node ? (
@@ -24,29 +23,7 @@ function getNodeValue(node: nunjucks.nodes.CallExtensionAsync) {
 
     const [asset] = node.args.children;
 
-    if (asset instanceof nunjucks.nodes.Add) {
-        return getAddNodeValue(asset);
-    }
-
-    const value = new ImportWrapper()
-
-    if (asset instanceof nunjucks.nodes.Symbol) {
-        if (typeof asset.value !== 'string') {
-            return;
-        }
-
-        value.addSymbol(asset.value);
-    }
-
-    if (isLiteral(asset)) {
-        if (typeof asset.value !== 'string') {
-            return;
-        }
-
-        value.addLiteral(asset.value);
-    }
-
-    return value;
+    return getPathExpression(asset);
 }
 
 async function filterPaths([path, paths]: [ImportWrapper, ImportWrapper[]]): Promise<[ImportWrapper, ImportWrapper]> {

@@ -174,6 +174,28 @@ exports[`Advanced compilation should compile templates with non-relative paths 1
 "
 `;
 
+exports[`Advanced compilation should render dynamic template dependencies 1`] = `
+"<main>
+    <h1><a href="">Parent</a></h1>
+
+    
+    
+    
+
+    
+<div class="field">
+  <input type="text" name="user"
+         value="" />
+</div>
+
+    
+    <button></button>
+
+
+</main>
+"
+`;
+
 exports[`Simple compilation should compile builtin tags 1`] = `
 "<main>
     <h1><a href="">Parent</a></h1>

@@ -2,6 +2,7 @@ import type {CallbackPrecompiledLoader, PrecompiledLoader} from 'nunjucks/browse
 
 import type {CompiledTemplate, PrecompiledSource, PrecompiledTemplates} from './types.js';
 import {findPathDescriptor} from './utils/find-path-descriptor.js';
+import {getModule} from './utils/get-module.js';
 import {getRegexMatches} from './utils/get-regex-matches.js';
 
 function toSource(path: string, template: CompiledTemplate): PrecompiledSource {
@@ -72,8 +73,8 @@ export class AsyncWebpackPrecompiledLoader extends BasePrecompiledLoader impleme
         }
 
         const captures = typeof path === 'string' ? [] : getRegexMatches(name, path);
-        templateModule(...captures).then(
-            template => callback(null, toSource(name, template)),
+        Promise.resolve(templateModule(...captures)).then(
+            template => callback(null, toSource(name, getModule(template).__nunjucks_precompiled_template__)),
             error => callback(error instanceof Error ? error : new Error(String(error)), null)
         );
     }

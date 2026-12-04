@@ -5,7 +5,6 @@ import {describe, expect, jest, test} from '@jest/globals';
 
 import compiler from './compiler.js';
 import {createTestRegistry} from './registry.js';
-import {statsCompiler} from './stats-compiler.js';
 
 jest.setTimeout(30000);
 
@@ -72,15 +71,10 @@ describe('Advanced compilation', function() {
         expect(output()).toMatchSnapshot();
     });
 
-    test('should output warning for dynamic templates imports', async function() {
-        const {stats} = await statsCompiler('fixtures/templates/dynamic.njk', loaderBaseOptions);
+    test('should render dynamic template dependencies', async function() {
+        const output = await compiler('fixtures/templates/dynamic.njk', loaderBaseOptions);
 
-        expect(stats.toJson().warnings).toContainEqual(expect.objectContaining({
-            message: expect.stringContaining('Skipping "test/fixtures/assets/" + name.')
-        }));
-        expect(stats.toJson().warnings).toContainEqual(expect.objectContaining({
-            message: expect.stringContaining('Skipping "test/fixtures/" + macroName + "-macro.njk".')
-        }));
+        await expect(output()).resolves.toMatchSnapshot();
     });
 
     describe('globals', function() {

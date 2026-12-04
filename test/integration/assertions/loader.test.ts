@@ -1,16 +1,10 @@
-import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
-import {createRequire} from 'node:module';
-import path from 'node:path';
-import {describe, test} from 'node:test';
+import {describe} from 'node:test';
 
 import {createTestRegistry} from '../../registry.js';
 
 import {renders} from './loader-renders.js';
 import {testRender} from './snapshot.js';
-import type {BuildStats} from './types.js';
 
-const {resolve} = createRequire(path.resolve('package.json'));
 const registry = createTestRegistry(process.cwd());
 
 for (const mode of ['cjs', 'esm'] as const) {
@@ -32,13 +26,7 @@ for (const mode of ['cjs', 'esm'] as const) {
     describe(`Advanced compilation (${mode})`, function() {
         testTemplate('should compile templates with non-relative paths', 'fixtures/django_project/app_example/templates/main/main.njk');
 
-        test('should output warning for dynamic templates imports', async function() {
-            const stats: BuildStats = JSON.parse(await readFile(resolve('#dist/stats.json'), 'utf8'));
-            const warnings = stats.children.find(child => child.name === `${mode}-warnings`)?.warnings;
-
-            assert.ok(warnings?.some(warning => warning.message.includes('Skipping "test/fixtures/assets/" + name.')));
-            assert.ok(warnings?.some(warning => warning.message.includes('Skipping "test/fixtures/" + macroName + "-macro.njk".')));
-        });
+        testTemplate('should render dynamic template dependencies', 'fixtures/templates/dynamic.njk');
 
         describe('globals', function() {
             testTemplate('should compile with given globals', 'fixtures/globals/base.njk');

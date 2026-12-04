@@ -41,12 +41,17 @@ describe('render', function() {
 });
 
 describe('isAsync', function() {
-    test('uses async rendering when the template map contains a dynamic entry', async function() {
-        const loadPartial = jest.fn(async (directory: string, name: string) => ({
-            root: ((env, context, frame, runtime, cb) => {
-                cb(null, `${directory}/${name}`);
-            }) satisfies ContextBlock
-        }));
+    test.each([false, true])('renders a dynamic entry (default export: %s)', async function(hasDefault) {
+        const loadPartial = jest.fn((directory: string, name: string) => {
+            const template = {
+                __nunjucks_precompiled_template__: {
+                    root: ((env, context, frame, runtime, cb) => {
+                        cb(null, `${directory}/${name}`);
+                    }) satisfies ContextBlock
+                }
+            };
+            return hasDefault ? Promise.resolve({default: template}) : template;
+        });
         const tpl = runtime({}, {
             templates: {
                 staticEntry: {
