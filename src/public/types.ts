@@ -5,10 +5,15 @@ export interface CompiledTemplate {
     [block: string]: ContextBlock;
 }
 
-export type PrecompiledTemplates = Record<string, {
+export type TemplateDependency = {
     path: string;
     module: CompiledTemplate;
-}>;
+} | {
+    path: RegExp;
+    module: (...args: string[]) => Promise<CompiledTemplate>;
+};
+
+export type PrecompiledTemplates = Record<string, TemplateDependency>;
 
 export interface PrecompiledSource {
     src: {

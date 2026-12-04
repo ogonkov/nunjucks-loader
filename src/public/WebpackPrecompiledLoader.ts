@@ -21,6 +21,9 @@ export class WebpackPrecompiledLoader implements PrecompiledLoader {
         }
 
         const template = this.precompiled[name];
+        if (typeof template.path !== 'string' || typeof template.module === 'function') {
+            return null;
+        }
 
         return {
             src: {
