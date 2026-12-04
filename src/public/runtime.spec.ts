@@ -19,7 +19,10 @@ describe('render', function() {
             extensions: undefined,
             filters: undefined,
             templates: {
-                'foo.njk': precompiled
+                'foo.njk': {
+                    path: 'foo.njk',
+                    module: precompiled
+                }
             }
         });
 

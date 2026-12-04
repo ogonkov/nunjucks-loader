@@ -5,7 +5,10 @@ export interface CompiledTemplate {
     [block: string]: ContextBlock;
 }
 
-export type PrecompiledTemplates = Record<string, CompiledTemplate>;
+export type PrecompiledTemplates = Record<string, {
+    path: string;
+    module: CompiledTemplate;
+}>;
 
 export interface PrecompiledSource {
     src: {

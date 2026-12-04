@@ -20,12 +20,14 @@ export class WebpackPrecompiledLoader implements PrecompiledLoader {
             return null;
         }
 
+        const template = this.precompiled[name];
+
         return {
             src: {
                 type: 'code',
-                obj: this.precompiled[name]
+                obj: template.module
             },
-            path: name
+            path: template.path
         };
     }
 }
