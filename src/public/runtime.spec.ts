@@ -73,7 +73,7 @@ describe('isAsync', function() {
         });
         const tpl = runtime({}, {
             templates: {
-                staticEntry: {
+                'foo.njk': {
                     path: 'foo.njk',
                     module: compile('Foo')
                 },
