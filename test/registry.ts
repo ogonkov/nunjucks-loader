@@ -70,6 +70,7 @@ export function createTestGroups(root: string) {
             entry: {
                 dynamicTemplates: 'fixtures/templates/dynamic.njk',
                 dynamicFromImport: 'fixtures/templates/dynamic-from-import.njk',
+                unsupportedInclude: 'fixtures/templates/unsupported-include.njk',
             }
         },
         {
