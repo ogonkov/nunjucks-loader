@@ -8,7 +8,15 @@ declare module 'nunjucks/browser/nunjucks-slim.js' {
         getSource(name: string): import('../../public/types.js').PrecompiledSource | null;
     }
 
-    export type EnvironmentLoader = Nunjucks.ILoaderAny | PrecompiledLoader;
+    type PrecompiledSource = import('../../public/types.js').PrecompiledSource;
+    type PrecompiledSourceCallback = (error: Error | null, source: PrecompiledSource | null) => void;
+
+    export interface CallbackPrecompiledLoader {
+        async: true;
+        getSource(name: string, callback: PrecompiledSourceCallback): void;
+    }
+
+    export type EnvironmentLoader = Nunjucks.ILoaderAny | PrecompiledLoader | CallbackPrecompiledLoader;
 
     export class Environment extends Nunjucks.Environment {
         constructor(loaders?: EnvironmentLoader | EnvironmentLoader[] | null, options?: Nunjucks.ConfigureOptions);

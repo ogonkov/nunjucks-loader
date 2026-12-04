@@ -43,7 +43,7 @@ export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
                 exclude: /node_modules/,
                 use: 'babel-loader'
             }, {
-                test: /\.(css|txt|md)$/,
+                test: /\.(css|txt|md|svg)$/,
                 type: 'asset/resource'
             }]
         },

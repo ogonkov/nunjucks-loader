@@ -1,51 +1,76 @@
 import nunjucks from 'nunjucks/browser/nunjucks-slim.js';
 
-import {WebpackPrecompiledLoader} from './WebpackPrecompiledLoader.js';
+import {AsyncWebpackPrecompiledLoader, WebpackPrecompiledLoader} from './WebpackPrecompiledLoader.js';
 import type {RenderContext, RuntimeDependencies, RuntimeOptions} from './types.js';
 
 
 export default function runtime(options: RuntimeOptions, {
-    globals,
-    extensions,
-    filters,
-    templates: precompiled
+    globals = {},
+    extensions = {},
+    filters = {},
+    templates: precompiled = {},
+    assets = {}
 }: RuntimeDependencies) {
     if (options.jinjaCompat === true) {
         nunjucks.installJinjaCompat();
     }
 
-    const env = new nunjucks.Environment(
-        new WebpackPrecompiledLoader(precompiled),
-        options
-    );
+    const hasDynamicTemplates = Object.values(precompiled).some(({path}) => typeof path !== 'string');
+    const loader = hasDynamicTemplates
+        ? new AsyncWebpackPrecompiledLoader(precompiled, registerDependencies, () => registerAddons({globals, extensions, filters}))
+        : new WebpackPrecompiledLoader(precompiled);
+    const env = new nunjucks.Environment(loader, options);
 
-    for (const globalName in globals) {
-        if (!Object.prototype.hasOwnProperty.call(globals, globalName)) {
-            continue;
-        }
-
-        env.addGlobal(globalName, globals[globalName].module);
+    function registerDependencies(dependencies: RuntimeDependencies) {
+        Object.assign(precompiled, dependencies.templates);
+        Object.assign(assets, dependencies.assets);
+        Object.assign(globals, dependencies.globals);
+        Object.assign(extensions, dependencies.extensions);
+        Object.assign(filters, dependencies.filters);
+        registerAddons(dependencies);
     }
 
-    for (const extensionName in extensions) {
-        if (!Object.prototype.hasOwnProperty.call(extensions, extensionName)) {
-            continue;
+    function registerAddons({globals, extensions, filters}: RuntimeDependencies) {
+        for (const globalName in globals) {
+            if (!Object.prototype.hasOwnProperty.call(globals, globalName)) {
+                continue;
+            }
+
+            try {
+                env.getGlobal(globalName);
+            } catch {
+                env.addGlobal(globalName, globals[globalName].module);
+            }
         }
 
-        env.addExtension(extensionName, extensions[extensionName].module);
-    }
+        for (const extensionName in extensions) {
+            if (!Object.prototype.hasOwnProperty.call(extensions, extensionName)) {
+                continue;
+            }
 
-    for (const filterName in filters) {
-        if (!Object.prototype.hasOwnProperty.call(filters, filterName)) {
-            continue;
+            if (!env.hasExtension(extensionName)) {
+                env.addExtension(extensionName, extensions[extensionName].module);
+            }
         }
 
-        env.addFilter(
-            filterName,
-            filters[filterName].module,
-            filters[filterName].async === true
-        );
+        for (const filterName in filters) {
+            if (!Object.prototype.hasOwnProperty.call(filters, filterName)) {
+                continue;
+            }
+
+            try {
+                env.getFilter(filterName);
+            } catch {
+                env.addFilter(
+                    filterName,
+                    filters[filterName].module,
+                    filters[filterName].async === true
+                );
+            }
+        }
     }
+
+    registerAddons({globals, extensions, filters});
 
     return {
         render(name: string, ctx?: RenderContext) {
@@ -66,8 +91,9 @@ export default function runtime(options: RuntimeOptions, {
 
         isAsync() {
             return (
+                hasDynamicTemplates ||
                 options.isAsyncTemplate === true ||
-                Object.values(filters ?? {}).some(({async}) => async === true)
+                Object.values(filters).some(({async}) => async === true)
             );
         }
     };

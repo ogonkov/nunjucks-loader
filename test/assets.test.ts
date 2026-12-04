@@ -15,6 +15,12 @@ describe('Assets', function() {
         await expect(output()).resolves.toMatchSnapshot();
     });
 
+    test('should render the same image twice', async function() {
+        const output = await compiler('fixtures/assets/repeated-image.njk', loaderOptions);
+
+        await expect(output()).resolves.toMatchSnapshot();
+    });
+
     test('should load exported static assets', async function() {
         const output = await compiler('fixtures/assets/template-as.njk', loaderOptions);
 

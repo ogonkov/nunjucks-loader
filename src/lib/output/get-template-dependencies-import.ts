@@ -5,6 +5,8 @@ import {getImportStr} from '../utils/get-import-str.js';
 import {stringifyRequest} from '../utils/stringify-request.js';
 import {toVar} from '../utils/to-var.js';
 
+import {getDynamicImport} from './get-dynamic-import.js';
+import {getDynamicMeta} from './get-dynamic-meta.js';
 import type {Assignments, ImportPair, ImportsAndAssignments} from './types.js';
 
 
@@ -73,8 +75,10 @@ function foldDependenciesToImports(
  *
  */
 export function getTemplateDependenciesImport(loaderContext: LoaderContext<unknown>, esModule: boolean, dependencies: ImportPair[]) {
-    return getImports(
-        ...dependencies.reduce<ImportsAndAssignments>(foldDependenciesToImports.bind(null, loaderContext, esModule), ['', {
+    const staticDependencies = dependencies.filter(([, fullPath]) => !fullPath.isDynamic());
+    const dynamicDependencies = dependencies.filter(([, fullPath]) => fullPath.isDynamic());
+    const staticImports = getImports(
+        ...staticDependencies.reduce<ImportsAndAssignments>(foldDependenciesToImports.bind(null, loaderContext, esModule), ['', {
             templates: '',
             globals: '',
             extensions: '',
@@ -82,4 +86,14 @@ export function getTemplateDependenciesImport(loaderContext: LoaderContext<unkno
             assets: ''
         }])
     );
+    const dynamicImports = dynamicDependencies.map(([path, fullPath]) => {
+        const depsKey = path.getHash();
+        const importVar = toVar(`${IMPORTS_PREFIX}_dynamic_dep_${depsKey}`);
+        return `
+            ${getDynamicImport(loaderContext, path, fullPath, {esModule, importVar})}
+            ${getDynamicMeta(path, fullPath, {metaKey: 'templates', importVar, depsKey})}
+        `;
+    }).join('');
+
+    return staticImports + dynamicImports;
 }

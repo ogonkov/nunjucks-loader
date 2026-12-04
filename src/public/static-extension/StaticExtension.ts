@@ -1,5 +1,6 @@
 import type {Extension, parser, nodes as NunjucksNodes} from 'nunjucks';
 
+import {findPathDescriptor} from '../utils/find-path-descriptor.js';
 import {getModule} from '../utils/get-module.js';
 import {getRegexMatches} from '../utils/get-regex-matches.js';
 
@@ -38,24 +39,7 @@ export class StaticExtension implements Extension {
         const exportVar = args.length === 4 ? args[2] : undefined;
         const callback = args.length === 4 ? args[3] : args[2];
         const assets = context.lookup(ASSETS_KEY);
-        let asset: AssetMeta | undefined;
-
-        for (const assetUUID in assets) {
-            if (!Object.prototype.hasOwnProperty.call(assets, assetUUID)) {
-                continue;
-            }
-
-            const assetMeta = assets[assetUUID];
-            if (isDynamicAsset(assetMeta) && assetMeta.path.test(url)) {
-                asset = assetMeta;
-            } else if (assetMeta.path === url) {
-                asset = assetMeta;
-            }
-
-            if (asset) {
-                break;
-            }
-        }
+        const asset = findPathDescriptor(assets, url);
 
         if (!asset) {
             return callback(new Error(

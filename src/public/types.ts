@@ -1,11 +1,28 @@
 import type {ConfigureOptions, ContextBlock, Environment, Extension} from 'nunjucks';
 
+import type {AssetMeta} from './static-extension/types.js';
+
 export interface CompiledTemplate {
     root: ContextBlock;
     [block: string]: ContextBlock;
 }
 
-export type PrecompiledTemplates = Record<string, CompiledTemplate>;
+interface CompiledTemplateModule {
+    __nunjucks_precompiled_template__: CompiledTemplate;
+    __nunjucks_module_dependencies__?: RuntimeDependencies;
+}
+
+type LoadedTemplate = CompiledTemplateModule | {default: CompiledTemplateModule};
+
+export type TemplateDependency = {
+    path: string;
+    module: CompiledTemplate;
+} | {
+    path: RegExp;
+    module: (...args: string[]) => LoadedTemplate | Promise<LoadedTemplate>;
+};
+
+export type PrecompiledTemplates = Record<string, TemplateDependency>;
 
 export interface PrecompiledSource {
     src: {
@@ -29,6 +46,7 @@ export interface RuntimeFilter extends RuntimeAddon<Parameters<Environment['addF
 }
 
 export interface RuntimeDependencies {
+    assets?: Record<string, AssetMeta>;
     globals?: Record<string, RuntimeAddon<unknown>>;
     extensions?: Record<string, RuntimeAddon<Extension>>;
     filters?: Record<string, RuntimeFilter>;

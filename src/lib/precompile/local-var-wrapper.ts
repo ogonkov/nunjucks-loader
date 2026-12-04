@@ -10,9 +10,12 @@ export function localVarWrapper(templates: PrecompiledTemplate[]) {
         const {name, template} = templates[i];
 
         out += `
-            ${TEMPLATE_DEPENDENCIES}.templates[${JSON.stringify(name)}] = (function() {
-                ${template}
-            })();
+            ${TEMPLATE_DEPENDENCIES}.templates[${JSON.stringify(name)}] = {
+                path: ${JSON.stringify(name)},
+                module: (function() {
+                    ${template}
+                })()
+            };
         `;
     }
 
