@@ -79,6 +79,17 @@ export function createTestGroups(root: string) {
             }
         },
         {
+            name: 'concurrentDynamicIncludes',
+            options: {
+                searchPaths: [fixture('')],
+                filters: {profileName: fixture('filters/profile-name-filter.js')},
+                globals: {foobar: fixture('globals/globals.js')}
+            },
+            entry: {
+                concurrentDynamicIncludes: 'fixtures/templates/concurrent-dynamic-includes.njk',
+            }
+        },
+        {
             name: 'globals',
             options: {globals: {foobar: fixture('globals/globals.js')}},
             entry: {

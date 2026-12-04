@@ -53,18 +53,22 @@ export class WebpackPrecompiledLoader extends BasePrecompiledLoader implements P
 export class AsyncWebpackPrecompiledLoader extends BasePrecompiledLoader implements CallbackPrecompiledLoader {
     readonly async = true;
     readonly #registerDependencies: (dependencies: RuntimeDependencies) => void;
+    readonly #registerMissingAddons: () => void;
 
     constructor(
         precompiled: PrecompiledTemplates,
-        registerDependencies: (dependencies: RuntimeDependencies) => void
+        registerDependencies: (dependencies: RuntimeDependencies) => void,
+        registerMissingAddons: () => void
     ) {
         super(precompiled);
         this.#registerDependencies = registerDependencies;
+        this.#registerMissingAddons = registerMissingAddons;
     }
 
     getSource(name: string, callback: Parameters<CallbackPrecompiledLoader['getSource']>[1]): void {
         const source = this.findSource(name);
         if (source) {
+            this.#registerMissingAddons();
             callback(null, source);
             return;
         }
@@ -77,6 +81,7 @@ export class AsyncWebpackPrecompiledLoader extends BasePrecompiledLoader impleme
 
         const {module: templateModule, path} = match;
         if (typeof templateModule !== 'function') {
+            this.#registerMissingAddons();
             callback(null, toSource(name, templateModule));
             return;
         }

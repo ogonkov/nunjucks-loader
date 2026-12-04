@@ -83,6 +83,19 @@ describe('Advanced compilation', function() {
         await expect(output()).resolves.toMatchSnapshot();
     });
 
+    test('should register dynamic template globals in overlapping renders', async function() {
+        const output = await compiler('fixtures/templates/concurrent-dynamic-includes.njk', loaderBaseOptions);
+        const profile = {firstName: 'Ada', lastName: 'Lovelace'};
+        const pendingProfile = Promise.withResolvers<typeof profile>();
+        const firstRender = output({profile: pendingProfile.promise});
+        const secondRender = await output({profile: Promise.resolve(profile)});
+        pendingProfile.resolve(profile);
+
+        expect(secondRender).toContain('<h1>Ada Lovelace</h1>');
+        expect(secondRender).toContain('globals returned value');
+        await expect(firstRender).resolves.toBe(secondRender);
+    });
+
     test('should fail compilation when a literal include is missing despite ignore missing', async function() {
         const output = compiler('fixtures/templates/missing-literal-include.njk', loaderBaseOptions);
 

@@ -17,7 +17,7 @@ export default function runtime(options: RuntimeOptions, {
 
     const hasDynamicTemplates = Object.values(precompiled).some(({path}) => typeof path !== 'string');
     const loader = hasDynamicTemplates
-        ? new AsyncWebpackPrecompiledLoader(precompiled, registerDependencies)
+        ? new AsyncWebpackPrecompiledLoader(precompiled, registerDependencies, () => registerAddons({globals, extensions, filters}))
         : new WebpackPrecompiledLoader(precompiled);
     const env = new nunjucks.Environment(loader, options);
 
@@ -36,7 +36,11 @@ export default function runtime(options: RuntimeOptions, {
                 continue;
             }
 
-            env.addGlobal(globalName, globals[globalName].module);
+            try {
+                env.getGlobal(globalName);
+            } catch {
+                env.addGlobal(globalName, globals[globalName].module);
+            }
         }
 
         for (const extensionName in extensions) {
@@ -44,7 +48,9 @@ export default function runtime(options: RuntimeOptions, {
                 continue;
             }
 
-            env.addExtension(extensionName, extensions[extensionName].module);
+            if (!env.hasExtension(extensionName)) {
+                env.addExtension(extensionName, extensions[extensionName].module);
+            }
         }
 
         for (const filterName in filters) {
@@ -52,11 +58,15 @@ export default function runtime(options: RuntimeOptions, {
                 continue;
             }
 
-            env.addFilter(
-                filterName,
-                filters[filterName].module,
-                filters[filterName].async === true
-            );
+            try {
+                env.getFilter(filterName);
+            } catch {
+                env.addFilter(
+                    filterName,
+                    filters[filterName].module,
+                    filters[filterName].async === true
+                );
+            }
         }
     }
 
