@@ -28,7 +28,7 @@ module.exports = (bundler = 'webpack') => {
                     options: {searchPaths: [consumer], ...options, esModule}
                 }
             }, {
-                test: /\.(css|txt|md)$/,
+                test: /\.(css|txt|md|svg)$/,
                 type: 'asset/resource'
             }]
         },

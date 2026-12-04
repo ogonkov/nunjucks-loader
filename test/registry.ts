@@ -117,6 +117,7 @@ export function createTestGroups(root: string) {
             options: {assetsPaths},
             entry: {
                 assetStatic: 'fixtures/assets/template.njk',
+                assetRepeatedImage: 'fixtures/assets/repeated-image.njk',
                 assetStaticAs: 'fixtures/assets/template-as.njk',
                 assetDynamic: 'fixtures/assets/dynamic.njk',
                 assetDynamicTrailingSlash: 'fixtures/assets/dynamic-trailing-slash.njk',
