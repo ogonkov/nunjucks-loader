@@ -72,6 +72,13 @@ export function createTestGroups(root: string) {
             }
         },
         {
+            name: 'overlappingDynamicIncludes',
+            options: {searchPaths: [fixture('templates')]},
+            entry: {
+                overlappingDynamicIncludes: 'fixtures/templates/overlapping-dynamic-includes.njk',
+            }
+        },
+        {
             name: 'globals',
             options: {globals: {foobar: fixture('globals/globals.js')}},
             entry: {

@@ -77,6 +77,12 @@ describe('Advanced compilation', function() {
         await expect(output()).resolves.toMatchSnapshot();
     });
 
+    test('should distinguish dynamic includes with overlapping paths', async function() {
+        const output = await compiler('fixtures/templates/overlapping-dynamic-includes.njk', loaderBaseOptions);
+
+        await expect(output()).resolves.toMatchSnapshot();
+    });
+
     test('should fail compilation when a literal include is missing despite ignore missing', async function() {
         const output = compiler('fixtures/templates/missing-literal-include.njk', loaderBaseOptions);
 

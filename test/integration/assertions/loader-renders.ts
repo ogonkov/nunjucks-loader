@@ -18,6 +18,7 @@ import jinjaCJS from '#dist/cjs/jinja.cjs';
 import macroCJS from '#dist/cjs/macro.cjs';
 import multipleIncludesCJS from '#dist/cjs/multipleIncludes.cjs';
 import nonRelativeCJS from '#dist/cjs/nonRelative.cjs';
+import overlappingDynamicIncludesCJS from '#dist/cjs/overlappingDynamicIncludes.cjs';
 import singleCJS from '#dist/cjs/single.cjs';
 import asyncExtensionsESM from '#dist/esm/asyncExtensions.mjs';
 import asyncFiltersESM from '#dist/esm/asyncFilters.mjs';
@@ -39,6 +40,7 @@ import jinjaESM from '#dist/esm/jinja.mjs';
 import macroESM from '#dist/esm/macro.mjs';
 import multipleIncludesESM from '#dist/esm/multipleIncludes.mjs';
 import nonRelativeESM from '#dist/esm/nonRelative.mjs';
+import overlappingDynamicIncludesESM from '#dist/esm/overlappingDynamicIncludes.mjs';
 import singleESM from '#dist/esm/single.mjs';
 
 export const renders = {
@@ -52,6 +54,7 @@ export const renders = {
     'fixtures/jinja-syntax.njk': {cjs: jinjaCJS, esm: jinjaESM},
     'fixtures/django_project/app_example/templates/main/main.njk': {cjs: nonRelativeCJS, esm: nonRelativeESM},
     'fixtures/templates/dynamic.njk': {cjs: dynamicTemplatesCJS, esm: dynamicTemplatesESM},
+    'fixtures/templates/overlapping-dynamic-includes.njk': {cjs: overlappingDynamicIncludesCJS, esm: overlappingDynamicIncludesESM},
     'fixtures/globals/base.njk': {cjs: globalsBaseCJS, esm: globalsBaseESM},
     'fixtures/globals/child.njk': {cjs: globalsChildCJS, esm: globalsChildESM},
     'fixtures/globals/multiple.njk': {cjs: globalsMultipleCJS, esm: globalsMultipleESM},
