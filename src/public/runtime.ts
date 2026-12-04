@@ -1,6 +1,6 @@
 import nunjucks from 'nunjucks/browser/nunjucks-slim.js';
 
-import {WebpackPrecompiledLoader} from './WebpackPrecompiledLoader.js';
+import {AsyncWebpackPrecompiledLoader, WebpackPrecompiledLoader} from './WebpackPrecompiledLoader.js';
 import type {RenderContext, RuntimeDependencies, RuntimeOptions} from './types.js';
 
 
@@ -14,10 +14,11 @@ export default function runtime(options: RuntimeOptions, {
         nunjucks.installJinjaCompat();
     }
 
-    const env = new nunjucks.Environment(
-        new WebpackPrecompiledLoader(precompiled),
-        options
-    );
+    const hasDynamicTemplates = Object.values(precompiled ?? {}).some(({path}) => typeof path !== 'string');
+    const loader = hasDynamicTemplates
+        ? new AsyncWebpackPrecompiledLoader(precompiled)
+        : new WebpackPrecompiledLoader(precompiled);
+    const env = new nunjucks.Environment(loader, options);
 
     for (const globalName in globals) {
         if (!Object.prototype.hasOwnProperty.call(globals, globalName)) {
@@ -66,6 +67,7 @@ export default function runtime(options: RuntimeOptions, {
 
         isAsync() {
             return (
+                hasDynamicTemplates ||
                 options.isAsyncTemplate === true ||
                 Object.values(filters ?? {}).some(({async}) => async === true)
             );

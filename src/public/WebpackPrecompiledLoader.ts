@@ -1,8 +1,8 @@
-import type {PrecompiledLoader} from 'nunjucks/browser/nunjucks-slim.js';
+import type {CallbackPrecompiledLoader, PrecompiledLoader} from 'nunjucks/browser/nunjucks-slim.js';
 
 import type {PrecompiledSource, PrecompiledTemplates} from './types.js';
 
-export class WebpackPrecompiledLoader implements PrecompiledLoader {
+abstract class BasePrecompiledLoader {
     precompiled: PrecompiledTemplates;
 
     /**
@@ -15,7 +15,7 @@ export class WebpackPrecompiledLoader implements PrecompiledLoader {
     /**
      * Return a precompiled source descriptor, or null to let another loader resolve it.
      */
-    getSource(name: string): PrecompiledSource | null {
+    protected findSource(name: string): PrecompiledSource | null {
         if (!(name in this.precompiled)) {
             return null;
         }
@@ -32,5 +32,21 @@ export class WebpackPrecompiledLoader implements PrecompiledLoader {
             },
             path: template.path
         };
+    }
+}
+
+export class WebpackPrecompiledLoader extends BasePrecompiledLoader implements PrecompiledLoader {
+    readonly async = false;
+
+    getSource(name: string): PrecompiledSource | null {
+        return this.findSource(name);
+    }
+}
+
+export class AsyncWebpackPrecompiledLoader extends BasePrecompiledLoader implements CallbackPrecompiledLoader {
+    readonly async = true;
+
+    getSource(name: string, callback: Parameters<CallbackPrecompiledLoader['getSource']>[1]): void {
+        callback(null, this.findSource(name));
     }
 }
