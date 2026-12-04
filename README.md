@@ -19,3 +19,4 @@ I you happen to use `nunjucks-loader`, you could be interested in
 * Loading [assets](examples/assets/README.md) from template
 * [`isomorphic`](examples/isomorphic/README.md) app example
 * [`nunjucks-markdown`](examples/markdown/README.md) usage notes
+* [Hot Module Replacement](examples/hmr/README.md) for templates
