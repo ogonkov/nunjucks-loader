@@ -66,6 +66,7 @@ export function createTestGroups(root: string) {
         },
         {
             name: 'dynamicTemplates',
+            options: {assetsPaths},
             entry: {
                 dynamicTemplates: 'fixtures/templates/dynamic.njk',
             }

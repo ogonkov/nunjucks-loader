@@ -1,7 +1,7 @@
 {% set name = 'se' %}
-{% extends 'test/fixtures/ba' + name + '.njk' %}
+{% extends 'test/fixtures/assets/ba' + name + '.njk' %}
 
-{% block content %}
+{% block body %}
     {% set macroName = 'simple' %}
     {% import 'test/fixtures/' + macroName + '-macro.njk' as form %}
 
