@@ -87,7 +87,7 @@ export class AsyncWebpackPrecompiledLoader extends BasePrecompiledLoader impleme
         }
 
         const captures = typeof path === 'string' ? [] : getRegexMatches(name, path);
-        Promise.resolve(templateModule(...captures)).then(template => {
+        Promise.resolve().then(() => templateModule(...captures)).then(template => {
             const {__nunjucks_precompiled_template__, __nunjucks_module_dependencies__} = getModule(template);
             if (__nunjucks_module_dependencies__) {
                 this.#registerDependencies(__nunjucks_module_dependencies__);
