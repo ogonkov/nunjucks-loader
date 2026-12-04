@@ -77,6 +77,18 @@ describe('Advanced compilation', function() {
         await expect(output()).resolves.toMatchSnapshot();
     });
 
+    test('should fail compilation when a literal include is missing despite ignore missing', async function() {
+        const output = compiler('fixtures/templates/missing-literal-include.njk', loaderBaseOptions);
+
+        await expect(output).rejects.toThrow('Template "./unavailable-partial.njk" not found');
+    });
+
+    test('should fail compilation when a dynamic include pattern has no matches despite ignore missing', async function() {
+        const output = compiler('fixtures/templates/missing-dynamic-include.njk', loaderBaseOptions);
+
+        await expect(output).rejects.toThrow('Template ""./unavailable-partial-" + name + ".njk"" not found');
+    });
+
     describe('globals', function() {
         test('should compile with given globals', async function() {
             const output = await compiler('fixtures/globals/base.njk', loaderBaseOptions);

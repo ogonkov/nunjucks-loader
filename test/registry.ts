@@ -125,6 +125,14 @@ export function createTestGroups(root: string) {
                 assetVariables: 'fixtures/assets/dynamic-variable.njk',
             }
         },
+        {
+            name: 'compilationFailures',
+            options: {},
+            entry: {
+                missingLiteralInclude: 'fixtures/templates/missing-literal-include.njk',
+                missingDynamicInclude: 'fixtures/templates/missing-dynamic-include.njk',
+            }
+        },
     ];
 }
 

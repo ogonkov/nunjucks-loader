@@ -4,7 +4,7 @@ const {createTestGroups} = require('../registry.ts');
 
 module.exports = (bundler = 'webpack') => {
     const consumer = process.cwd();
-    const groups = createTestGroups(consumer);
+    const groups = createTestGroups(consumer).filter(({name}) => name !== 'compilationFailures');
 
     return [false, true].flatMap(esModule => groups.map(({name, entry, options}) => ({
         name: `${esModule ? 'esm' : 'cjs'}-${name}`,
