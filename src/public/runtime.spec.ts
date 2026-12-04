@@ -42,9 +42,14 @@ describe('render', function() {
 
 describe('isAsync', function() {
     test('uses async rendering when the template map contains a dynamic entry', async function() {
+        const loadPartial = jest.fn(async (directory: string, name: string) => ({
+            root: ((env, context, frame, runtime, cb) => {
+                cb(null, `${directory}/${name}`);
+            }) satisfies ContextBlock
+        }));
         const tpl = runtime({}, {
             templates: {
-                'foo.njk': {
+                staticEntry: {
                     path: 'foo.njk',
                     module: {
                         root(env, context, frame, runtime, cb) {
@@ -53,14 +58,16 @@ describe('isAsync', function() {
                     }
                 },
                 dynamic: {
-                    path: /^partials\/(.+)\.njk$/,
-                    module: jest.fn<() => Promise<never>>()
+                    path: /^partials\/([^/]+)\/(.+)\.njk$/,
+                    module: loadPartial
                 }
             }
         });
 
         expect(tpl.isAsync()).toBe(true);
         await expect(tpl.renderAsync('foo.njk')).resolves.toBe('Foo');
+        await expect(tpl.renderAsync('partials/nav/header.njk')).resolves.toBe('nav/header');
+        expect(loadPartial).toHaveBeenCalledWith('nav', 'header');
         await expect(tpl.renderAsync('missing.njk')).rejects.toThrow('template not found');
     });
 
