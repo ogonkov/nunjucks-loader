@@ -100,13 +100,18 @@ export class ImportWrapper {
         return getStringBase64Hash(this.toString());
     }
 
-    toString() {
-        const string = this.importValue.join(' + ');
-        if (this.isDynamic()) {
-            return string;
+    toString(mapSymbols = true) {
+        const isDynamic = this.isDynamic();
+        if (mapSymbols && isDynamic) {
+            const args = this.toArgs();
+            let position = 0;
+            return this.importValue.map((part) => (
+                isSymbol(part) ? args[position++] : part
+            )).join(' + ');
         }
 
-        if (this.importValue.length === 1) {
+        const string = this.importValue.join(' + ');
+        if (!isDynamic && this.importValue.length === 1) {
             return unquote(string);
         }
 
@@ -124,9 +129,7 @@ export class ImportWrapper {
     }
 
     toArgs() {
-        return this.importValue.filter(isSymbol).map(function toValue(item) {
-            return item.valueOf();
-        });
+        return this.importValue.filter(isSymbol).map((_, position) => `arg${position}`);
     }
 
     toRegExp() {

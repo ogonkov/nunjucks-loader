@@ -29,7 +29,7 @@ describe('push', function() {
 
         importPath.push(new ImportSymbol('c'));
 
-        expect(importPath.toString()).toBe('a + "b" + c');
+        expect(importPath.toString()).toBe('arg0 + "b" + arg1');
     });
 });
 
@@ -48,7 +48,7 @@ describe('unshift', function() {
         importPath.addLiteral('b');
         importPath.unshift(new ImportSymbol('a'));
 
-        expect(importPath.toString()).toBe('a + "b"');
+        expect(importPath.toString()).toBe('arg0 + "b"');
     });
 });
 
@@ -100,7 +100,7 @@ describe('toString', function() {
 
     it('should return import string', function() {
         expect(templateImport.toString()).toBe(
-            'a + "b"'
+            'arg0 + "b"'
         );
     });
 
@@ -121,13 +121,13 @@ describe('toString', function() {
 });
 
 describe('toArgs', function() {
-    it('should return all symbol names', function() {
+    it('should return positional names for symbols', function() {
         const templateImport = new ImportWrapper();
         templateImport.addLiteral('a').addLiteral('b');
         expect(templateImport.toArgs()).toEqual([]);
 
         templateImport.addSymbol('c');
-        expect(templateImport.toArgs()).toEqual(['c']);
+        expect(templateImport.toArgs()).toEqual(['arg0']);
     });
 });
 
