@@ -69,6 +69,7 @@ export function createTestGroups(root: string) {
             options: {assetsPaths},
             entry: {
                 dynamicTemplates: 'fixtures/templates/dynamic.njk',
+                dynamicPropertyLookup: 'fixtures/templates/dynamic-property-lookup.njk',
                 dynamicFromImport: 'fixtures/templates/dynamic-from-import.njk',
                 unsupportedInclude: 'fixtures/templates/unsupported-include.njk',
             }
