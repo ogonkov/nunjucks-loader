@@ -12,7 +12,7 @@ This Webpack loader compiles [Nunjucks][nunjucks-github] templates.
 
 ## Install
 
-Requires Node.js 22.17.0 or later.
+Requires Node.js 22.17.0 or later, Webpack `^5.27.0`, and Nunjucks `^3.0.0`.
 
 ```bash
 npm install --save-dev simple-nunjucks-loader
@@ -122,19 +122,21 @@ of setup and using assets in loader.
 
 ### Asynchronous support
 
-When loader found async tags or async filters or extensions in the template,
-it calls `render` with callback under the hood, and returns `Promise`,
-instead of render result.
+Templates that use async filters or extensions, the `{% static %}` tag, or
+dynamic template references such as `{% include 'partials/' + name + '.njk' %}`
+return a promise. Use `await` to handle either synchronous or asynchronous
+rendering:
 
-Because of asynchronous nature of Webpack assets loading, all assets, that
-loaded via `{% static %}` tag, make template to return `Promise` too.
+```js
+const html = await template(context);
+```
 
 ## Options
-Loader supports limited number of [Nunjuncks options][nunjucks-docs-configure].
-It's doesn't support `watch` (we use `webpack` own dependencies watch),
-`noCache`, `web` settings and `express`.
 
-All other options get passed to Nunjunks `Environment` during files loading.
+The loader accepts the options listed below and passes the supported
+[Nunjucks options][nunjucks-docs-configure] to the Nunjucks environment.
+Options such as `watch`, `noCache`, `web`, and `express` are unsupported.
+Webpack watches template dependencies.
 
 |Name|Type|Default|Description|
 |:--:|:--:|:-----:|:----------|
@@ -144,7 +146,8 @@ All other options get passed to Nunjunks `Environment` during files loading.
 |**[`globals`](#globals)**|`Object.<string, string>`|`{}`|Map global function to corresponding module|
 |**[`extensions`](#extensions)**|`Object.<string, string>`|`{}`|Map extension to corresponding module|
 |**[`filters`](#filters)**|`Object.<string, string>`|`{}`|Map filters to corresponding module|
-|<!-- Add custom options above -->**`autoescape`**|`{Boolean}`|`true`|See [Nunjuncks options][nunjucks-docs-configure] for description of options below|
+|**`esModule`**|`{Boolean}`|`false`|Generate an ES module instead of a CommonJS module|
+|<!-- Add custom options above -->**`autoescape`**|`{Boolean}`|`true`|See [Nunjucks options][nunjucks-docs-configure] for description of options below|
 |**`throwOnUndefined`**|`{Boolean}`|`false`||
 |**`trimBlocks`**|`{Boolean}`|`false`||
 |**`lstripBlocks`**|`{Boolean}`|`false`||
@@ -170,7 +173,7 @@ Installs Jinja syntax. This option install it for whole bundle.
 ### searchPaths
 
 Loader is searching for full template relative to given string(s) from
-`searchPath` option (or project root, if no paths given).
+`searchPaths` option (or project root, if no paths given).
 
 Path to file couldn't be outside of folders above.
 
@@ -290,15 +293,24 @@ export default {
 
 **extension.js**
 ```js
-// You should use slim bundle to make it work in browser
-import nunjucks from 'nunjucks/browser/nunjucks-slim.js';
+class CustomExtension {
+    tags = ['noop'];
 
-// See example in docs
-// https://mozilla.github.io/nunjucks/api.html#custom-tags
-class CustomExtension {}
+    parse(parser, nodes) {
+        const tag = parser.nextToken();
+        parser.advanceAfterBlockEnd(tag.value);
+        return new nodes.CallExtension(this, 'run');
+    }
+
+    run() {
+        return '';
+    }
+}
 
 export default new CustomExtension();
 ```
+
+Use `{% noop %}` in a template. The tag renders an empty string.
 
 Loader trying to guess which extensions are really used, and keep only required
 imports.
@@ -373,7 +385,7 @@ export default asyncFilter;
 [nunjucks-docs-addglobal]:https://mozilla.github.io/nunjucks/api.html#addglobal
 [nunjucks-docs-addextension]:https://mozilla.github.io/nunjucks/api.html#addextension
 [nunjucks-docs-addfilter]:https://mozilla.github.io/nunjucks/api.html#addfilter
-[django-settings-staticfiles-dirs]: https://docs.djangoproject.com/en/1.11/ref/settings/#std:setting-STATICFILES_DIRS
+[django-settings-staticfiles-dirs]: https://docs.djangoproject.com/en/5.2/ref/settings/#std:setting-STATICFILES_DIRS
 
 [npm-image]:https://img.shields.io/npm/v/simple-nunjucks-loader.svg
 [npm-url]:http://npmjs.org/package/simple-nunjucks-loader
