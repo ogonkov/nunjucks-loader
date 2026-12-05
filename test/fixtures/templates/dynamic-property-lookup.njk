@@ -1,3 +1,4 @@
-{% set obj = { foo: { bar: 'ton' } } %}
+{% set obj = { foo: { bar: 'ton' }, 'foo-bar': { example: 'ton' } } %}
 {% set text = 'Property lookup' %}
 {% include 'test/fixtures/but' + obj.foo.bar + '.njk' %}
+{% include 'test/fixtures/but' + obj['foo-bar'].example + '.njk' %}

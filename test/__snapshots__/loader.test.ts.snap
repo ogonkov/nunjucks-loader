@@ -186,6 +186,8 @@ exports[`Advanced compilation should render a dynamic include with a property lo
 
 <button>Property lookup</button>
 
+<button>Property lookup</button>
+
 "
 `;
 
