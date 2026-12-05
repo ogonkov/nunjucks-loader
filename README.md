@@ -2,7 +2,6 @@
 [![Coverage Status][coverage-image]][coverage-url] 
 [![node][node]][node-url] 
 [![Build Status][build-image]][build-url] 
-![Dependencies Status][dependencies-image]
 
 # Nunjucks templates loader for Webpack
 
@@ -386,4 +385,3 @@ export default asyncFilter;
 [node-url]: https://nodejs.org
 [build-image]:https://github.com/ogonkov/nunjucks-loader/workflows/Tests/badge.svg?branch=master
 [build-url]:https://github.com/ogonkov/nunjucks-loader/actions?query=branch%3Amaster+workflow%3ATests
-[dependencies-image]:https://api.dependabot.com/badges/status?host=github&repo=ogonkov/nunjucks-loader
