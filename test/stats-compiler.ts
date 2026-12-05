@@ -39,10 +39,6 @@ export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
                     options: {...testCase.options, ...options}
                 }
             }, {
-                test: /\.ts$/,
-                exclude: /node_modules/,
-                use: 'babel-loader'
-            }, {
                 test: /\.(css|txt|md|svg)$/,
                 type: 'asset/resource'
             }]
