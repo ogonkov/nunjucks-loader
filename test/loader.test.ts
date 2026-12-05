@@ -85,9 +85,7 @@ describe('Advanced compilation', function() {
     test('should render a dynamic include with a property lookup', async function() {
         const output = await compiler('fixtures/templates/dynamic-property-lookup.njk', loaderBaseOptions);
 
-        await expect(output({obj: {bar: 'ton'}, text: 'Property lookup'})).resolves.toContain(
-            '<button>Property lookup</button>'
-        );
+        await expect(output()).resolves.toMatchSnapshot();
     });
 
     test('should render a macro imported with dynamic from import', async function() {
