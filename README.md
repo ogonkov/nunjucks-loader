@@ -368,8 +368,6 @@ export default asyncFilter;
 
 [nunjucks-github]:https://github.com/mozilla/nunjucks
 [html-webpack-plugin-github]:https://github.com/jantimon/html-webpack-plugin
-[html-webpack-plugin-options]:https://github.com/jantimon/html-webpack-plugin/#options
-[expose-loader-github]:https://github.com/webpack-contrib/expose-loader
 [nunjucks-docs-precompiling]:https://mozilla.github.io/nunjucks/api.html#precompiling
 [nunjucks-docs-configure]:https://mozilla.github.io/nunjucks/api.html#configure
 [nunjucks-docs-addglobal]:https://mozilla.github.io/nunjucks/api.html#addglobal
