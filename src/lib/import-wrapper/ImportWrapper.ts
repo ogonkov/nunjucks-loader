@@ -83,17 +83,6 @@ export class ImportWrapper {
         return new ImportWrapper(this.importValue.map(callback));
     }
 
-    withPositionalSymbols() {
-        let position = 0;
-        return this.map((part) => {
-            if (!isSymbol(part)) {
-                return part;
-            }
-
-            return new ImportSymbol(`arg${position++}`);
-        });
-    }
-
     startsWith(str: string) {
         const [item] = this._optimizedImportValue;
         if (getType(item) !== 'ImportLiteral' || item === void 0) {
@@ -112,11 +101,15 @@ export class ImportWrapper {
     }
 
     toString() {
-        const string = this.importValue.join(' + ');
         if (this.isDynamic()) {
-            return string;
+            const args = this.toArgs();
+            let position = 0;
+            return this.importValue.map((part) => (
+                isSymbol(part) ? args[position++] : part
+            )).join(' + ');
         }
 
+        const string = this.importValue.join(' + ');
         if (this.importValue.length === 1) {
             return unquote(string);
         }
@@ -135,9 +128,7 @@ export class ImportWrapper {
     }
 
     toArgs() {
-        return this.importValue.filter(isSymbol).map(function toValue(item) {
-            return item.valueOf();
-        });
+        return this.importValue.filter(isSymbol).map((_, position) => `arg${position}`);
     }
 
     toRegExp() {

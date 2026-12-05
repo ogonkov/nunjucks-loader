@@ -12,16 +12,19 @@ export function getDynamicImport(loaderContext: LoaderContext<unknown>, assetPat
     esModule,
     importVar
 }: DynamicImportOptions = {}) {
-    if (!assetImport.isDynamic()) {
-        const importPath = stringifyRequest(loaderContext, assetImport.toString());
-        return getImportStr(importPath, esModule)(importVar);
+    const args = assetImport.toArgs();
+    const isDynamicImport = assetImport.isDynamic();
+
+    let importPath;
+    if (isDynamicImport) {
+        importPath = stringify(loaderContext, assetImport).toString();
+    } else {
+        importPath = stringifyRequest(loaderContext, assetImport.toString());
     }
 
-    const generatedImport = assetImport.withPositionalSymbols();
-    const args = generatedImport.toArgs();
-    const importPath = stringify(loaderContext, generatedImport).toString();
-
-    return `const ${importVar} = function(${args.join()}) {
+    return  isDynamicImport ?
+        `const ${importVar} = function(${args.join()}) {
             return ${getImportStr(importPath, esModule, true)()}
-        };`;
+        };` :
+        `${getImportStr(importPath, esModule)(importVar)}`;
 }
