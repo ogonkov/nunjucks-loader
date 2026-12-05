@@ -2,9 +2,10 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "composite": true,
-    "emitDeclarationOnly": true,
+    "noEmitOnError": true,
     "rootDir": "src/public",
-    "outDir": "node_modules/.tmp/tsbuild/public",
+    "outDir": "public",
+    "declarationDir": "node_modules/.tmp/tsbuild/public",
     "tsBuildInfoFile": "node_modules/.tmp/tsbuild/public.tsbuildinfo",
     "lib": [
       "ES2022",

@@ -2,9 +2,10 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "composite": true,
-    "emitDeclarationOnly": true,
+    "noEmitOnError": true,
     "rootDir": "src",
-    "outDir": "node_modules/.tmp/tsbuild/lib",
+    "outDir": ".",
+    "declarationDir": "node_modules/.tmp/tsbuild/lib",
     "tsBuildInfoFile": "node_modules/.tmp/tsbuild/lib.tsbuildinfo",
     "types": [
       "node"

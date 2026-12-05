@@ -10,7 +10,7 @@
     "types"
   ],
   "scripts": {
-    "build:esm": "babel src --env-name esm --extensions .ts --out-dir=. --copy-files --no-copy-ignored --ignore \"src/**/*.spec.ts,src/**/*.d.ts\"",
+    "build:esm": "tsc --build --force tsconfig.lib.json",
     "build:clean": "node contrib/clean-build.js",
     "build": "npm run build:clean && npm run build:esm",
     "lint": "eslint .",
@@ -20,7 +20,7 @@
     "preversion": "./contrib/good-to-go.sh && npm test",
     "postversion": "git push && git push --tags",
     "prepack": "npm run build",
-    "typecheck": "tsc --build"
+    "typecheck": "tsc --build --emitDeclarationOnly"
   },
   "repository": {
     "type": "git",
@@ -39,18 +39,11 @@
     "url": "https://github.com/ogonkov/nunjucks-loader/issues"
   },
   "homepage": "https://ogonkov.github.io/nunjucks-loader/",
-  "dependencies": {
-    "core-js": "^3.50.0"
-  },
   "peerDependencies": {
     "nunjucks": "^3.0.0",
     "webpack": "^5.27.0"
   },
   "devDependencies": {
-    "@babel/cli": "^8.0.6",
-    "@babel/core": "^8.0.7",
-    "@babel/preset-env": "^8.0.7",
-    "@babel/preset-typescript": "^8.0.7",
     "@jest/globals": "^30.5.2",
     "@eslint/js": "^9.39.5",
     "@tsconfig/recommended": "^1.0.14",
@@ -59,7 +52,6 @@
     "@typescript-eslint/eslint-plugin": "^8.73.0",
     "@typescript-eslint/parser": "^8.73.0",
     "ajv": "^8.20.0",
-    "babel-plugin-polyfill-corejs3": "^1.0.0",
     "eslint": "^9.39.5",
     "eslint-import-resolver-node": "^0.3.10",
     "eslint-import-resolver-typescript": "^4.4.5",
