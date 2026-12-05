@@ -383,5 +383,5 @@ export default asyncFilter;
 [coverage-url]:https://coveralls.io/github/ogonkov/nunjucks-loader?branch=master
 [node]: https://img.shields.io/node/v/simple-nunjucks-loader.svg
 [node-url]: https://nodejs.org
-[build-image]:https://github.com/ogonkov/nunjucks-loader/workflows/Tests/badge.svg?branch=master
+[build-image]:https://github.com/ogonkov/nunjucks-loader/actions/workflows/tests.yml/badge.svg?branch=master
 [build-url]:https://github.com/ogonkov/nunjucks-loader/actions?query=branch%3Amaster+workflow%3ATests
