@@ -5,6 +5,7 @@ node_modules
 /public/
 /index.js
 /test/.coverage/
+/test/bundles/
 
 .DS_Store
 

@@ -98,7 +98,7 @@ const config: Config = {
     {
       extensionsToTreatAsEsm: ['.ts'],
       transform: {},
-      resolver: '<rootDir>/contrib/jest-resolver.cjs',
+      moduleNameMapper: {'^(.*)\\.js$': '$1'},
       displayName: 'cjs',
       testPathIgnorePatterns: ['/node_modules/', '<rootDir>/test/integration/'],
       roots: ['<rootDir>/src', '<rootDir>/test'],
@@ -109,7 +109,7 @@ const config: Config = {
     {
       extensionsToTreatAsEsm: ['.ts'],
       transform: {},
-      resolver: '<rootDir>/contrib/jest-resolver.cjs',
+      moduleNameMapper: {'^(.*)\\.js$': '$1'},
       displayName: 'es',
       testPathIgnorePatterns: ['/node_modules/', '<rootDir>/test/integration/'],
       roots: ['<rootDir>/test'],

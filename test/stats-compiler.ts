@@ -1,7 +1,7 @@
+import {randomUUID} from 'crypto';
 import path from 'path';
 
-import {createFsFromVolume, Volume} from 'memfs';
-import webpack, {type OutputFileSystem, type Stats} from 'webpack';
+import webpack, {type Stats} from 'webpack';
 
 import {createTestRegistry} from './registry.js';
 import type {CompilerOptions} from './types.js';
@@ -15,12 +15,11 @@ export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
         throw new Error(`Unknown test case: ${fixture}`);
     }
 
-    const outputFileSystem = createFsFromVolume(new Volume());
-    const bundlePath = path.join(import.meta.dirname, 'bundles/bundle.cjs');
+    const bundleName = randomUUID();
 
-    const {promise, resolve, reject} = Promise.withResolvers<{outputFileSystem: typeof outputFileSystem; bundlePath: string; stats: Stats}>();
+    const {promise, resolve, reject} = Promise.withResolvers<{bundleName: string; stats: Stats}>();
 
-    const compiler = webpack({
+    webpack({
         mode: 'development',
         devtool: false,
         target: 'node',
@@ -29,7 +28,7 @@ export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
         output: {
             libraryTarget: 'commonjs2',
             path: path.join(import.meta.dirname, 'bundles'),
-            filename: path.basename(bundlePath),
+            filename: `${bundleName}.cjs`,
             assetModuleFilename: 'bundles/[path][name][ext]'
         },
         module: {
@@ -48,24 +47,18 @@ export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
             extensionAlias: {'.js': ['.ts', '.js']},
             extensions: ['.ts', '...']
         }
-    });
+    }, function(error, stats) {
+        if (error) {
+            return reject(error);
+        }
 
-    compiler.outputFileSystem = outputFileSystem as unknown as OutputFileSystem;
-    compiler.run(function(error, stats) {
-        compiler.close(function(closeError) {
-            if (error || closeError) {
-                return reject(error || closeError);
-            }
+        if (!stats) {
+            return reject(new Error('Webpack did not return compilation stats'));
+        }
 
-            if (!stats) {
-                return reject(new Error('Webpack did not return compilation stats'));
-            }
-
-            resolve({
-                outputFileSystem,
-                bundlePath,
-                stats
-            });
+        resolve({
+            bundleName,
+            stats
         });
     });
 
