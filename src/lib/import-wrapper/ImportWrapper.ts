@@ -100,8 +100,9 @@ export class ImportWrapper {
         return getStringBase64Hash(this.toString());
     }
 
-    toString() {
-        if (this.isDynamic()) {
+    toString(mapSymbols = true) {
+        const isDynamic = this.isDynamic();
+        if (mapSymbols && isDynamic) {
             const args = this.toArgs();
             let position = 0;
             return this.importValue.map((part) => (
@@ -110,7 +111,7 @@ export class ImportWrapper {
         }
 
         const string = this.importValue.join(' + ');
-        if (this.importValue.length === 1) {
+        if (!isDynamic && this.importValue.length === 1) {
             return unquote(string);
         }
 

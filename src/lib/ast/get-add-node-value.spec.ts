@@ -28,7 +28,7 @@ it('should join add node with variables', function() {
     if (addNode.typename !== 'Add') throw new Error('Expected an add node');
 
     expect(getAddNodeValue(addNode).toString()).toBe(
-        '"a" + b + "c" + d'
+        '"a" + arg0 + "c" + arg1'
     );
 });
 

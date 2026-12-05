@@ -31,7 +31,7 @@ async function filterPaths([path, paths]: [ImportWrapper, ImportWrapper[]]): Pro
         const importPath = await getFirstExistedPath(paths);
         return [path, importPath];
     } catch (error) {
-        throw new Error(`Asset "${path}" not found`, {cause: error});
+        throw new Error(`Asset "${path.toString(false)}" not found`, {cause: error});
     }
 }
 
