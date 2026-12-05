@@ -68,6 +68,7 @@ jobs:
 
   coverage-finished:
     needs: tests
+    permissions: {}
     runs-on: ubuntu-latest
     steps:
     - name: Finish Coveralls build
