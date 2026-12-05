@@ -63,3 +63,15 @@ jobs:
         github-token: ${{ secrets.GITHUB_TOKEN }}
         file: ./test/.coverage/lcov.info
         format: lcov
+        parallel: true
+        flag-name: ${{ matrix.os }}
+
+  coverage-finished:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+    - name: Finish Coveralls build
+      uses: coverallsapp/github-action@v2
+      with:
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        parallel-finished: true
