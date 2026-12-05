@@ -83,6 +83,17 @@ export class ImportWrapper {
         return new ImportWrapper(this.importValue.map(callback));
     }
 
+    withPositionalSymbols() {
+        let position = 0;
+        return this.map((part) => {
+            if (!isSymbol(part)) {
+                return part;
+            }
+
+            return new ImportSymbol(`arg${position++}`);
+        });
+    }
+
     startsWith(str: string) {
         const [item] = this._optimizedImportValue;
         if (getType(item) !== 'ImportLiteral' || item === void 0) {
