@@ -6,7 +6,6 @@ const nodeVersion = packageJson.engines.node;
 
 export default function(api) {
     const isESM = api.env('esm');
-    const isTest = api.env('test');
 
     return {
         targets: {node: nodeVersion.split(' || ')[0].replace(/^[^\d]*/, '')},
@@ -15,8 +14,7 @@ export default function(api) {
             ['@babel/preset-env', {modules: isESM ? false : 'commonjs'}]
         ],
         plugins: [
-            ['babel-plugin-polyfill-corejs3', {method: 'usage-global', version: coreJs.version}],
-            ...(isTest ? ['@babel/plugin-transform-dynamic-import'] : [])
+            ['babel-plugin-polyfill-corejs3', {method: 'usage-global', version: coreJs.version}]
         ]
     };
 };
