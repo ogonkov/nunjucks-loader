@@ -20,8 +20,7 @@ export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
 
     const {promise, resolve, reject} = Promise.withResolvers<{outputFileSystem: typeof outputFileSystem; bundlePath: string; stats: Stats}>();
 
-    webpack({
-        plugins: [compiler => { compiler.outputFileSystem = outputFileSystem as unknown as OutputFileSystem; }],
+    const compiler = webpack({
         mode: 'development',
         devtool: false,
         target: 'node',
@@ -49,19 +48,24 @@ export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
             extensionAlias: {'.js': ['.ts', '.js']},
             extensions: ['.ts', '...']
         }
-    }, function(error, stats) {
-        if (error) {
-            return reject(error);
-        }
+    });
 
-        if (!stats) {
-            return reject(new Error('Webpack did not return compilation stats'));
-        }
+    compiler.outputFileSystem = outputFileSystem as unknown as OutputFileSystem;
+    compiler.run(function(error, stats) {
+        compiler.close(function(closeError) {
+            if (error || closeError) {
+                return reject(error || closeError);
+            }
 
-        resolve({
-            outputFileSystem,
-            bundlePath,
-            stats
+            if (!stats) {
+                return reject(new Error('Webpack did not return compilation stats'));
+            }
+
+            resolve({
+                outputFileSystem,
+                bundlePath,
+                stats
+            });
         });
     });
 
