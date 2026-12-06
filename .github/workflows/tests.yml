@@ -17,10 +17,9 @@ on:
     paths:
       - '.github/workflows/**'
       - '*.js'
-      - '*.mjs'
       - '*.ts'
       - 'tsconfig*.json'
-      - 'contrib/**'
+      - 'contrib/clean-build.js'
       - 'src/**'
       - 'test/**'
       - 'package.json'
