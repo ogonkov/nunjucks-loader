@@ -1,8 +1,11 @@
 import type {LoaderContext} from 'webpack';
 
+import {stringifyRequest} from '../utils/stringify-request.js';
+
 import {ImportLiteral} from './ImportLiteral.js';
 import type {ImportWrapper} from './ImportWrapper.js';
 import {isSymbol} from './is-symbol.js';
+import {normalizeTrailingSlash} from './normalize-trailing-slash.js';
 import type {ImportLiteralOrSymbol} from './types.js';
 
 
@@ -12,10 +15,8 @@ export function stringify(loaderContext: LoaderContext<unknown>, templateImport:
             return value;
         }
 
-        const request = value.valueOf();
-        const nextValue = loaderContext.utils.contextify(loaderContext.context, request);
-        const needsTrailingSlash = request.endsWith('/') && !nextValue.endsWith('/');
-        return new ImportLiteral(needsTrailingSlash ? `${nextValue}/` : nextValue);
+        let nextValue = stringifyRequest(loaderContext, value.valueOf());
+        return new ImportLiteral(normalizeTrailingSlash(nextValue, value));
     }
 
     return templateImport.map(toStringifiedValue);
