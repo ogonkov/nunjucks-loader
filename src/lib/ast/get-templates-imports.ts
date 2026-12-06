@@ -5,23 +5,23 @@ import {getFirstExistedPath} from '../utils/get-first-existed-path.js';
 import {getPossiblePaths} from '../utils/get-possible-paths.js';
 import {isUniqueTemplate} from '../utils/is-unique-template.js';
 
-import type {TemplateImport, TemplatePaths} from './types.js';
+import type {ResolvedImport, TemplatePaths} from './types.js';
 
 
 /**
  * Find the first existing path
  */
-async function filterPaths([path, paths]: TemplatePaths): Promise<TemplateImport> {
+async function filterPaths([path, paths]: TemplatePaths): Promise<ResolvedImport> {
     try {
         const importPath = await getFirstExistedPath(paths);
-        return [path, importPath];
+        return {original: path, resolved: importPath};
     } catch {
         throw new Error(`Template "${path.toString(false)}" not found`);
     }
 }
 
 
-function filterUniqueTemplates(templates: TemplateImport[]) {
+function filterUniqueTemplates(templates: ResolvedImport[]) {
     return templates.filter(isUniqueTemplate);
 }
 

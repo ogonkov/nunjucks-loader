@@ -1,5 +1,6 @@
 import type {LoaderContext} from 'webpack';
 
+import type {ResolvedImport} from '../ast/types.js';
 import {IMPORTS_PREFIX, TEMPLATE_DEPENDENCIES} from '../constants.js';
 import {getImportStr} from '../utils/get-import-str.js';
 import {stringifyRequest} from '../utils/stringify-request.js';
@@ -7,7 +8,7 @@ import {toVar} from '../utils/to-var.js';
 
 import {getDynamicImport} from './get-dynamic-import.js';
 import {getDynamicMeta} from './get-dynamic-meta.js';
-import type {Assignments, ImportPair, ImportsAndAssignments} from './types.js';
+import type {Assignments, ImportsAndAssignments} from './types.js';
 
 
 function getAssignments(assignments: string) {
@@ -41,7 +42,7 @@ function foldDependenciesToImports(
     loaderContext: LoaderContext<unknown>,
     esModule: boolean,
     [imports, assignment]: ImportsAndAssignments,
-    [, fullPath]: ImportPair,
+    {resolved: fullPath}: ResolvedImport,
     i: number
 ): ImportsAndAssignments {
     const path = stringifyRequest(loaderContext, fullPath.toString());
@@ -74,9 +75,9 @@ function foldDependenciesToImports(
  *     };
  *
  */
-export function getTemplateDependenciesImport(loaderContext: LoaderContext<unknown>, esModule: boolean, dependencies: ImportPair[]) {
-    const staticDependencies = dependencies.filter(([, fullPath]) => !fullPath.isDynamic());
-    const dynamicDependencies = dependencies.filter(([, fullPath]) => fullPath.isDynamic());
+export function getTemplateDependenciesImport(loaderContext: LoaderContext<unknown>, esModule: boolean, dependencies: ResolvedImport[]) {
+    const staticDependencies = dependencies.filter(({resolved: fullPath}) => !fullPath.isDynamic());
+    const dynamicDependencies = dependencies.filter(({resolved: fullPath}) => fullPath.isDynamic());
     const staticImports = getImports(
         ...staticDependencies.reduce<ImportsAndAssignments>(foldDependenciesToImports.bind(null, loaderContext, esModule), ['', {
             templates: '',
@@ -86,7 +87,7 @@ export function getTemplateDependenciesImport(loaderContext: LoaderContext<unkno
             assets: ''
         }])
     );
-    const dynamicImports = dynamicDependencies.map(([path, fullPath]) => {
+    const dynamicImports = dynamicDependencies.map(({original: path, resolved: fullPath}) => {
         const depsKey = path.getHash();
         const importVar = toVar(`${IMPORTS_PREFIX}_dynamic_dep_${depsKey}`);
         return `

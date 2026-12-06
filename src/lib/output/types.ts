@@ -1,8 +1,7 @@
 import type {AddonWrapper} from '../addons-wrapper/AddonWrapper.js';
 import type {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
-import type {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
+import type {ResolvedImport} from '../ast/types.js';
 
-export type ImportPair = [path: ImportWrapper, importPath: ImportWrapper];
 export type AddonOutput = Pick<AddonWrapper, 'importStatement' | 'dependencyInject'>;
 export type FilterOutput = Pick<FilterWrapper, 'importStatement' | 'dependencyInject'>;
 
@@ -26,8 +25,8 @@ export interface LoaderOutputOptions {
 }
 
 export interface TemplateImportsOptions {
-    assets: ImportPair[];
-    dependencies: ImportPair[];
+    assets: ResolvedImport[];
+    dependencies: ResolvedImport[];
     extensions: AddonWrapper[];
     filters: FilterWrapper[];
     globals: AddonWrapper[];

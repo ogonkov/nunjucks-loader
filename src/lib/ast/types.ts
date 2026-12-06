@@ -14,8 +14,12 @@ export interface ExtensionAddon extends NamedAddon {
 
 export type ExtensionReference = string | object;
 export type UsageMatcher<TNode, TAddon> = (node: TNode) => (addon: TAddon) => boolean;
-export type TemplateImport = [path: ImportWrapper, importPath: ImportWrapper];
 export type TemplatePaths = [path: ImportWrapper, paths: ImportWrapper[]];
+
+export interface ResolvedImport {
+    original: ImportWrapper;
+    resolved: ImportWrapper;
+}
 
 export interface TemplateDependencyMetadata {
     templateReferences: (ImportWrapper | Error)[];
