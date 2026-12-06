@@ -1,4 +1,3 @@
-import type {nodes} from 'nunjucks';
 import type {LoaderContext} from 'webpack';
 
 import type {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
@@ -6,7 +5,6 @@ import {getFirstExistedPath} from '../utils/get-first-existed-path.js';
 import {getPossiblePaths} from '../utils/get-possible-paths.js';
 import {isUniqueTemplate} from '../utils/is-unique-template.js';
 
-import {getDependenciesTemplates} from './get-dependencies-templates.js';
 import type {TemplateImport, TemplatePaths} from './types.js';
 
 
@@ -27,8 +25,8 @@ function filterUniqueTemplates(templates: TemplateImport[]) {
     return templates.filter(isUniqueTemplate);
 }
 
-export function getTemplatesImports(loaderContext: LoaderContext<unknown>, nodes: nodes.Root, searchPaths: string[]) {
-    const templateDeps = getDependenciesTemplates(nodes).filter(function(dep): dep is ImportWrapper {
+export function getTemplatesImports(loaderContext: LoaderContext<unknown>, references: (ImportWrapper | Error)[], searchPaths: string[]) {
+    const templateDeps = references.filter(function(dep): dep is ImportWrapper {
         if (dep instanceof Error) {
             loaderContext.emitWarning(dep);
 

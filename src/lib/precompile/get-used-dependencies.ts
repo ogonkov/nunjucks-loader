@@ -4,6 +4,7 @@ import type {LoaderContext} from 'webpack';
 import type {AddonWrapper} from '../addons-wrapper/AddonWrapper.js';
 import type {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
 import {getAssets} from '../ast/get-assets.js';
+import {getDependenciesTemplates} from '../ast/get-dependencies-templates.js';
 import {getGlobalCallNames} from '../ast/get-global-call-names.js';
 import {getTemplatesImports} from '../ast/get-templates-imports.js';
 import {getUsedExtensions} from '../ast/get-used-extensions.js';
@@ -29,8 +30,9 @@ export async function getUsedDependencies(
     } = loaderOptions;
 
     const indexedGlobals = indexAddonPaths(globals);
+    const templateReferences = getDependenciesTemplates(nodes);
     const [templates, assets, globalWrappers] = await Promise.all([
-        getTemplatesImports(loaderContext, nodes, searchPaths),
+        getTemplatesImports(loaderContext, templateReferences, searchPaths),
         getAssets(nodes, assetsPaths),
         getAddonsMeta(indexedGlobals.items, {
             es: esModule,
