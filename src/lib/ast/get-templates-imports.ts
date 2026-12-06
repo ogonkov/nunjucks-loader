@@ -1,24 +1,11 @@
 import type {LoaderContext} from 'webpack';
 
 import type {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
-import {getFirstExistedPath} from '../utils/get-first-existed-path.js';
 import {getPossiblePaths} from '../utils/get-possible-paths.js';
 import {isUniqueTemplate} from '../utils/is-unique-template.js';
 
-import type {ResolvedImport, TemplatePaths} from './types.js';
-
-
-/**
- * Find the first existing path
- */
-async function filterPaths([path, paths]: TemplatePaths): Promise<ResolvedImport> {
-    try {
-        const importPath = await getFirstExistedPath(paths);
-        return {original: path, resolved: importPath};
-    } catch {
-        throw new Error(`Template "${path.toString(false)}" not found`);
-    }
-}
+import {resolveImport} from './resolve-import.js';
+import type {ResolvedImport} from './types.js';
 
 
 function filterUniqueTemplates(templates: ResolvedImport[]) {
@@ -36,7 +23,10 @@ export function getTemplatesImports(loaderContext: LoaderContext<unknown>, refer
         return true;
     });
     const possiblePaths = getPossiblePaths(templateDeps, searchPaths);
-    const resolvedTemplates = possiblePaths.map(filterPaths);
+    const resolvedTemplates = possiblePaths.map(candidate => resolveImport(
+        candidate,
+        path => new Error(`Template "${path}" not found`)
+    ));
 
     return Promise.all(resolvedTemplates).then(filterUniqueTemplates);
 }
