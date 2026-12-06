@@ -28,6 +28,8 @@ on:
 jobs:
   tests:
     name: tests (${{ matrix.os }})
+    permissions:
+      contents: read
 
     env:
       NODE_OPTIONS: "--trace-warnings"
