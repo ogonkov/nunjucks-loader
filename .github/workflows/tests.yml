@@ -7,18 +7,19 @@ on:
   push:
     branches:
       - master
+      - beta
       - trunk-v*
   pull_request:
     branches:
       - master
+      - beta
       - trunk-v*
     paths:
       - '.github/workflows/**'
       - '*.js'
-      - '*.mjs'
       - '*.ts'
       - 'tsconfig*.json'
-      - 'contrib/**'
+      - 'contrib/clean-build.js'
       - 'src/**'
       - 'test/**'
       - 'package.json'
@@ -26,6 +27,9 @@ on:
 
 jobs:
   tests:
+    name: tests (${{ matrix.os }})
+    permissions:
+      contents: read
 
     env:
       NODE_OPTIONS: "--trace-warnings"
@@ -35,21 +39,24 @@ jobs:
     strategy:
       matrix:
         os: [windows-latest, ubuntu-latest]
-        node-version: [24.x]
 
     steps:
     - uses: actions/checkout@v7
-    - name: Use Node.js ${{ matrix.node-version }}
+
+    - name: Set up Node.js
+      id: node
       uses: actions/setup-node@v7
       with:
-        node-version: ${{ matrix.node-version }}
+        node-version-file: .nvmrc
+
     - uses: actions/cache@v6
       id: cache-node-modules
       with:
         path: node_modules
-        key: ${{ matrix.os }}-node-${{ matrix.node-version }}-${{ hashFiles('**/package.json') }}
+        key: ${{ matrix.os }}-node-${{ steps.node.outputs.node-version }}-${{ hashFiles('**/package.json') }}
         restore-keys: |
-          ${{ matrix.os }}-node-${{ matrix.node-version }}-
+          ${{ matrix.os }}-node-${{ steps.node.outputs.node-version }}-
+
     - run: npm install
       if: steps.cache-node-modules.outputs.cache-hit != 'true'
     - run: npm run typecheck
