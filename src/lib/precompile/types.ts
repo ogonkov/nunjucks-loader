@@ -6,6 +6,11 @@ import type {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
 
 export type AddonPaths = Record<string, string>;
 
+export interface IndexedAddonPaths {
+    ids: string[];
+    items: AddonPaths;
+}
+
 export interface DependencyOptions {
     loaderContext: LoaderContext<unknown>;
     es: boolean;
