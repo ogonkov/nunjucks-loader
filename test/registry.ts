@@ -69,6 +69,7 @@ export function createTestGroups(root: string) {
             options: {assetsPaths},
             entry: {
                 dynamicTemplates: 'fixtures/templates/dynamic.njk',
+                dynamicPropertyLookup: 'fixtures/templates/dynamic-property-lookup.njk',
                 dynamicFromImport: 'fixtures/templates/dynamic-from-import.njk',
                 unsupportedInclude: 'fixtures/templates/unsupported-include.njk',
             }
@@ -140,6 +141,7 @@ export function createTestGroups(root: string) {
                 assetRepeatedImage: 'fixtures/assets/repeated-image.njk',
                 assetStaticAs: 'fixtures/assets/template-as.njk',
                 assetDynamic: 'fixtures/assets/dynamic.njk',
+                assetDynamicPropertyLookup: 'fixtures/assets/dynamic-property-lookup.njk',
                 assetDynamicTrailingSlash: 'fixtures/assets/dynamic-trailing-slash.njk',
                 assetDynamicAs: 'fixtures/assets/dynamic-as.njk',
                 assetVariables: 'fixtures/assets/dynamic-variable.njk',

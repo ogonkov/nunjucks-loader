@@ -2,6 +2,7 @@ import nunjucks from 'nunjucks';
 
 import {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
 
+import {getPathSymbol} from './get-path-symbol.js';
 import {isLiteral} from './is-literal.js';
 
 /**
@@ -29,8 +30,9 @@ export function getAddNodeValue(node: unknown) {
             continue;
         }
 
-        if (node instanceof nunjucks.nodes.Symbol && typeof node.value === 'string') {
-            value.addSymbol(node.value);
+        const symbol = getPathSymbol(node);
+        if (symbol !== undefined) {
+            value.addSymbol(symbol);
             continue;
         }
 
