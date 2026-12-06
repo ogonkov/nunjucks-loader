@@ -3,12 +3,8 @@ import type {LoaderContext} from 'webpack';
 
 import type {AddonWrapper} from '../addons-wrapper/AddonWrapper.js';
 import type {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
-import {getAssetReferences} from '../ast/get-asset-references.js';
 import {getAssets} from '../ast/get-assets.js';
-import {getDependenciesTemplates} from '../ast/get-dependencies-templates.js';
-import {getExtensionReferences} from '../ast/get-extension-references.js';
-import {getFilterNames} from '../ast/get-filter-names.js';
-import {getGlobalCallNames} from '../ast/get-global-call-names.js';
+import {getTemplateDependencyMetadata} from '../ast/get-template-dependency-metadata.js';
 import {getTemplatesImports} from '../ast/get-templates-imports.js';
 import {getUsedExtensions} from '../ast/get-used-extensions.js';
 import {getUsedFilters} from '../ast/get-used-filters.js';
@@ -35,8 +31,13 @@ export async function getUsedDependencies(
 
     const indexedGlobals = indexAddonPaths(globals);
     const indexedFilters = indexAddonPaths(filters);
-    const templateReferences = getDependenciesTemplates(nodes);
-    const assetReferences = getAssetReferences(nodes);
+    const {
+        templateReferences,
+        assetReferences,
+        globalCallNames,
+        filterNames,
+        extensionReferences
+    } = getTemplateDependencyMetadata(nodes);
     const [templates, assets, globalWrappers] = await Promise.all([
         getTemplatesImports(loaderContext, templateReferences, searchPaths),
         getAssets(assetReferences, assetsPaths),
@@ -47,9 +48,8 @@ export async function getUsedDependencies(
         })
     ]);
 
-    const usedGlobalNames = getUsedGlobals(getGlobalCallNames(nodes), indexedGlobals);
-    const usedFilterNames = getUsedFilters(getFilterNames(nodes), indexedFilters);
-    const extensionReferences = getExtensionReferences(nodes);
+    const usedGlobalNames = getUsedGlobals(globalCallNames, indexedGlobals);
+    const usedFilterNames = getUsedFilters(filterNames, indexedFilters);
 
     return {
         templates,

@@ -16,3 +16,11 @@ export type ExtensionReference = string | object;
 export type UsageMatcher<TNode, TAddon> = (node: TNode) => (addon: TAddon) => boolean;
 export type TemplateImport = [path: ImportWrapper, importPath: ImportWrapper];
 export type TemplatePaths = [path: ImportWrapper, paths: ImportWrapper[]];
+
+export interface TemplateDependencyMetadata {
+    templateReferences: (ImportWrapper | Error)[];
+    assetReferences: ImportWrapper[];
+    globalCallNames: Set<string>;
+    filterNames: Set<string>;
+    extensionReferences: ExtensionReference[];
+}
