@@ -6,6 +6,7 @@ import type {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
 import {getAssetReferences} from '../ast/get-asset-references.js';
 import {getAssets} from '../ast/get-assets.js';
 import {getDependenciesTemplates} from '../ast/get-dependencies-templates.js';
+import {getExtensionReferences} from '../ast/get-extension-references.js';
 import {getFilterNames} from '../ast/get-filter-names.js';
 import {getGlobalCallNames} from '../ast/get-global-call-names.js';
 import {getTemplatesImports} from '../ast/get-templates-imports.js';
@@ -48,13 +49,14 @@ export async function getUsedDependencies(
 
     const usedGlobalNames = getUsedGlobals(getGlobalCallNames(nodes), indexedGlobals);
     const usedFilterNames = getUsedFilters(getFilterNames(nodes), indexedFilters);
+    const extensionReferences = getExtensionReferences(nodes);
 
     return {
         templates,
         globals: usedGlobalNames
             .map(name => globalWrappers.find(global => global.name === name))
             .filter(global => global !== undefined),
-        extensions: getUsedExtensions(nodes, extensions),
+        extensions: getUsedExtensions(extensionReferences, extensions),
         filters: usedFilterNames
             .map(name => filterWrappers.find(filter => filter.name === name))
             .filter(filter => filter !== undefined),

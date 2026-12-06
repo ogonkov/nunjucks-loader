@@ -1,18 +1,14 @@
-import type {nodes, NodeType} from 'nunjucks';
-
 import {toListItem} from '../utils/to-list-item.js';
 
-import type {NamedAddon, NodeConstructor, UsageMatcher} from './types.js';
+import type {NamedAddon, UsageMatcher} from './types.js';
 
 /**
- * Filter list of nodes
+ * Match references to addons in first-use order, keeping one addon per name.
  */
-export function getUsagesOf<TNode extends NodeType>(nodeType: NodeConstructor<TNode>, nodes: nodes.Root) {
-    const nodesOfType = nodes.findAll(nodeType);
-
-    function filterNodes<TAddon extends NamedAddon>(list: TAddon[], callback: UsageMatcher<TNode, TAddon>) {
+export function getUsagesOf<TReference>(references: readonly TReference[]) {
+    function matchAddons<TAddon extends NamedAddon>(list: TAddon[], callback: UsageMatcher<TReference, TAddon>) {
         return (
-            nodesOfType
+            references
                 .map(toListItem(list, callback))
                 .filter((addon): addon is TAddon => Boolean(addon))
                 .filter(({name: addonName}, i, list) => (
@@ -21,5 +17,5 @@ export function getUsagesOf<TNode extends NodeType>(nodeType: NodeConstructor<TN
         );
     }
 
-    return filterNodes;
+    return matchAddons;
 }
