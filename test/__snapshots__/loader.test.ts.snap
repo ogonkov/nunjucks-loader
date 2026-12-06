@@ -181,6 +181,16 @@ SECOND
 "
 `;
 
+exports[`Advanced compilation should render a dynamic include with a property lookup 1`] = `
+"
+
+<button>Property lookup</button>
+
+<button>Property lookup</button>
+
+"
+`;
+
 exports[`Advanced compilation should render a macro imported with dynamic from import 1`] = `
 "
 
