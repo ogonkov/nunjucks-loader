@@ -1,30 +1,7 @@
-import nunjucks, {type NodeType} from 'nunjucks';
-
-import {StaticExtension} from '../../public/static-extension/StaticExtension.js';
 import type {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
 import {getFirstExistedPath} from '../utils/get-first-existed-path.js';
 import {getPossiblePaths} from '../utils/get-possible-paths.js';
 import {isUniqueAsset} from '../utils/is-unique-asset.js';
-
-import {getNodesValues} from './get-nodes-values.js';
-import {getPathExpression} from './get-path-expression.js';
-
-function isExtension(node: NodeType, ExtensionClass: Function) {
-    return 'extName' in node ? (
-        node.extName instanceof ExtensionClass ||
-        node.extName === ExtensionClass.name
-    ) : false;
-}
-
-function getNodeValue(node: nunjucks.nodes.CallExtensionAsync) {
-    if (!isExtension(node, StaticExtension)) {
-        return;
-    }
-
-    const [asset] = node.args.children;
-
-    return getPathExpression(asset);
-}
 
 async function filterPaths([path, paths]: [ImportWrapper, ImportWrapper[]]): Promise<[ImportWrapper, ImportWrapper]> {
     try {
@@ -35,12 +12,8 @@ async function filterPaths([path, paths]: [ImportWrapper, ImportWrapper[]]): Pro
     }
 }
 
-export function getAssets(nodes: nunjucks.nodes.Root, searchAssets: string | string[]) {
-    const assets = getNodesValues(
-        nodes,
-        nunjucks.nodes.CallExtensionAsync,
-        getNodeValue
-    ).filter(isUniqueAsset);
+export function getAssets(references: ImportWrapper[], searchAssets: string | string[]) {
+    const assets = references.filter(isUniqueAsset);
     const possiblePaths = getPossiblePaths(assets, ([] as string[]).concat(searchAssets));
     const resolvedAssets = possiblePaths.map(filterPaths);
 
