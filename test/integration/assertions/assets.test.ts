@@ -8,6 +8,7 @@ for (const mode of ['cjs', 'esm'] as const) {
         testRender('should load static assets', renders['fixtures/assets/template.njk'][mode]);
         testRender('should load exported static assets', renders['fixtures/assets/template-as.njk'][mode]);
         testRender('should load dynamic assets', renders['fixtures/assets/dynamic.njk'][mode]);
+        testRender('should load dynamic assets with property lookups', renders['fixtures/assets/dynamic-property-lookup.njk'][mode]);
         testRender('should load dynamic assets with trailing slashes', renders['fixtures/assets/dynamic-trailing-slash.njk'][mode]);
         testRender('should load exported dynamic assets', renders['fixtures/assets/dynamic-as.njk'][mode]);
         testRender('should load variables', renders['fixtures/assets/dynamic-variable.njk'][mode]);

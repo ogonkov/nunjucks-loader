@@ -33,6 +33,12 @@ describe('Assets', function() {
         await expect(output()).resolves.toMatchSnapshot();
     });
 
+    test('should load dynamic assets with property lookups', async function() {
+        const output = await compiler('fixtures/assets/dynamic-property-lookup.njk', loaderOptions);
+
+        await expect(output()).resolves.toMatchSnapshot();
+    });
+
     test('should load dynamic assets with trailing slashes', async function() {
         const output = await compiler('fixtures/assets/dynamic-trailing-slash.njk', loaderOptions);
 
