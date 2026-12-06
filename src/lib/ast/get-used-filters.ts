@@ -1,12 +1,5 @@
-import nunjucks from 'nunjucks';
+import type {IndexedAddonPaths} from '../precompile/types.js';
 
-import {getUsagesOf} from './get-usages-of.js';
-import type {NamedAddon} from './types.js';
-
-export function getUsedFilters<T extends NamedAddon>(nodes: nunjucks.nodes.Root, instances: T[]) {
-    return getUsagesOf(nunjucks.nodes.Filter, nodes)(
-        instances, ({name}) => (
-            ({name: filterName}) => filterName === name?.value
-        )
-    );
+export function getUsedFilters(filterNames: ReadonlySet<string>, filters: IndexedAddonPaths) {
+    return [...filterNames].filter(name => filters.ids.includes(name));
 }

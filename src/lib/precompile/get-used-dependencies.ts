@@ -6,6 +6,7 @@ import type {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
 import {getAssetReferences} from '../ast/get-asset-references.js';
 import {getAssets} from '../ast/get-assets.js';
 import {getDependenciesTemplates} from '../ast/get-dependencies-templates.js';
+import {getFilterNames} from '../ast/get-filter-names.js';
 import {getGlobalCallNames} from '../ast/get-global-call-names.js';
 import {getTemplatesImports} from '../ast/get-templates-imports.js';
 import {getUsedExtensions} from '../ast/get-used-extensions.js';
@@ -20,17 +21,19 @@ export async function getUsedDependencies(
     loaderContext: LoaderContext<unknown>,
     nodes: nodes.Root,
     extensions: AddonWrapper[],
-    filters: FilterWrapper[],
+    filterWrappers: FilterWrapper[],
     loaderOptions: UsedDependenciesOptions
 ) {
     const {
         searchPaths,
         assetsPaths,
         globals,
+        filters,
         esModule
     } = loaderOptions;
 
     const indexedGlobals = indexAddonPaths(globals);
+    const indexedFilters = indexAddonPaths(filters);
     const templateReferences = getDependenciesTemplates(nodes);
     const assetReferences = getAssetReferences(nodes);
     const [templates, assets, globalWrappers] = await Promise.all([
@@ -44,6 +47,7 @@ export async function getUsedDependencies(
     ]);
 
     const usedGlobalNames = getUsedGlobals(getGlobalCallNames(nodes), indexedGlobals);
+    const usedFilterNames = getUsedFilters(getFilterNames(nodes), indexedFilters);
 
     return {
         templates,
@@ -51,7 +55,9 @@ export async function getUsedDependencies(
             .map(name => globalWrappers.find(global => global.name === name))
             .filter(global => global !== undefined),
         extensions: getUsedExtensions(nodes, extensions),
-        filters: getUsedFilters(nodes, filters),
+        filters: usedFilterNames
+            .map(name => filterWrappers.find(filter => filter.name === name))
+            .filter(filter => filter !== undefined),
         assets
     };
 }
