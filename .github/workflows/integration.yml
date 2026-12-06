@@ -2,9 +2,9 @@ name: Package integration
 
 on:
   push:
-    branches: [master, trunk-v*]
+    branches: [master, beta, trunk-v*]
   pull_request:
-    branches: [master, trunk-v*]
+    branches: [master, beta, trunk-v*]
     paths:
       - '.github/workflows/**'
       - '.github/actions/test-consumer/**'

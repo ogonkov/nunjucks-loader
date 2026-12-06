@@ -7,10 +7,12 @@ on:
   push:
     branches:
       - master
+      - beta
       - trunk-v*
   pull_request:
     branches:
       - master
+      - beta
       - trunk-v*
     paths:
       - '.github/workflows/**'
