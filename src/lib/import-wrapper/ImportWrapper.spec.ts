@@ -104,6 +104,16 @@ describe('toString', function() {
         );
     });
 
+    it('should distinguish literal text from positional arguments', function() {
+        const literal = new ImportWrapper().addLiteral('partials/').addSymbol('name')
+            .addLiteral('.mid" + arg1 + ".njk');
+        const dynamic = new ImportWrapper().addLiteral('partials/').addSymbol('name')
+            .addLiteral('.mid').addSymbol('variant').addLiteral('.njk');
+
+        expect(literal.toString()).toBe(String.raw`"partials/" + arg0 + ".mid\" + arg1 + \".njk"`);
+        expect(literal.toString()).not.toBe(dynamic.toString());
+    });
+
     it('should return raw string', function() {
         expect(templateImport.toGlob()).toBe('*b');
     });

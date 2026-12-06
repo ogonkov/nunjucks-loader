@@ -106,7 +106,7 @@ export class ImportWrapper {
             const args = this.toArgs();
             let position = 0;
             return this.importValue.map((part) => (
-                isSymbol(part) ? args[position++] : part
+                isSymbol(part) ? args[position++] : JSON.stringify(part.valueOf())
             )).join(' + ');
         }
 
