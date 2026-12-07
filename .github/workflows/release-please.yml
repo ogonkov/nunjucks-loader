@@ -3,9 +3,7 @@ name: Release Please
 on:
   push:
     branches: [master, beta]
-  workflow_run:
-    workflows: [Release As]
-    types: [completed]
+  workflow_dispatch:
 
 jobs:
   release:
