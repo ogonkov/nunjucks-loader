@@ -5,12 +5,18 @@ import {getPossiblePaths} from '../utils/get-possible-paths.js';
 import type {ResolvedImport, TemplatePaths} from './types.js';
 
 export function resolveImports(
-    references: ImportWrapper[],
+    references: (ImportWrapper | Error)[],
     searchPaths: string[],
-    notFound: (path: string, cause: unknown) => Error
+    notFound: (path: string, cause: unknown) => Error,
+    filterReference: (reference: ImportWrapper | Error) => reference is ImportWrapper =
+        (reference): reference is ImportWrapper => !(reference instanceof Error)
 ): Promise<ResolvedImport[]> {
     const seen = new Set<string>();
-    const uniqueReferences = references.filter(function(reference) {
+    const uniqueReferences = references.filter(function(reference): reference is ImportWrapper {
+        if (!filterReference(reference)) {
+            return false;
+        }
+
         const key = reference.toString();
         if (seen.has(key)) {
             return false;
