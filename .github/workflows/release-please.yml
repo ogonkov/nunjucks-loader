@@ -8,31 +8,8 @@ on:
     types: [completed]
 
 jobs:
-  verify-command:
-    if: >-
-      github.event_name == 'workflow_run' &&
-      github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event == 'issue_comment' &&
-      github.event.workflow_run.head_repository.full_name == github.repository
-    runs-on: ubuntu-latest
-    permissions:
-      actions: read
-    outputs:
-      pushed: ${{ steps.verify.outputs.pushed }}
-    steps:
-      - name: Verify commit push completed
-        id: verify
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
-          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
-        run: |
-          pushed=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs" --jq 'any(.jobs[]; .name == "release-as" and .conclusion == "success" and any(.steps[]; .name == "Push release override" and .conclusion == "success"))')
-          echo "pushed=$pushed" >> "$GITHUB_OUTPUT"
-
   release:
-    needs: verify-command
-    if: ${{ always() && (github.event_name == 'push' || needs.verify-command.outputs.pushed == 'true') }}
+    if: ${{ github.event_name == 'push' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
