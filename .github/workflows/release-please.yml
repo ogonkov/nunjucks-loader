@@ -9,7 +9,6 @@ on:
 
 jobs:
   release:
-    if: ${{ github.event_name == 'push' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
