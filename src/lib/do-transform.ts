@@ -2,6 +2,7 @@ import {fileURLToPath} from 'node:url';
 
 import type {LoaderContext} from 'webpack';
 
+import {getTemplateDependencyMetadata} from './ast/get-template-dependency-metadata.js';
 import {hasAsyncTags} from './ast/has-async-tags.js';
 import {getLoaderOutput} from './output/get-loader-output.js';
 import {getTemplateImports} from './output/get-template-imports.js';
@@ -42,6 +43,7 @@ export async function doTransform(source: string, loaderContext: LoaderContext<u
         }
     );
     const nodes = await getAST(source, extensionsInstances, nunjucksOptions);
+    const metadata = getTemplateDependencyMetadata(nodes);
     const {
         assets,
         templates: dependencies,
@@ -50,7 +52,7 @@ export async function doTransform(source: string, loaderContext: LoaderContext<u
         filters
     } = await getUsedDependencies(
         loaderContext,
-        nodes,
+        metadata,
         extensionsInstances,
         {
             ...options,

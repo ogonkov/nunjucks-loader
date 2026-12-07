@@ -1,21 +1,20 @@
-import type {nodes} from 'nunjucks';
 import type {LoaderContext} from 'webpack';
 
 import {AddonWrapper} from '../addons-wrapper/AddonWrapper.js';
 import {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
 import {getAssets} from '../ast/get-assets.js';
-import {getTemplateDependencyMetadata} from '../ast/get-template-dependency-metadata.js';
 import {getTemplatesImports} from '../ast/get-templates-imports.js';
 import {getUsedExtensions} from '../ast/get-used-extensions.js';
 import {getUsedFilters} from '../ast/get-used-filters.js';
 import {getUsedGlobals} from '../ast/get-used-globals.js';
+import type {TemplateDependencyMetadata} from '../ast/types.js';
 
 import {indexAddonPaths} from './index-addon-paths.js';
 import type {UsedDependenciesOptions} from './types.js';
 
 export async function getUsedDependencies(
     loaderContext: LoaderContext<unknown>,
-    nodes: nodes.Root,
+    metadata: TemplateDependencyMetadata,
     extensions: AddonWrapper[],
     loaderOptions: UsedDependenciesOptions
 ) {
@@ -35,7 +34,7 @@ export async function getUsedDependencies(
         globalCallNames,
         filterNames,
         extensionReferences
-    } = getTemplateDependencyMetadata(nodes);
+    } = metadata;
     const templatesPromise = getTemplatesImports(loaderContext, templateReferences, searchPaths);
     const assetsPromise = getAssets(assetReferences, assetsPaths);
     const usedGlobalNames = getUsedGlobals(globalCallNames, indexedGlobals);
