@@ -194,6 +194,20 @@ describe('Advanced compilation', function() {
             expect(output()).toMatchSnapshot();
         });
 
+        test('should render with an unused filter module missing', async function() {
+            const fixture = 'fixtures/filters/single.njk';
+            const options = {
+                ...loaderBaseOptions,
+                filters: {
+                    ...registry[fixture].options.filters,
+                    unused: path.join(import.meta.dirname, 'fixtures/filters/missing-filter.js')
+                }
+            };
+            const output = await compiler(fixture, options);
+
+            expect(output()).toMatch(/^15\s*$/);
+        });
+
         test('should compile multiple instances of same filter', async function() {
             const output = await compiler('fixtures/filters/multiple.njk', loaderBaseOptions);
 

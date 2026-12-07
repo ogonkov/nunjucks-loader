@@ -6,9 +6,9 @@ import {hasAsyncTags} from './ast/has-async-tags.js';
 import {getLoaderOutput} from './output/get-loader-output.js';
 import {getTemplateImports} from './output/get-template-imports.js';
 import {configureEnvironment} from './precompile/configure-environment.js';
+import {getAddonsMeta} from './precompile/get-addons-meta.js';
 import {getAST} from './precompile/get-ast.js';
 import {getUsedDependencies} from './precompile/get-used-dependencies.js';
-import {loadDependencies} from './precompile/load-dependencies.js';
 import {precompileToLocalVar} from './precompile/precompile-to-local-var.js';
 import type {TransformOptions} from './types.js';
 
@@ -30,18 +30,15 @@ export async function doTransform(source: string, loaderContext: LoaderContext<u
         dev: options.dev ?? loaderContext.mode === 'development'
     };
 
-    const {
-        extensions: extensionsInstances,
-        filters: filtersInstances
-    } = loadDependencies(
+    const extensionsInstances = getAddonsMeta(
         {
             StaticExtension: staticExtensionPath,
             ...options.extensions
         },
-        options.filters,
         {
             loaderContext,
-            es: options.esModule
+            es: options.esModule,
+            type: 'extensions'
         }
     );
     const nodes = await getAST(source, extensionsInstances, nunjucksOptions);
@@ -55,7 +52,6 @@ export async function doTransform(source: string, loaderContext: LoaderContext<u
         loaderContext,
         nodes,
         extensionsInstances,
-        filtersInstances,
         {
             ...options,
             searchPaths: normalizedSearchPaths
@@ -81,7 +77,7 @@ export async function doTransform(source: string, loaderContext: LoaderContext<u
         searchPaths: normalizedSearchPaths,
         options: nunjucksOptions,
         extensions: extensionsInstances,
-        filters: filtersInstances
+        filters
     });
     const outputPrecompiled = precompileToLocalVar(source, resourcePathImport, env);
 

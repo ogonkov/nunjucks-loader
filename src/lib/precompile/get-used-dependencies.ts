@@ -2,7 +2,7 @@ import type {nodes} from 'nunjucks';
 import type {LoaderContext} from 'webpack';
 
 import {AddonWrapper} from '../addons-wrapper/AddonWrapper.js';
-import type {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
+import {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
 import {getAssets} from '../ast/get-assets.js';
 import {getTemplateDependencyMetadata} from '../ast/get-template-dependency-metadata.js';
 import {getTemplatesImports} from '../ast/get-templates-imports.js';
@@ -17,7 +17,6 @@ export async function getUsedDependencies(
     loaderContext: LoaderContext<unknown>,
     nodes: nodes.Root,
     extensions: AddonWrapper[],
-    filterWrappers: FilterWrapper[],
     loaderOptions: UsedDependenciesOptions
 ) {
     const {
@@ -50,14 +49,18 @@ export async function getUsedDependencies(
     const [templates, assets] = await Promise.all([templatesPromise, assetsPromise]);
 
     const usedFilterNames = getUsedFilters(filterNames, indexedFilters);
+    const filterWrappers = usedFilterNames.map(name => new FilterWrapper({
+        name,
+        importPath: indexedFilters.items[name],
+        es: esModule,
+        loaderContext
+    }));
 
     return {
         templates,
         globals: globalWrappers,
         extensions: getUsedExtensions(extensionReferences, extensions),
-        filters: usedFilterNames
-            .map(name => filterWrappers.find(filter => filter.name === name))
-            .filter(filter => filter !== undefined),
+        filters: filterWrappers,
         assets
     };
 }
