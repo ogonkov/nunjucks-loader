@@ -1,0 +1,78 @@
+name: Release As
+
+on:
+  issue_comment:
+    types: [created]
+
+jobs:
+  release-as:
+    if: >-
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/release-as ') &&
+      contains(github.event.issue.labels.*.name, 'autorelease: pending')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Authorize command and verify release PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.event.comment.user.login }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          permission=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$ACTOR/permission" --jq '.permission')
+          case "$permission" in
+            admin|maintain|write) ;;
+            *) exit 1 ;;
+          esac
+
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" | jq -e --arg repo "$GITHUB_REPOSITORY" '
+            .state == "open" and
+            .base.ref == "beta" and
+            .head.repo.full_name == $repo and
+            (.head.ref | startswith("release-please--branches--beta--")) and
+            any(.labels[]; .name == "autorelease: pending")
+          ' > /dev/null
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.x'
+          package-manager-cache: false
+
+      - name: Validate version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+          COMMENT: ${{ github.event.comment.body }}
+        run: |
+          version="${COMMENT#/release-as }"
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+$ ]] ||
+             ! normalized=$(npx --yes semver@7 -- "$version") ||
+             [[ "$normalized" != "$version" ]]; then
+            gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+              --body 'Invalid beta version. Expected /release-as 4.0.0-beta.1.'
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v7
+        with:
+          ref: beta
+
+      - name: Push release override
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          current=$(node -p "require('./package.json').version")
+          if ! npx --yes semver@7 -r ">$current" --include-prerelease -- "$VERSION" > /dev/null; then
+            gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+              --body "Requested version must be greater than $current."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "chore: release $VERSION" -m "Release-As: $VERSION"
+          git push origin HEAD:beta
+
