@@ -38,15 +38,14 @@ export async function getUsedDependencies(
         filterNames,
         extensionReferences
     } = getTemplateDependencyMetadata(nodes);
-    const [templates, assets, globalWrappers] = await Promise.all([
-        getTemplatesImports(loaderContext, templateReferences, searchPaths),
-        getAssets(assetReferences, assetsPaths),
-        getAddonsMeta(indexedGlobals.items, {
-            es: esModule,
-            type: 'globals',
-            loaderContext
-        })
-    ]);
+    const templatesPromise = getTemplatesImports(loaderContext, templateReferences, searchPaths);
+    const assetsPromise = getAssets(assetReferences, assetsPaths);
+    const globalWrappers = getAddonsMeta(indexedGlobals.items, {
+        es: esModule,
+        type: 'globals',
+        loaderContext
+    });
+    const [templates, assets] = await Promise.all([templatesPromise, assetsPromise]);
 
     const usedGlobalNames = getUsedGlobals(globalCallNames, indexedGlobals);
     const usedFilterNames = getUsedFilters(filterNames, indexedFilters);
