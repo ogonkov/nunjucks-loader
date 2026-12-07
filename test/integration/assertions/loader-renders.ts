@@ -4,6 +4,7 @@ import builtinFiltersCJS from '#dist/cjs/builtinFilters.cjs';
 import builtinTagsCJS from '#dist/cjs/builtinTags.cjs';
 import childCJS from '#dist/cjs/child.cjs';
 import dynamicFromImportCJS from '#dist/cjs/dynamicFromImport.cjs';
+import dynamicPropertyLookupCJS from '#dist/cjs/dynamicPropertyLookup.cjs';
 import dynamicTemplatesCJS from '#dist/cjs/dynamicTemplates.cjs';
 import extensionsBaseCJS from '#dist/cjs/extensionsBase.cjs';
 import extensionsChildCJS from '#dist/cjs/extensionsChild.cjs';
@@ -27,6 +28,7 @@ import builtinFiltersESM from '#dist/esm/builtinFilters.mjs';
 import builtinTagsESM from '#dist/esm/builtinTags.mjs';
 import childESM from '#dist/esm/child.mjs';
 import dynamicFromImportESM from '#dist/esm/dynamicFromImport.mjs';
+import dynamicPropertyLookupESM from '#dist/esm/dynamicPropertyLookup.mjs';
 import dynamicTemplatesESM from '#dist/esm/dynamicTemplates.mjs';
 import extensionsBaseESM from '#dist/esm/extensionsBase.mjs';
 import extensionsChildESM from '#dist/esm/extensionsChild.mjs';
@@ -56,6 +58,7 @@ export const renders = {
     'fixtures/jinja-syntax.njk': {cjs: jinjaCJS, esm: jinjaESM},
     'fixtures/django_project/app_example/templates/main/main.njk': {cjs: nonRelativeCJS, esm: nonRelativeESM},
     'fixtures/templates/dynamic.njk': {cjs: dynamicTemplatesCJS, esm: dynamicTemplatesESM},
+    'fixtures/templates/dynamic-property-lookup.njk': {cjs: dynamicPropertyLookupCJS, esm: dynamicPropertyLookupESM},
     'fixtures/templates/dynamic-from-import.njk': {cjs: dynamicFromImportCJS, esm: dynamicFromImportESM},
     'fixtures/templates/overlapping-dynamic-includes.njk': {cjs: overlappingDynamicIncludesCJS, esm: overlappingDynamicIncludesESM},
     'fixtures/globals/base.njk': {cjs: globalsBaseCJS, esm: globalsBaseESM},

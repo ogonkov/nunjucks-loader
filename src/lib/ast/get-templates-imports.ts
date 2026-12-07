@@ -18,7 +18,7 @@ async function filterPaths([path, paths]: TemplatePaths): Promise<TemplateImport
         const importPath = await getFirstExistedPath(paths);
         return [path, importPath];
     } catch {
-        throw new Error(`Template "${path}" not found`);
+        throw new Error(`Template "${path.toString(false)}" not found`);
     }
 }
 
