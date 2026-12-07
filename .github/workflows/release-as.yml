@@ -31,9 +31,8 @@ jobs:
           pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")
           jq -e --arg repo "$GITHUB_REPOSITORY" '
             .state == "open" and
-            .base.ref == "beta" and
             .head.repo.full_name == $repo and
-            (.head.ref | startswith("release-please--branches--beta--")) and
+            (.head.ref | startswith("release-please--branches--")) and
             any(.labels[]; .name == "autorelease: pending")
           ' <<< "$pr" > /dev/null
           echo "TARGET_BRANCH=$(jq -r '.base.ref' <<< "$pr")" >> "$GITHUB_ENV"
@@ -50,14 +49,12 @@ jobs:
           COMMENT: ${{ github.event.comment.body }}
         run: |
           version="${COMMENT#/release-as }"
-          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+$ ]] ||
-             ! normalized=$(npx --yes semver@7 -- "$version") ||
-             [[ "$normalized" != "$version" ]]; then
+          if ! normalized=$(npx --yes semver@7 -- "$version"); then
             gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
-              --body 'Invalid beta version. Expected /release-as 4.0.0-beta.1.'
+              --body 'Invalid version. Expected /release-as <version>.'
             exit 1
           fi
-          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "VERSION=$normalized" >> "$GITHUB_ENV"
 
       - uses: actions/checkout@v7
         with:
@@ -68,12 +65,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.issue.number }}
         run: |
-          current=$(node -p "require('./package.json').version")
-          if ! npx --yes semver@7 -r ">$current" --include-prerelease -- "$VERSION" > /dev/null; then
-            gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
-              --body "Requested version must be greater than $current."
-            exit 1
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit --allow-empty -m "chore: release $VERSION" -m "Release-As: $VERSION"
