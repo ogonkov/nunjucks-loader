@@ -22,13 +22,13 @@ export function getUsedDependencies(
         esModule
     } = loaderOptions;
 
-    const indexedGlobals = indexAddonPaths(globals);
-    const indexedFilters = indexAddonPaths(filters);
     const {
         globalCallNames,
         filterNames,
         extensionReferences
     } = metadata;
+
+    const indexedGlobals = indexAddonPaths(globals);
     const usedGlobalNames = getUsedGlobals(globalCallNames, indexedGlobals);
     const globalWrappers = usedGlobalNames.map(name => new AddonWrapper({
         name,
@@ -38,6 +38,7 @@ export function getUsedDependencies(
         loaderContext
     }));
 
+    const indexedFilters = indexAddonPaths(filters);
     const usedFilterNames = getUsedFilters(filterNames, indexedFilters);
     const filterWrappers = usedFilterNames.map(name => new FilterWrapper({
         name,
