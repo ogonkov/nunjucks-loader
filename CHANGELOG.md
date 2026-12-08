@@ -1,5 +1,22 @@
 # Changelog
 
+## [4.0.0-beta.1](https://github.com/ogonkov/nunjucks-loader/compare/v4.0.0-beta.0...v4.0.0-beta.1) (2026-12-07)
+
+
+### Features
+
+* support property lookups in dynamic template paths ([#196](https://github.com/ogonkov/nunjucks-loader/issues/196)) ([508e597](https://github.com/ogonkov/nunjucks-loader/commit/508e597039fa0c2bc29d06156cba4017f76f6007))
+
+
+### Bug Fixes
+
+* generate safe dynamic import parameter names ([#193](https://github.com/ogonkov/nunjucks-loader/issues/193)) ([508e597](https://github.com/ogonkov/nunjucks-loader/commit/508e597039fa0c2bc29d06156cba4017f76f6007))
+
+
+### Miscellaneous Chores
+
+* release 4.0.0-beta.1 ([5811e80](https://github.com/ogonkov/nunjucks-loader/commit/5811e807bd538bd76f5bbf61ff933a29cded8ece))
+
 ## [4.0.0-beta.0](https://github.com/ogonkov/nunjucks-loader/compare/v3.2.0...v4.0.0-beta.0) (2026-12-05)
 
 
