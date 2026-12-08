@@ -12,8 +12,7 @@ jobs:
       contains(github.event.issue.labels.*.name, 'autorelease: pending')
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      actions: write
+      contents: read
       pull-requests: write
     steps:
       - name: Authorize command and verify release PR
@@ -56,18 +55,21 @@ jobs:
           fi
           echo "VERSION=$normalized" >> "$GITHUB_ENV"
 
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.OGONKOV_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.OGONKOV_BOT_PRIVATE_KEY }}
+
       - uses: actions/checkout@v7
         with:
           ref: ${{ env.TARGET_BRANCH }}
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Push release override
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.issue.number }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit --allow-empty -m "chore: release $VERSION" -m "Release-As: $VERSION"
           git push origin "HEAD:$TARGET_BRANCH"
-          gh workflow run release-please.yml --repo "$GITHUB_REPOSITORY" --ref "$TARGET_BRANCH"
 
