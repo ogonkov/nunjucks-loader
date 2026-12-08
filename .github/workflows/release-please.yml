@@ -3,7 +3,6 @@ name: Release Please
 on:
   push:
     branches: [master, beta]
-  workflow_dispatch:
 
 jobs:
   release:
