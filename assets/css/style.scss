@@ -1,0 +1,20 @@
+---
+---
+
+$header-heading-color: #f1f5f9;
+$header-bg-color: #20374c;
+$header-bg-color-secondary: #10151e;
+
+$section-headings-color: #237a57;
+$body-text-color: #334155;
+$body-link-color: #216da8;
+$blockquote-text-color: #64748b;
+
+$code-bg-color: #f1f5f9;
+$code-text-color: #334155;
+
+$border-color: #dce4ed;
+$table-border-color: #dce4ed;
+$hr-border-color: #e2e8f0;
+
+@import "{{ site.theme }}";
