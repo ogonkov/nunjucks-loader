@@ -6,6 +6,7 @@ exclude:
 
 theme: jekyll-theme-cayman
 title: simple-nunjucks-loader
+description: Nunjucks, the bundler way.
 google_analytics: UA-71730924-3
 
 readme_index:
