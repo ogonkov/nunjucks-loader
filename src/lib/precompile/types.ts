@@ -39,8 +39,6 @@ export interface ConfigureEnvironmentOptions {
 }
 
 export interface UsedDependenciesOptions {
-    searchPaths: string[];
-    assetsPaths: string | string[];
     globals: AddonPaths;
     filters: AddonPaths;
     esModule: boolean;

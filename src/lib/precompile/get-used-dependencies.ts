@@ -2,8 +2,6 @@ import type {LoaderContext} from 'webpack';
 
 import {AddonWrapper} from '../addons-wrapper/AddonWrapper.js';
 import {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
-import {getAssets} from '../ast/get-assets.js';
-import {getTemplatesImports} from '../ast/get-templates-imports.js';
 import {getUsedExtensions} from '../ast/get-used-extensions.js';
 import {getUsedFilters} from '../ast/get-used-filters.js';
 import {getUsedGlobals} from '../ast/get-used-globals.js';
@@ -12,15 +10,13 @@ import type {TemplateDependencyMetadata} from '../ast/types.js';
 import {indexAddonPaths} from './index-addon-paths.js';
 import type {UsedDependenciesOptions} from './types.js';
 
-export async function getUsedDependencies(
+export function getUsedDependencies(
     loaderContext: LoaderContext<unknown>,
-    metadata: TemplateDependencyMetadata,
+    metadata: Pick<TemplateDependencyMetadata, 'globalCallNames' | 'filterNames' | 'extensionReferences'>,
     extensions: AddonWrapper[],
     loaderOptions: UsedDependenciesOptions
 ) {
     const {
-        searchPaths,
-        assetsPaths,
         globals,
         filters,
         esModule
@@ -29,14 +25,10 @@ export async function getUsedDependencies(
     const indexedGlobals = indexAddonPaths(globals);
     const indexedFilters = indexAddonPaths(filters);
     const {
-        templateReferences,
-        assetReferences,
         globalCallNames,
         filterNames,
         extensionReferences
     } = metadata;
-    const templatesPromise = getTemplatesImports(loaderContext, templateReferences, searchPaths);
-    const assetsPromise = getAssets(assetReferences, assetsPaths);
     const usedGlobalNames = getUsedGlobals(globalCallNames, indexedGlobals);
     const globalWrappers = usedGlobalNames.map(name => new AddonWrapper({
         name,
@@ -45,7 +37,6 @@ export async function getUsedDependencies(
         type: 'globals',
         loaderContext
     }));
-    const [templates, assets] = await Promise.all([templatesPromise, assetsPromise]);
 
     const usedFilterNames = getUsedFilters(filterNames, indexedFilters);
     const filterWrappers = usedFilterNames.map(name => new FilterWrapper({
@@ -56,10 +47,8 @@ export async function getUsedDependencies(
     }));
 
     return {
-        templates,
         globals: globalWrappers,
         extensions: getUsedExtensions(extensionReferences, extensions),
-        filters: filterWrappers,
-        assets
+        filters: filterWrappers
     };
 }
