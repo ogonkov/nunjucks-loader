@@ -1,6 +1,6 @@
 import type {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
 
-import {resolveImports} from './resolve-import.js';
+import {resolveImports} from './resolve-imports.js';
 
 export function getAssets(references: ImportWrapper[], searchAssets: string | string[]) {
     return resolveImports(

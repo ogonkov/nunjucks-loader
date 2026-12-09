@@ -4,7 +4,7 @@ import {expect, test} from '@jest/globals';
 
 import {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
 
-import {resolveImports} from './resolve-import.js';
+import {resolveImports} from './resolve-imports.js';
 
 test('deduplicates equivalent dynamic template expressions', async function() {
     const searchPaths = [resolve(import.meta.dirname, '../../../test/fixtures/templates')];

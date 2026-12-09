@@ -2,7 +2,7 @@ import type {LoaderContext} from 'webpack';
 
 import type {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
 
-import {resolveImports} from './resolve-import.js';
+import {resolveImports} from './resolve-imports.js';
 
 export function getTemplatesImports(loaderContext: LoaderContext<unknown>, references: (ImportWrapper | Error)[], searchPaths: string[]) {
     return resolveImports(
