@@ -17,7 +17,7 @@ export function getAssets(
     const importVar = toVar(`${IMPORTS_PREFIX}_asset_${depsKey}`);
 
     return {
-        declaration: getDynamicImport(loaderContext, assetPath, assetImport, {esModule, importVar}),
+        declaration: getDynamicImport(loaderContext, assetImport, {esModule, importVar}),
         entry: getDynamicMeta(assetPath, {importVar, depsKey})
     };
 }

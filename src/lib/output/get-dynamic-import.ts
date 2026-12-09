@@ -8,7 +8,7 @@ import {stringifyRequest} from '../utils/stringify-request.js';
 import type {DynamicImportOptions} from './types.js';
 
 
-export function getDynamicImport(loaderContext: LoaderContext<unknown>, assetPath: ImportWrapper, assetImport: ImportWrapper, {
+export function getDynamicImport(loaderContext: LoaderContext<unknown>, assetImport: ImportWrapper, {
     esModule,
     importVar
 }: DynamicImportOptions = {}) {
