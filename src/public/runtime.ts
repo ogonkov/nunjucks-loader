@@ -1,7 +1,8 @@
 import nunjucks from 'nunjucks/browser/nunjucks-slim.js';
 
 import {AsyncWebpackPrecompiledLoader, WebpackPrecompiledLoader} from './WebpackPrecompiledLoader.js';
-import type {RenderContext, RuntimeDependencies, RuntimeOptions} from './types.js';
+import {ASSETS_KEY} from './static-extension/contants.js';
+import type {CompiledTemplate, RenderContext, RuntimeDependencies, RuntimeOptions} from './types.js';
 
 
 export default function runtime(options: RuntimeOptions, {
@@ -97,4 +98,30 @@ export default function runtime(options: RuntimeOptions, {
             );
         }
     };
+}
+
+export function createTemplate(
+    name: string,
+    precompiled: CompiledTemplate,
+    dependencies: RuntimeDependencies,
+    getOptions: () => RuntimeOptions
+) {
+    function nunjucksTemplate(ctx: RenderContext = {}) {
+        const templateContext = {
+            [ASSETS_KEY]: dependencies.assets,
+            ...ctx
+        };
+        const nunjucks = runtime(getOptions(), dependencies);
+
+        if (nunjucks.isAsync()) {
+            return nunjucks.renderAsync(name, templateContext);
+        }
+
+        return nunjucks.render(name, templateContext);
+    }
+
+    return Object.assign(nunjucksTemplate, {
+        __nunjucks_precompiled_template__: precompiled,
+        __nunjucks_module_dependencies__: dependencies
+    });
 }

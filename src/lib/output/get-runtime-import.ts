@@ -11,5 +11,5 @@ const runtimeFilePath = fileURLToPath(new URL('../../public/runtime.js', import.
 export function getRuntimeImport(loaderContext: LoaderContext<unknown>, esModule: boolean) {
     const runtimePath = stringifyRequest(loaderContext, `${runtimeFilePath}`);
 
-    return `${getImportStr(runtimePath, esModule)('runtime')}`
+    return getImportStr(runtimePath, esModule)('createTemplate', 'createTemplate');
 }

@@ -2,7 +2,7 @@
 
 exports[`assembles a CommonJS module with dependencies 1`] = `
 "
-        const runtime = require("./src/public/runtime.js");
+        const createTemplate = require("./src/public/runtime.js").createTemplate;
         const __nunjucks_template_import__dep_0 = require("./templates/base.njk");
         const __nunjucks_template_import__dep_1 = require("./templates/layout.njk");
         const __nunjucks_template_import__dynamic_dep_MzExMDQ2NDQ0 = function(arg0) {
@@ -37,40 +37,18 @@ exports[`assembles a CommonJS module with dependencies 1`] = `
         };
         __nunjucks_module_dependencies__.templates["page.njk"] = {path: "page.njk", module: {root() {}}};
 
-        function nunjucksTemplate(ctx = {}) {
-            const templateContext = {
-                __nunjucks_loader_assets__: __nunjucks_module_dependencies__.assets,
-                ...ctx
-            };
-
-            var nunjucks = (runtime && runtime.default || runtime)(
-                {"autoescape":true},
-                __nunjucks_module_dependencies__
-            );
-
-            if (nunjucks.isAsync()) {
-                return nunjucks.renderAsync(
-                    "page.njk",
-                    templateContext
-                );
-            }
-        
-            return nunjucks.render(
-                "page.njk",
-                templateContext
-            );
-        };
-
-        nunjucksTemplate.__nunjucks_precompiled_template__ = __nunjucks_module_dependencies__.templates["page.njk"].module;
-        nunjucksTemplate.__nunjucks_module_dependencies__ = __nunjucks_module_dependencies__;
-
-        exports = module.exports = nunjucksTemplate;
+        exports = module.exports = createTemplate(
+            "page.njk",
+            __nunjucks_module_dependencies__.templates["page.njk"].module,
+            __nunjucks_module_dependencies__,
+            () => ({"autoescape":true})
+        );
     "
 `;
 
 exports[`assembles a ESM module with dependencies 1`] = `
 "
-        import runtime from "./src/public/runtime.js";
+        import {createTemplate} from "./src/public/runtime.js";
         import __nunjucks_template_import__dep_0 from "./templates/base.njk";
         import __nunjucks_template_import__dep_1 from "./templates/layout.njk";
         const __nunjucks_template_import__dynamic_dep_MzExMDQ2NDQ0 = function(arg0) {
@@ -105,40 +83,18 @@ exports[`assembles a ESM module with dependencies 1`] = `
         };
         __nunjucks_module_dependencies__.templates["page.njk"] = {path: "page.njk", module: {root() {}}};
 
-        function nunjucksTemplate(ctx = {}) {
-            const templateContext = {
-                __nunjucks_loader_assets__: __nunjucks_module_dependencies__.assets,
-                ...ctx
-            };
-
-            var nunjucks = (runtime && runtime.default || runtime)(
-                {"autoescape":true},
-                __nunjucks_module_dependencies__
-            );
-
-            if (nunjucks.isAsync()) {
-                return nunjucks.renderAsync(
-                    "page.njk",
-                    templateContext
-                );
-            }
-        
-            return nunjucks.render(
-                "page.njk",
-                templateContext
-            );
-        };
-
-        nunjucksTemplate.__nunjucks_precompiled_template__ = __nunjucks_module_dependencies__.templates["page.njk"].module;
-        nunjucksTemplate.__nunjucks_module_dependencies__ = __nunjucks_module_dependencies__;
-
-        export default nunjucksTemplate;
+        export default createTemplate(
+            "page.njk",
+            __nunjucks_module_dependencies__.templates["page.njk"].module,
+            __nunjucks_module_dependencies__,
+            () => ({"autoescape":true})
+        );
     "
 `;
 
 exports[`assembles a module without dependencies 1`] = `
 "
-        import runtime from "./src/public/runtime.js";
+        import {createTemplate} from "./src/public/runtime.js";
         const __nunjucks_module_dependencies__ = {
             templates: {},
             globals: {},
@@ -148,33 +104,11 @@ exports[`assembles a module without dependencies 1`] = `
         };
         __nunjucks_module_dependencies__.templates["page.njk"] = {path: "page.njk", module: {root() {}}};
 
-        function nunjucksTemplate(ctx = {}) {
-            const templateContext = {
-                __nunjucks_loader_assets__: __nunjucks_module_dependencies__.assets,
-                ...ctx
-            };
-
-            var nunjucks = (runtime && runtime.default || runtime)(
-                {"autoescape":true},
-                __nunjucks_module_dependencies__
-            );
-
-            if (nunjucks.isAsync()) {
-                return nunjucks.renderAsync(
-                    "page.njk",
-                    templateContext
-                );
-            }
-        
-            return nunjucks.render(
-                "page.njk",
-                templateContext
-            );
-        };
-
-        nunjucksTemplate.__nunjucks_precompiled_template__ = __nunjucks_module_dependencies__.templates["page.njk"].module;
-        nunjucksTemplate.__nunjucks_module_dependencies__ = __nunjucks_module_dependencies__;
-
-        export default nunjucksTemplate;
+        export default createTemplate(
+            "page.njk",
+            __nunjucks_module_dependencies__.templates["page.njk"].module,
+            __nunjucks_module_dependencies__,
+            () => ({"autoescape":true})
+        );
     "
 `;

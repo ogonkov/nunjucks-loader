@@ -7,7 +7,9 @@ export function getImportStr(path: string, esModule?: boolean, isDynamic?: boole
         }
 
         if (name && sym && isES) {
-            return `import {${sym} as ${name}} from ${path};`;
+            const specifier = sym === name ? sym : `${sym} as ${name}`;
+
+            return `import {${specifier}} from ${path};`;
         }
 
         if (name && isES) {
