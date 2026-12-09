@@ -1,7 +1,7 @@
 import {describe, expect, jest, test} from '@jest/globals';
 import {Environment, precompileString, type ContextBlock} from 'nunjucks';
 
-import runtime, {mergeDependencies} from './runtime.js';
+import runtime, {createTemplate, mergeDependencies} from './runtime.js';
 import type {CompiledTemplate} from './types.js';
 
 function compile(template: string): CompiledTemplate {
@@ -18,10 +18,11 @@ function compile(template: string): CompiledTemplate {
 test('merges later child dependencies and then local entries without mutating the children', function() {
     const first = {globals: {inherited: {module: 1}, local: {module: 1}}};
     const second = {globals: {inherited: {module: 2}, local: {module: 2}}};
+    const precompiled = compile('');
 
     const merged = mergeDependencies([
-        {__nunjucks_module_dependencies__: first},
-        {__nunjucks_module_dependencies__: second}
+        createTemplate('first.njk', precompiled, first, () => ({})),
+        createTemplate('second.njk', precompiled, second, () => ({}))
     ], {globals: {local: {module: 3}}});
 
     expect(merged.globals).toEqual({inherited: {module: 2}, local: {module: 3}});
@@ -33,9 +34,10 @@ test('unwraps local addon exports once and preserves filter async metadata', fun
     const value = {default: 'nested'};
     const falsyDefault = {default: false};
     const filter = (input: unknown) => input;
-    const child = mergeDependencies([], {globals: {inherited: {module: {default: value}}}});
+    const childDependencies = mergeDependencies([], {globals: {inherited: {module: {default: value}}}});
+    const child = createTemplate('child.njk', compile(''), childDependencies, () => ({}));
 
-    const merged = mergeDependencies([{__nunjucks_module_dependencies__: child}], {
+    const merged = mergeDependencies([child], {
         globals: {local: {module: {default: value}}, falsyDefault: {module: falsyDefault}},
         filters: {filter: {module: {default: filter}, async: true}}
     });
@@ -86,9 +88,10 @@ describe('render', function() {
 describe('isAsync', function() {
     test.each([false, true])('renders a dynamic entry (default export: %s)', async function(hasDefault) {
         const loadPartial = jest.fn((directory: string, name: string) => {
-            const template = {
-                __nunjucks_precompiled_template__: compile('{{ directory }}/{{ name | uppercase }}'),
-                __nunjucks_module_dependencies__: {
+            const template = createTemplate(
+                `partials/${directory}/${name}.njk`,
+                compile('{{ directory }}/{{ name | uppercase }}'),
+                {
                     globals: {
                         directory: {module: directory},
                         name: {module: name}
@@ -98,8 +101,9 @@ describe('isAsync', function() {
                             module: (value: string) => value.toUpperCase()
                         }
                     }
-                }
-            };
+                },
+                () => ({})
+            );
             return hasDefault ? Promise.resolve({default: template}) : template;
         });
         const tpl = runtime({}, {

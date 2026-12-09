@@ -1,15 +1,18 @@
 import type {ConfigureOptions, ContextBlock, Environment, Extension} from 'nunjucks';
 
 import type {AssetMeta} from './static-extension/types.js';
+import type {TEMPLATE_METADATA} from './template-metadata.js';
 
 export interface CompiledTemplate {
     root: ContextBlock;
     [block: string]: ContextBlock;
 }
 
-interface CompiledTemplateModule {
-    __nunjucks_precompiled_template__: CompiledTemplate;
-    __nunjucks_module_dependencies__?: RuntimeDependencies;
+export interface CompiledTemplateModule {
+    [TEMPLATE_METADATA]: {
+        precompiled: CompiledTemplate;
+        dependencies: RuntimeDependencies;
+    };
 }
 
 type LoadedTemplate = CompiledTemplateModule | {default: CompiledTemplateModule};

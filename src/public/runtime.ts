@@ -2,7 +2,8 @@ import nunjucks from 'nunjucks/browser/nunjucks-slim.js';
 
 import {AsyncWebpackPrecompiledLoader, WebpackPrecompiledLoader} from './WebpackPrecompiledLoader.js';
 import {ASSETS_KEY} from './static-extension/contants.js';
-import type {CompiledTemplate, LocalDependencies, ModuleValue, RenderContext, RuntimeAddon, RuntimeDependencies, RuntimeOptions} from './types.js';
+import {TEMPLATE_METADATA} from './template-metadata.js';
+import type {CompiledTemplate, CompiledTemplateModule, LocalDependencies, ModuleValue, RenderContext, RuntimeAddon, RuntimeDependencies, RuntimeOptions} from './types.js';
 import {getModule} from './utils/get-module.js';
 
 
@@ -112,10 +113,10 @@ function unwrapAddons<T>(addons: Record<string, RuntimeAddon<T> & {async?: boole
 }
 
 export function mergeDependencies(
-    children: readonly {__nunjucks_module_dependencies__: RuntimeDependencies}[],
+    children: readonly CompiledTemplateModule[],
     local: LocalDependencies
 ) {
-    const tables = children.map(child => child.__nunjucks_module_dependencies__);
+    const tables = children.map(child => child[TEMPLATE_METADATA].dependencies);
     tables.push({
         ...local,
         globals: unwrapAddons(local.globals),
@@ -163,7 +164,6 @@ export function createTemplate(
     }
 
     return Object.assign(nunjucksTemplate, {
-        __nunjucks_precompiled_template__: precompiled,
-        __nunjucks_module_dependencies__: dependencies
+        [TEMPLATE_METADATA]: {precompiled, dependencies}
     });
 }
