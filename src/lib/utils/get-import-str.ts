@@ -1,9 +1,17 @@
-export function getImportStr(path: string, esModule?: boolean, isDynamic?: boolean): (name?: string, sym?: string) => string {
+export function getImportStr(path: string, esModule?: boolean, isDynamic?: boolean) {
     const isES = esModule === true;
 
-    function getImportInvocationString(name?: string, sym?: string): string {
+    function getImportInvocationString(name?: string | string[], sym?: string): string {
         if (isDynamic && isES) {
             return `import(${path});`;
+        }
+
+        if (Array.isArray(name)) {
+            const specifiers = name.join(', ');
+
+            return isES ?
+                `import {${specifiers}} from ${path};` :
+                `const {${specifiers}} = require(${path});`;
         }
 
         if (name && sym && isES) {

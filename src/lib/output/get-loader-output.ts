@@ -10,18 +10,19 @@ export function getLoaderOutput({
     precompiled,
     envOptions
 }: LoaderOutputOptions) {
-    const {declarations, childTables, entries} = imports;
-    const buckets = Object.entries(entries).map(([key, localEntries]) => {
-        const childEntries = childTables.map(table => `...${table}.${key}`);
-
-        return `${key}: {${[...childEntries, ...localEntries].join(',\n            ')}}`;
-    });
+    const {declarations, childTemplates, entries} = imports;
+    const buckets = Object.entries(entries).map(([key, localEntries]) =>
+        `${key}: {${localEntries.join(',\n                ')}}`
+    );
 
     return `
         ${declarations.join('\n        ')}
-        const ${TEMPLATE_DEPENDENCIES} = {
-            ${buckets.join(',\n            ')}
-        };
+        const ${TEMPLATE_DEPENDENCIES} = mergeDependencies(
+            [${childTemplates.join(', ')}],
+            {
+                ${buckets.join(',\n                ')}
+            }
+        );
         ${precompiled}
 
         ${defaultExport} createTemplate(

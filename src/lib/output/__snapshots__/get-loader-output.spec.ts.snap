@@ -2,7 +2,7 @@
 
 exports[`assembles a CommonJS module with dependencies 1`] = `
 "
-        const createTemplate = require("./src/public/runtime.js").createTemplate;
+        const {createTemplate, mergeDependencies} = require("./src/public/runtime.js");
         const __nunjucks_template_import__dep_0 = require("./templates/base.njk");
         const __nunjucks_template_import__dep_1 = require("./templates/layout.njk");
         const __nunjucks_template_import__dynamic_dep_MzExMDQ2NDQ0 = function(arg0) {
@@ -16,25 +16,18 @@ exports[`assembles a CommonJS module with dependencies 1`] = `
         const __nunjucks_template_import__extensions_example = require("./extensions/example.js");
         const __nunjucks_template_import__filters_foo_filter = require("./test/fixtures/filters/foo-filter.js");
         const __nunjucks_template_import__filters_foo_filter_async = require("./test/fixtures/filters/foo-filter-async.js");
-        const __nunjucks_module_dependencies__ = {
-            templates: {...__nunjucks_template_import__dep_0.__nunjucks_module_dependencies__.templates,
-            ...__nunjucks_template_import__dep_1.__nunjucks_module_dependencies__.templates,
-            "MzExMDQ2NDQ0": {path: /^partials\\/(.+)\\.njk$/, module: __nunjucks_template_import__dynamic_dep_MzExMDQ2NDQ0}},
-            globals: {...__nunjucks_template_import__dep_0.__nunjucks_module_dependencies__.globals,
-            ...__nunjucks_template_import__dep_1.__nunjucks_module_dependencies__.globals,
-            ["siteName"]: {module: __nunjucks_template_import__globals_siteName && __nunjucks_template_import__globals_siteName.default || __nunjucks_template_import__globals_siteName}},
-            extensions: {...__nunjucks_template_import__dep_0.__nunjucks_module_dependencies__.extensions,
-            ...__nunjucks_template_import__dep_1.__nunjucks_module_dependencies__.extensions,
-            ["example"]: {module: __nunjucks_template_import__extensions_example && __nunjucks_template_import__extensions_example.default || __nunjucks_template_import__extensions_example}},
-            filters: {...__nunjucks_template_import__dep_0.__nunjucks_module_dependencies__.filters,
-            ...__nunjucks_template_import__dep_1.__nunjucks_module_dependencies__.filters,
-            ["foo-filter"]: {module: __nunjucks_template_import__filters_foo_filter && __nunjucks_template_import__filters_foo_filter.default || __nunjucks_template_import__filters_foo_filter, async: false},
-            ["foo-filter-async"]: {module: __nunjucks_template_import__filters_foo_filter_async && __nunjucks_template_import__filters_foo_filter_async.default || __nunjucks_template_import__filters_foo_filter_async, async: true}},
-            assets: {...__nunjucks_template_import__dep_0.__nunjucks_module_dependencies__.assets,
-            ...__nunjucks_template_import__dep_1.__nunjucks_module_dependencies__.assets,
-            "MjAyNjQxMzk4NQ==": {path: "logo.svg", module: __nunjucks_template_import__asset_MjAyNjQxMzk4NQ__},
-            "LTEyOTU0MDcwOQ==": {path: /^icons\\/(.+)\\.svg$/, module: __nunjucks_template_import__asset_LTEyOTU0MDcwOQ__}}
-        };
+        const __nunjucks_module_dependencies__ = mergeDependencies(
+            [__nunjucks_template_import__dep_0, __nunjucks_template_import__dep_1],
+            {
+                templates: {"MzExMDQ2NDQ0": {path: /^partials\\/(.+)\\.njk$/, module: __nunjucks_template_import__dynamic_dep_MzExMDQ2NDQ0}},
+                globals: {["siteName"]: {module: __nunjucks_template_import__globals_siteName}},
+                extensions: {["example"]: {module: __nunjucks_template_import__extensions_example}},
+                filters: {["foo-filter"]: {module: __nunjucks_template_import__filters_foo_filter, async: false},
+                ["foo-filter-async"]: {module: __nunjucks_template_import__filters_foo_filter_async, async: true}},
+                assets: {"MjAyNjQxMzk4NQ==": {path: "logo.svg", module: __nunjucks_template_import__asset_MjAyNjQxMzk4NQ__},
+                "LTEyOTU0MDcwOQ==": {path: /^icons\\/(.+)\\.svg$/, module: __nunjucks_template_import__asset_LTEyOTU0MDcwOQ__}}
+            }
+        );
         __nunjucks_module_dependencies__.templates["page.njk"] = {path: "page.njk", module: {root() {}}};
 
         exports = module.exports = createTemplate(
@@ -48,7 +41,7 @@ exports[`assembles a CommonJS module with dependencies 1`] = `
 
 exports[`assembles a ESM module with dependencies 1`] = `
 "
-        import {createTemplate} from "./src/public/runtime.js";
+        import {createTemplate, mergeDependencies} from "./src/public/runtime.js";
         import __nunjucks_template_import__dep_0 from "./templates/base.njk";
         import __nunjucks_template_import__dep_1 from "./templates/layout.njk";
         const __nunjucks_template_import__dynamic_dep_MzExMDQ2NDQ0 = function(arg0) {
@@ -62,25 +55,18 @@ exports[`assembles a ESM module with dependencies 1`] = `
         import __nunjucks_template_import__extensions_example from "./extensions/example.js";
         import __nunjucks_template_import__filters_foo_filter from "./test/fixtures/filters/foo-filter.js";
         import __nunjucks_template_import__filters_foo_filter_async from "./test/fixtures/filters/foo-filter-async.js";
-        const __nunjucks_module_dependencies__ = {
-            templates: {...__nunjucks_template_import__dep_0.__nunjucks_module_dependencies__.templates,
-            ...__nunjucks_template_import__dep_1.__nunjucks_module_dependencies__.templates,
-            "MzExMDQ2NDQ0": {path: /^partials\\/(.+)\\.njk$/, module: __nunjucks_template_import__dynamic_dep_MzExMDQ2NDQ0}},
-            globals: {...__nunjucks_template_import__dep_0.__nunjucks_module_dependencies__.globals,
-            ...__nunjucks_template_import__dep_1.__nunjucks_module_dependencies__.globals,
-            ["siteName"]: {module: __nunjucks_template_import__globals_siteName && __nunjucks_template_import__globals_siteName.default || __nunjucks_template_import__globals_siteName}},
-            extensions: {...__nunjucks_template_import__dep_0.__nunjucks_module_dependencies__.extensions,
-            ...__nunjucks_template_import__dep_1.__nunjucks_module_dependencies__.extensions,
-            ["example"]: {module: __nunjucks_template_import__extensions_example && __nunjucks_template_import__extensions_example.default || __nunjucks_template_import__extensions_example}},
-            filters: {...__nunjucks_template_import__dep_0.__nunjucks_module_dependencies__.filters,
-            ...__nunjucks_template_import__dep_1.__nunjucks_module_dependencies__.filters,
-            ["foo-filter"]: {module: __nunjucks_template_import__filters_foo_filter && __nunjucks_template_import__filters_foo_filter.default || __nunjucks_template_import__filters_foo_filter, async: false},
-            ["foo-filter-async"]: {module: __nunjucks_template_import__filters_foo_filter_async && __nunjucks_template_import__filters_foo_filter_async.default || __nunjucks_template_import__filters_foo_filter_async, async: true}},
-            assets: {...__nunjucks_template_import__dep_0.__nunjucks_module_dependencies__.assets,
-            ...__nunjucks_template_import__dep_1.__nunjucks_module_dependencies__.assets,
-            "MjAyNjQxMzk4NQ==": {path: "logo.svg", module: __nunjucks_template_import__asset_MjAyNjQxMzk4NQ__},
-            "LTEyOTU0MDcwOQ==": {path: /^icons\\/(.+)\\.svg$/, module: __nunjucks_template_import__asset_LTEyOTU0MDcwOQ__}}
-        };
+        const __nunjucks_module_dependencies__ = mergeDependencies(
+            [__nunjucks_template_import__dep_0, __nunjucks_template_import__dep_1],
+            {
+                templates: {"MzExMDQ2NDQ0": {path: /^partials\\/(.+)\\.njk$/, module: __nunjucks_template_import__dynamic_dep_MzExMDQ2NDQ0}},
+                globals: {["siteName"]: {module: __nunjucks_template_import__globals_siteName}},
+                extensions: {["example"]: {module: __nunjucks_template_import__extensions_example}},
+                filters: {["foo-filter"]: {module: __nunjucks_template_import__filters_foo_filter, async: false},
+                ["foo-filter-async"]: {module: __nunjucks_template_import__filters_foo_filter_async, async: true}},
+                assets: {"MjAyNjQxMzk4NQ==": {path: "logo.svg", module: __nunjucks_template_import__asset_MjAyNjQxMzk4NQ__},
+                "LTEyOTU0MDcwOQ==": {path: /^icons\\/(.+)\\.svg$/, module: __nunjucks_template_import__asset_LTEyOTU0MDcwOQ__}}
+            }
+        );
         __nunjucks_module_dependencies__.templates["page.njk"] = {path: "page.njk", module: {root() {}}};
 
         export default createTemplate(
@@ -94,14 +80,17 @@ exports[`assembles a ESM module with dependencies 1`] = `
 
 exports[`assembles a module without dependencies 1`] = `
 "
-        import {createTemplate} from "./src/public/runtime.js";
-        const __nunjucks_module_dependencies__ = {
-            templates: {},
-            globals: {},
-            extensions: {},
-            filters: {},
-            assets: {}
-        };
+        import {createTemplate, mergeDependencies} from "./src/public/runtime.js";
+        const __nunjucks_module_dependencies__ = mergeDependencies(
+            [],
+            {
+                templates: {},
+                globals: {},
+                extensions: {},
+                filters: {},
+                assets: {}
+            }
+        );
         __nunjucks_module_dependencies__.templates["page.njk"] = {path: "page.njk", module: {root() {}}};
 
         export default createTemplate(

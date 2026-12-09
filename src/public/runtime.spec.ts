@@ -1,7 +1,7 @@
 import {describe, expect, jest, test} from '@jest/globals';
 import {Environment, precompileString, type ContextBlock} from 'nunjucks';
 
-import runtime from './runtime.js';
+import runtime, {mergeDependencies} from './runtime.js';
 import type {CompiledTemplate} from './types.js';
 
 function compile(template: string): CompiledTemplate {
@@ -14,6 +14,37 @@ function compile(template: string): CompiledTemplate {
 
     return new Function(source)() as CompiledTemplate;
 }
+
+test('merges later child dependencies and then local entries without mutating the children', function() {
+    const first = {globals: {inherited: {module: 1}, local: {module: 1}}};
+    const second = {globals: {inherited: {module: 2}, local: {module: 2}}};
+
+    const merged = mergeDependencies([
+        {__nunjucks_module_dependencies__: first},
+        {__nunjucks_module_dependencies__: second}
+    ], {globals: {local: {module: 3}}});
+
+    expect(merged.globals).toEqual({inherited: {module: 2}, local: {module: 3}});
+    expect(first.globals.inherited.module).toBe(1);
+    expect(second.globals.local.module).toBe(2);
+});
+
+test('unwraps local addon exports once and preserves filter async metadata', function() {
+    const value = {default: 'nested'};
+    const falsyDefault = {default: false};
+    const filter = (input: unknown) => input;
+    const child = mergeDependencies([], {globals: {inherited: {module: {default: value}}}});
+
+    const merged = mergeDependencies([{__nunjucks_module_dependencies__: child}], {
+        globals: {local: {module: {default: value}}, falsyDefault: {module: falsyDefault}},
+        filters: {filter: {module: {default: filter}, async: true}}
+    });
+
+    expect(merged.globals.inherited.module).toBe(value);
+    expect(merged.globals.local.module).toBe(value);
+    expect(merged.globals.falsyDefault.module).toBe(falsyDefault);
+    expect(merged.filters.filter).toEqual({module: filter, async: true});
+});
 
 describe('render', function() {
     test('should render template', async function() {

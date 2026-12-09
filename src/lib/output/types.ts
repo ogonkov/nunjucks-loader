@@ -33,13 +33,13 @@ export interface DependencyEntry {
     entry: string;
 }
 
-export interface ChildTable {
+export interface ChildTemplateImport {
     declaration: string;
-    childTable: string;
+    childTemplate: string;
 }
 
 export interface TemplateImports {
     declarations: string[];
-    childTables: string[];
+    childTemplates: string[];
     entries: Record<'templates' | 'globals' | 'extensions' | 'filters' | 'assets', string[]>;
 }

@@ -3,17 +3,15 @@ import type {LoaderContext} from 'webpack';
 import type {AddonWrapper} from '../addons-wrapper/AddonWrapper.js';
 
 import {getAssets} from './get-assets.js';
-import {getModuleOutput} from './get-module-output.js';
 import {getRuntimeImport} from './get-runtime-import.js';
 import {getTemplateDependenciesImport} from './get-template-dependencies-import.js';
 import type {TemplateImports, TemplateImportsOptions} from './types.js';
 
 function addonEntry(addon: AddonWrapper, isAsync?: boolean) {
     const key = JSON.stringify(addon.name);
-    const module = getModuleOutput(addon.importVar);
     const asyncField = isAsync === undefined ? '' : `, async: ${isAsync}`;
 
-    return `[${key}]: {module: ${module}${asyncField}}`;
+    return `[${key}]: {module: ${addon.importVar}${asyncField}}`;
 }
 
 export async function getTemplateImports(loader: LoaderContext<unknown>, esModule: boolean, {
@@ -24,7 +22,7 @@ export async function getTemplateImports(loader: LoaderContext<unknown>, esModul
     globals
 }: TemplateImportsOptions): Promise<TemplateImports> {
     const declarations = [getRuntimeImport(loader, esModule)];
-    const childTables: string[] = [];
+    const childTemplates: string[] = [];
     const entries: TemplateImports['entries'] = {
         templates: [],
         globals: [],
@@ -34,11 +32,11 @@ export async function getTemplateImports(loader: LoaderContext<unknown>, esModul
     };
 
     for (const dependency of dependencies) {
-        const fragment = getTemplateDependenciesImport(loader, esModule, dependency, childTables.length);
+        const fragment = getTemplateDependenciesImport(loader, esModule, dependency, childTemplates.length);
         declarations.push(fragment.declaration);
 
-        if ('childTable' in fragment) {
-            childTables.push(fragment.childTable);
+        if ('childTemplate' in fragment) {
+            childTemplates.push(fragment.childTemplate);
         } else {
             entries.templates.push(fragment.entry);
         }
@@ -71,5 +69,5 @@ export async function getTemplateImports(loader: LoaderContext<unknown>, esModul
 
     entries.filters = await Promise.all(filterEntries);
 
-    return {declarations, childTables, entries};
+    return {declarations, childTemplates, entries};
 }

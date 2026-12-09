@@ -53,6 +53,11 @@ export interface RuntimeDependencies {
     templates?: PrecompiledTemplates;
 }
 
+export interface LocalDependencies extends Pick<RuntimeDependencies, 'assets' | 'globals' | 'templates'> {
+    extensions?: Record<string, RuntimeAddon<Extension | {default: Extension}>>;
+    filters?: Record<string, RuntimeAddon<RuntimeFilter['module'] | {default: RuntimeFilter['module']}> & Pick<RuntimeFilter, 'async'>>;
+}
+
 export type RenderContext = Parameters<Environment['render']>[1];
 
 export type ModuleValue<T> = T extends {default: infer Value}
