@@ -85,6 +85,19 @@ export default [
         }
     },
     {
+        files: ['**/*.ts'],
+        ignores: ['**/*.{spec,test}.ts'],
+        rules: {
+            '@typescript-eslint/no-unused-vars': ['error', {
+                varsIgnorePattern: '^_',
+                args: 'all',
+                argsIgnorePattern: '^_',
+                caughtErrors: 'all',
+                caughtErrorsIgnorePattern: '^_'
+            }]
+        }
+    },
+    {
         files: ['test/integration/assertions/*-renders.ts'],
         rules: {
             // These imports resolve inside each consumer after its bundles are built.
