@@ -152,6 +152,7 @@ export function createTestGroups(root: string) {
                 assetRepeatedImage: 'fixtures/assets/repeated-image.njk',
                 assetStaticAs: 'fixtures/assets/template-as.njk',
                 assetDynamic: 'fixtures/assets/dynamic.njk',
+                assetEquivalentDynamicExpressions: 'fixtures/assets/equivalent-dynamic-expressions.njk',
                 assetDynamicPropertyLookup: 'fixtures/assets/dynamic-property-lookup.njk',
                 assetDynamicTrailingSlash: 'fixtures/assets/dynamic-trailing-slash.njk',
                 assetDynamicAs: 'fixtures/assets/dynamic-as.njk',

@@ -134,6 +134,12 @@ exports[`Assets should load variables 1`] = `
 "
 `;
 
+exports[`Assets should render equivalent dynamic asset expressions 1`] = `
+"bundles/fixtures/django_project/app_example/static/foo/bar/dynamic-example-1.md
+bundles/fixtures/django_project/app_example/static/foo/bar/dynamic-example-2.md
+"
+`;
+
 exports[`Assets should render the same image twice 1`] = `
 "<img src="bundles/fixtures/django_project/app_example/static/foo/bar/test.svg" alt="">
 <img src="bundles/fixtures/django_project/app_example/static/foo/bar/test.svg" alt="">

@@ -39,6 +39,12 @@ describe('Assets', function() {
         await expect(output()).resolves.toMatchSnapshot();
     });
 
+    test('should render equivalent dynamic asset expressions', async function() {
+        const output = await compiler('fixtures/assets/equivalent-dynamic-expressions.njk', loaderOptions);
+
+        await expect(output()).resolves.toMatchSnapshot();
+    });
+
     test('should load dynamic assets with property lookups', async function() {
         const output = await compiler('fixtures/assets/dynamic-property-lookup.njk', loaderOptions);
 

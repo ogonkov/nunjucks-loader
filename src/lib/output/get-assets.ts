@@ -2,7 +2,6 @@ import type {LoaderContext} from 'webpack';
 
 import type {ResolvedImport} from '../ast/types.js';
 import {IMPORTS_PREFIX} from '../constants.js';
-import {getStringBase64Hash} from '../utils/get-string-base64-hash.js';
 import {toVar} from '../utils/to-var.js';
 
 import {getDynamicImport} from './get-dynamic-import.js';
@@ -14,10 +13,7 @@ export function getAssets(
     loaderContext: LoaderContext<unknown>,
     esModule: boolean
 ): DependencyEntry {
-    const key = assetPath.isDynamic()
-        ? assetPath.toRegExp().toString()
-        : assetPath.toString();
-    const depsKey = getStringBase64Hash(key);
+    const depsKey = assetPath.getHash();
     const importVar = toVar(`${IMPORTS_PREFIX}_asset_${depsKey}`);
 
     return {

@@ -97,7 +97,7 @@ export class ImportWrapper {
     }
 
     getHash() {
-        return getStringBase64Hash(this.toString());
+        return getStringBase64Hash(this.isDynamic() ? this.toRegExp().toString() : this.toString());
     }
 
     toString(mapSymbols = true) {

@@ -25,8 +25,8 @@ export function resolveImports(
 
 function deduplicateImports(imports: ResolvedImport[]): ResolvedImport[] {
     const seen = new Set<string>();
-    return imports.filter(({original, resolved}) => {
-        const key = JSON.stringify([original.toString(), resolved.toString()]);
+    return imports.filter(({original}) => {
+        const key = original.getHash();
         if (seen.has(key)) {
             return false;
         }

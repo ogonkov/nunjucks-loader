@@ -5,7 +5,7 @@ exports[`assembles a CommonJS module with dependencies 1`] = `
         const {createTemplate, mergeDependencies} = require("./src/public/runtime.js");
         const __nunjucks_template_import__dep_0 = require("./templates/base.njk");
         const __nunjucks_template_import__dep_1 = require("./templates/layout.njk");
-        const __nunjucks_template_import__dynamic_dep_MzExMDQ2NDQ0 = function(arg0) {
+        const __nunjucks_template_import__dynamic_dep_MjA1MzY5Mjk2 = function(arg0) {
             return require("./templates/partials/" + arg0 + ".njk");
         };
         const __nunjucks_template_import__globals_siteName = require("./globals/site-name.js");
@@ -19,7 +19,7 @@ exports[`assembles a CommonJS module with dependencies 1`] = `
         const __nunjucks_module_dependencies__ = mergeDependencies(
             [__nunjucks_template_import__dep_0, __nunjucks_template_import__dep_1],
             {
-                templates: {"MzExMDQ2NDQ0": {path: /^partials\\/(.+)\\.njk$/, module: __nunjucks_template_import__dynamic_dep_MzExMDQ2NDQ0}},
+                templates: {"MjA1MzY5Mjk2": {path: /^partials\\/(.+)\\.njk$/, module: __nunjucks_template_import__dynamic_dep_MjA1MzY5Mjk2}},
                 globals: {["siteName"]: {module: __nunjucks_template_import__globals_siteName}},
                 extensions: {["example"]: {module: __nunjucks_template_import__extensions_example}},
                 filters: {["foo-filter"]: {module: __nunjucks_template_import__filters_foo_filter, async: false},
@@ -44,7 +44,7 @@ exports[`assembles a ESM module with dependencies 1`] = `
         import {createTemplate, mergeDependencies} from "./src/public/runtime.js";
         import __nunjucks_template_import__dep_0 from "./templates/base.njk";
         import __nunjucks_template_import__dep_1 from "./templates/layout.njk";
-        const __nunjucks_template_import__dynamic_dep_MzExMDQ2NDQ0 = function(arg0) {
+        const __nunjucks_template_import__dynamic_dep_MjA1MzY5Mjk2 = function(arg0) {
             return import("./templates/partials/" + arg0 + ".njk");
         };
         import __nunjucks_template_import__globals_siteName from "./globals/site-name.js";
@@ -58,7 +58,7 @@ exports[`assembles a ESM module with dependencies 1`] = `
         const __nunjucks_module_dependencies__ = mergeDependencies(
             [__nunjucks_template_import__dep_0, __nunjucks_template_import__dep_1],
             {
-                templates: {"MzExMDQ2NDQ0": {path: /^partials\\/(.+)\\.njk$/, module: __nunjucks_template_import__dynamic_dep_MzExMDQ2NDQ0}},
+                templates: {"MjA1MzY5Mjk2": {path: /^partials\\/(.+)\\.njk$/, module: __nunjucks_template_import__dynamic_dep_MjA1MzY5Mjk2}},
                 globals: {["siteName"]: {module: __nunjucks_template_import__globals_siteName}},
                 extensions: {["example"]: {module: __nunjucks_template_import__extensions_example}},
                 filters: {["foo-filter"]: {module: __nunjucks_template_import__filters_foo_filter, async: false},
