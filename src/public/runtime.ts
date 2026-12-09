@@ -7,7 +7,7 @@ import type {CompiledTemplate, CompiledTemplateModule, LocalDependencies, Module
 import {getModule} from './utils/get-module.js';
 
 
-export function runtime(options: RuntimeOptions, {
+function runtime(options: RuntimeOptions, {
     globals = {},
     extensions = {},
     filters = {},
