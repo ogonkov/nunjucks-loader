@@ -12,8 +12,18 @@ export function getLoaderOutput({
     precompiled,
     envOptions
 }: LoaderOutputOptions) {
+    const {declarations, childTables, entries} = imports;
+    const buckets = Object.entries(entries).map(([key, localEntries]) => {
+        const childEntries = childTables.map(table => `...${table}.${key}`);
+
+        return `${key}: {${[...childEntries, ...localEntries].join(',\n            ')}}`;
+    });
+
     return `
-        ${imports}
+        ${declarations.join('\n        ')}
+        const ${TEMPLATE_DEPENDENCIES} = {
+            ${buckets.join(',\n            ')}
+        };
         ${precompiled}
 
         function nunjucksTemplate(ctx = {}) {

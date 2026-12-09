@@ -1,8 +1,7 @@
 import type {LoaderContext} from 'webpack';
 
 import {getModule} from '../../public/utils/get-module.js';
-import {IMPORTS_PREFIX, TEMPLATE_DEPENDENCIES} from '../constants.js';
-import {getModuleOutput} from '../output/get-module-output.js';
+import {IMPORTS_PREFIX} from '../constants.js';
 import {getImportStr} from '../utils/get-import-str.js';
 import {stringifyRequest} from '../utils/stringify-request.js';
 import {toImportUrl} from '../utils/to-import-url.js';
@@ -92,11 +91,5 @@ export class AddonWrapper<T = unknown> {
             stringifyRequest(this.#loaderContext, this.#importPath),
             this.#es
         )(this.importVar);
-    }
-
-    get dependencyInject(): string | Promise<string> {
-        return `${TEMPLATE_DEPENDENCIES}.${this.#type}['${this.#name}'] = {
-            module: ${getModuleOutput(this.importVar)}
-        };`;
     }
 }
