@@ -1,7 +1,7 @@
 import {describe, expect, jest, test} from '@jest/globals';
 import {Environment, precompileString, type ContextBlock} from 'nunjucks';
 
-import runtime, {createTemplate, mergeDependencies} from './runtime.js';
+import {createTemplate, mergeDependencies, runtime} from './runtime.js';
 import type {CompiledTemplate} from './types.js';
 
 function compile(template: string): CompiledTemplate {
