@@ -78,6 +78,11 @@ exports[`Advanced compilation filters should compile async filters 1`] = `
 "
 `;
 
+exports[`Advanced compilation filters should compile async filters added by an extension preprocessor 1`] = `
+"CHILD / REWRITTEN
+"
+`;
+
 exports[`Advanced compilation filters should compile filters in inherited templates 1`] = `
 "<!DOCTYPE html>
 <html lang="en">

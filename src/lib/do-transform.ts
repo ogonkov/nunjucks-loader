@@ -44,6 +44,11 @@ export async function doTransform(source: string, loaderContext: LoaderContext<u
             type: 'extensions'
         }
     );
+    const filtersInstances = getAddonsMeta(options.filters, {
+        loaderContext,
+        es: options.esModule,
+        type: 'filters'
+    });
     const nodes = await getAST(source, extensionsInstances, nunjucksOptions);
     const metadata = getTemplateDependencyMetadata(nodes);
     const [dependencies, assets] = await Promise.all([
@@ -58,6 +63,7 @@ export async function doTransform(source: string, loaderContext: LoaderContext<u
         loaderContext,
         metadata,
         extensionsInstances,
+        filtersInstances,
         options
     );
 
@@ -80,7 +86,7 @@ export async function doTransform(source: string, loaderContext: LoaderContext<u
         searchPaths: normalizedSearchPaths,
         options: nunjucksOptions,
         extensions: extensionsInstances,
-        filters
+        filters: filtersInstances
     });
     const outputPrecompiled = precompileToLocalVar(source, resourcePathImport, env);
 

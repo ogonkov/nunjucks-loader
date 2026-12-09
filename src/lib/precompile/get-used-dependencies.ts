@@ -1,7 +1,7 @@
 import type {LoaderContext} from 'webpack';
 
 import {AddonWrapper} from '../addons-wrapper/AddonWrapper.js';
-import {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
+import type {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
 import {getUsedExtensions} from '../ast/get-used-extensions.js';
 import {getUsedFilters} from '../ast/get-used-filters.js';
 import {getUsedGlobals} from '../ast/get-used-globals.js';
@@ -14,11 +14,11 @@ export function getUsedDependencies(
     loaderContext: LoaderContext<unknown>,
     metadata: Pick<TemplateDependencyMetadata, 'globalCallNames' | 'filterNames' | 'extensionReferences'>,
     extensions: AddonWrapper[],
+    filters: FilterWrapper[],
     loaderOptions: UsedDependenciesOptions
 ) {
     const {
         globals,
-        filters,
         esModule
     } = loaderOptions;
 
@@ -38,18 +38,9 @@ export function getUsedDependencies(
         loaderContext
     }));
 
-    const indexedFilters = indexAddonPaths(filters);
-    const usedFilterNames = getUsedFilters(filterNames, indexedFilters);
-    const filterWrappers = usedFilterNames.map(name => new FilterWrapper({
-        name,
-        importPath: indexedFilters.items[name],
-        es: esModule,
-        loaderContext
-    }));
-
     return {
         globals: globalWrappers,
         extensions: getUsedExtensions(extensionReferences, extensions),
-        filters: filterWrappers
+        filters: getUsedFilters(filterNames, filters)
     };
 }

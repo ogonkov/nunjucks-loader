@@ -50,6 +50,7 @@ for (const mode of ['cjs', 'esm'] as const) {
             testTemplate('should compile multiple instances of same filter', 'fixtures/filters/multiple.njk');
             testTemplate('should compile filters in inherited templates', 'fixtures/filters/children.njk');
             testTemplate('should compile async filters', 'fixtures/filters/children.njk?async');
+            testTemplate('should compile async filters added by an extension preprocessor', 'fixtures/filters/preprocessed-async.njk');
         });
     });
 }

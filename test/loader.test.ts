@@ -200,7 +200,7 @@ describe('Advanced compilation', function() {
             expect(output()).toMatchSnapshot();
         });
 
-        test('should render with an unused filter module missing', async function() {
+        test('should fail compilation when a configured filter module is missing', async function() {
             const fixture = 'fixtures/filters/single.njk';
             const options = {
                 ...loaderBaseOptions,
@@ -209,9 +209,7 @@ describe('Advanced compilation', function() {
                     unused: path.join(import.meta.dirname, 'fixtures/filters/missing-filter.js')
                 }
             };
-            const output = await compiler(fixture, options);
-
-            expect(output()).toMatch(/^15\s*$/);
+            await expect(compiler(fixture, options)).rejects.toThrow('missing-filter.js');
         });
 
         test('should compile multiple instances of same filter', async function() {
@@ -239,6 +237,12 @@ describe('Advanced compilation', function() {
 
             expect(result).toMatchSnapshot();
 
+        });
+
+        test('should compile async filters added by an extension preprocessor', async function() {
+            const output = await compiler('fixtures/filters/preprocessed-async.njk', loaderBaseOptions);
+
+            await expect(output()).resolves.toMatchSnapshot();
         });
     });
 });

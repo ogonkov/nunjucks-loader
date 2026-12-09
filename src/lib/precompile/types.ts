@@ -40,7 +40,6 @@ export interface ConfigureEnvironmentOptions {
 
 export interface UsedDependenciesOptions {
     globals: AddonPaths;
-    filters: AddonPaths;
     esModule: boolean;
 }
 

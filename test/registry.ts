@@ -145,6 +145,17 @@ export function createTestGroups(root: string) {
             }
         },
         {
+            name: 'preprocessedAsyncFilter',
+            options: {
+                searchPaths: [fixture('filters')],
+                extensions: {asyncFilterPreprocessor: fixture('filters/async-filter-preprocessor.js')},
+                filters: {upperAsync: fixture('filters/upper-async-filter.js')}
+            },
+            entry: {
+                preprocessedAsyncFilter: 'fixtures/filters/preprocessed-async.njk',
+            }
+        },
+        {
             name: 'assets',
             options: {assetsPaths},
             entry: {
