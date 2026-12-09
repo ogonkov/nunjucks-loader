@@ -82,6 +82,17 @@ export function createTestGroups(root: string) {
             }
         },
         {
+            name: 'referenceCollisions',
+            options: {
+                searchPaths: [fixture('templates/reference-collision')],
+                assetsPaths: [fixture('assets/reference-collision')]
+            },
+            entry: {
+                templateReferenceCollision: 'fixtures/templates/reference-collision.njk',
+                assetReferenceCollision: 'fixtures/assets/reference-collision.njk'
+            }
+        },
+        {
             name: 'concurrentDynamicIncludes',
             options: {
                 searchPaths: [fixture('')],

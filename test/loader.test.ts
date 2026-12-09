@@ -100,6 +100,12 @@ describe('Advanced compilation', function() {
         await expect(output()).resolves.toMatchSnapshot();
     });
 
+    test('should distinguish a literal include from a dynamic reference with the same key', async function() {
+        const output = await compiler('fixtures/templates/reference-collision.njk', loaderBaseOptions);
+
+        await expect(output()).resolves.toMatchSnapshot();
+    });
+
     test('should register dynamic template globals in overlapping renders', async function() {
         const output = await compiler('fixtures/templates/concurrent-dynamic-includes.njk', loaderBaseOptions);
         const profile = {firstName: 'Ada', lastName: 'Lovelace'};

@@ -22,13 +22,17 @@ module.exports = (bundler = 'webpack') => {
         },
         module: {
             rules: [{
-                test: /\.njk$/,
+                test: {
+                    or: [/\.njk$/, /[/\\]templates[/\\]reference-collision[/\\]arg0$/]
+                },
                 use: {
                     loader: 'simple-nunjucks-loader',
                     options: {searchPaths: [consumer], ...options, esModule}
                 }
             }, {
-                test: /\.(css|txt|md|svg)$/,
+                test: {
+                    or: [/\.(css|txt|md|svg)$/, /[/\\]assets[/\\]reference-collision[/\\]arg0$/]
+                },
                 type: 'asset/resource'
             }]
         },

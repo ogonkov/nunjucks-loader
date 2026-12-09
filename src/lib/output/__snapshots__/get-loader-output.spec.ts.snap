@@ -10,7 +10,7 @@ exports[`assembles a CommonJS module with dependencies 1`] = `
         };
         const __nunjucks_template_import__globals_siteName = require("./globals/site-name.js");
         const __nunjucks_template_import__asset_MjAyNjQxMzk4NQ__ = require("./images/logo.svg");
-        const __nunjucks_template_import__asset_LTEyOTU0MDcwOQ__ = function(arg0) {
+        const __nunjucks_template_import__asset_LTM3MDI3NzcwMQ__ = function(arg0) {
             return require("./images/icons/" + arg0 + ".svg");
         };
         const __nunjucks_template_import__extensions_example = require("./extensions/example.js");
@@ -25,7 +25,7 @@ exports[`assembles a CommonJS module with dependencies 1`] = `
                 filters: {["foo-filter"]: {module: __nunjucks_template_import__filters_foo_filter, async: false},
                 ["foo-filter-async"]: {module: __nunjucks_template_import__filters_foo_filter_async, async: true}},
                 assets: {"MjAyNjQxMzk4NQ==": {path: "logo.svg", module: __nunjucks_template_import__asset_MjAyNjQxMzk4NQ__},
-                "LTEyOTU0MDcwOQ==": {path: /^icons\\/(.+)\\.svg$/, module: __nunjucks_template_import__asset_LTEyOTU0MDcwOQ__}}
+                "LTM3MDI3NzcwMQ==": {path: /^icons\\/(.+)\\.svg$/, module: __nunjucks_template_import__asset_LTM3MDI3NzcwMQ__}}
             }
         );
         __nunjucks_module_dependencies__.templates["page.njk"] = {path: "page.njk", module: {root() {}}};
@@ -49,7 +49,7 @@ exports[`assembles a ESM module with dependencies 1`] = `
         };
         import __nunjucks_template_import__globals_siteName from "./globals/site-name.js";
         import __nunjucks_template_import__asset_MjAyNjQxMzk4NQ__ from "./images/logo.svg";
-        const __nunjucks_template_import__asset_LTEyOTU0MDcwOQ__ = function(arg0) {
+        const __nunjucks_template_import__asset_LTM3MDI3NzcwMQ__ = function(arg0) {
             return import("./images/icons/" + arg0 + ".svg");
         };
         import __nunjucks_template_import__extensions_example from "./extensions/example.js";
@@ -64,7 +64,7 @@ exports[`assembles a ESM module with dependencies 1`] = `
                 filters: {["foo-filter"]: {module: __nunjucks_template_import__filters_foo_filter, async: false},
                 ["foo-filter-async"]: {module: __nunjucks_template_import__filters_foo_filter_async, async: true}},
                 assets: {"MjAyNjQxMzk4NQ==": {path: "logo.svg", module: __nunjucks_template_import__asset_MjAyNjQxMzk4NQ__},
-                "LTEyOTU0MDcwOQ==": {path: /^icons\\/(.+)\\.svg$/, module: __nunjucks_template_import__asset_LTEyOTU0MDcwOQ__}}
+                "LTM3MDI3NzcwMQ==": {path: /^icons\\/(.+)\\.svg$/, module: __nunjucks_template_import__asset_LTM3MDI3NzcwMQ__}}
             }
         );
         __nunjucks_module_dependencies__.templates["page.njk"] = {path: "page.njk", module: {root() {}}};

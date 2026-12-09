@@ -11,21 +11,7 @@ export function resolveImports(
     filterReference: (reference: ImportWrapper | Error) => reference is ImportWrapper =
         (reference): reference is ImportWrapper => !(reference instanceof Error)
 ): Promise<ResolvedImport[]> {
-    const seen = new Set<string>();
-    const uniqueReferences = references.filter(function(reference): reference is ImportWrapper {
-        if (!filterReference(reference)) {
-            return false;
-        }
-
-        const key = reference.toString();
-        if (seen.has(key)) {
-            return false;
-        }
-
-        seen.add(key);
-        return true;
-    });
-    const possiblePaths = getPossiblePaths(uniqueReferences, searchPaths);
+    const possiblePaths = getPossiblePaths(references.filter(filterReference), searchPaths);
 
     return Promise.all(possiblePaths.map(async function([path, paths]: TemplatePaths) {
         try {
@@ -34,5 +20,18 @@ export function resolveImports(
         } catch (error) {
             throw notFound(path.toString(false), error);
         }
-    }));
+    })).then(deduplicateImports);
+}
+
+function deduplicateImports(imports: ResolvedImport[]): ResolvedImport[] {
+    const seen = new Set<string>();
+    return imports.filter(({original, resolved}) => {
+        const key = JSON.stringify([original.toString(), resolved.toString()]);
+        if (seen.has(key)) {
+            return false;
+        }
+
+        seen.add(key);
+        return true;
+    });
 }

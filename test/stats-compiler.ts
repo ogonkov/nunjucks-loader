@@ -33,13 +33,17 @@ export function statsCompiler(fixture: string, options: CompilerOptions = {}) {
         },
         module: {
             rules: [{
-                test: /\.njk$/,
+                test: {
+                    or: [/\.njk$/, /[/\\]templates[/\\]reference-collision[/\\]arg0$/]
+                },
                 use: {
                     loader: path.resolve(import.meta.dirname, '../src/index.ts'),
                     options: {...testCase.options, ...options}
                 }
             }, {
-                test: /\.(css|txt|md|svg)$/,
+                test: {
+                    or: [/\.(css|txt|md|svg)$/, /[/\\]assets[/\\]reference-collision[/\\]arg0$/]
+                },
                 type: 'asset/resource'
             }]
         },
