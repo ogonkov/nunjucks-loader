@@ -18,6 +18,6 @@ export function getAssets(
 
     return {
         declaration: getDynamicImport(loaderContext, assetPath, assetImport, {esModule, importVar}),
-        entry: getDynamicMeta(assetPath, assetImport, {importVar, depsKey})
+        entry: getDynamicMeta(assetPath, {importVar, depsKey})
     };
 }

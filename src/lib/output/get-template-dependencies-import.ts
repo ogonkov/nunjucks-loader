@@ -31,6 +31,6 @@ export function getTemplateDependenciesImport(
 
     return {
         declaration: getDynamicImport(loaderContext, path, fullPath, {esModule, importVar}),
-        entry: getDynamicMeta(path, fullPath, {importVar, depsKey})
+        entry: getDynamicMeta(path, {importVar, depsKey})
     };
 }
