@@ -23,6 +23,7 @@ import nonRelativeCJS from '#dist/cjs/nonRelative.cjs';
 import overlappingDynamicIncludesCJS from '#dist/cjs/overlappingDynamicIncludes.cjs';
 import preprocessedAsyncFilterCJS from '#dist/cjs/preprocessedAsyncFilter.cjs';
 import singleCJS from '#dist/cjs/single.cjs';
+import staticIncludeCollisionCJS from '#dist/cjs/staticIncludeCollision.cjs';
 import templateReferenceCollisionCJS from '#dist/cjs/templateReferenceCollision.cjs';
 import asyncExtensionsESM from '#dist/esm/asyncExtensions.mjs';
 import asyncFiltersESM from '#dist/esm/asyncFilters.mjs';
@@ -49,6 +50,7 @@ import nonRelativeESM from '#dist/esm/nonRelative.mjs';
 import overlappingDynamicIncludesESM from '#dist/esm/overlappingDynamicIncludes.mjs';
 import preprocessedAsyncFilterESM from '#dist/esm/preprocessedAsyncFilter.mjs';
 import singleESM from '#dist/esm/single.mjs';
+import staticIncludeCollisionESM from '#dist/esm/staticIncludeCollision.mjs';
 import templateReferenceCollisionESM from '#dist/esm/templateReferenceCollision.mjs';
 
 export const renders = {
@@ -66,6 +68,7 @@ export const renders = {
     'fixtures/templates/dynamic-from-import.njk': {cjs: dynamicFromImportCJS, esm: dynamicFromImportESM},
     'fixtures/templates/overlapping-dynamic-includes.njk': {cjs: overlappingDynamicIncludesCJS, esm: overlappingDynamicIncludesESM},
     'fixtures/templates/reference-collision.njk': {cjs: templateReferenceCollisionCJS, esm: templateReferenceCollisionESM},
+    'fixtures/templates/static-include-collision.njk': {cjs: staticIncludeCollisionCJS, esm: staticIncludeCollisionESM},
     'fixtures/globals/base.njk': {cjs: globalsBaseCJS, esm: globalsBaseESM},
     'fixtures/globals/child.njk': {cjs: globalsChildCJS, esm: globalsChildESM},
     'fixtures/globals/multiple.njk': {cjs: globalsMultipleCJS, esm: globalsMultipleESM},

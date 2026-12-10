@@ -106,6 +106,12 @@ describe('Advanced compilation', function() {
         await expect(output()).resolves.toMatchSnapshot();
     });
 
+    test('should render distinct static includes with the same hash', async function() {
+        const output = await compiler('fixtures/templates/static-include-collision.njk', loaderBaseOptions);
+
+        expect(output()).toMatchSnapshot();
+    });
+
     test('should register dynamic template globals in overlapping renders', async function() {
         const output = await compiler('fixtures/templates/concurrent-dynamic-includes.njk', loaderBaseOptions);
         const profile = {firstName: 'Ada', lastName: 'Lovelace'};

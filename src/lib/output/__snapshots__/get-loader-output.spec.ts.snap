@@ -5,12 +5,12 @@ exports[`assembles a CommonJS module with dependencies 1`] = `
         const {createTemplate, mergeDependencies} = require("./src/public/runtime.js");
         const __nunjucks_template_import__dep_0 = require("./templates/base.njk");
         const __nunjucks_template_import__dep_1 = require("./templates/layout.njk");
-        const __nunjucks_template_import__dynamic_dep_MjA1MzY5Mjk2 = function(arg0) {
+        const __nunjucks_template_import__dynamic_dep_c46fa2e7b61c88879746218e54f4f2db3f709d35385d3d61900f02bf776e20e7 = function(arg0) {
             return require("./templates/partials/" + arg0 + ".njk");
         };
         const __nunjucks_template_import__globals_siteName = require("./globals/site-name.js");
-        const __nunjucks_template_import__asset_MjAyNjQxMzk4NQ__ = require("./images/logo.svg");
-        const __nunjucks_template_import__asset_LTM3MDI3NzcwMQ__ = function(arg0) {
+        const __nunjucks_template_import__asset_c2b3a5f0b9e8a918bb5d240127759b0ec6f359ba4354e793d0e35778c9d51a3d = require("./images/logo.svg");
+        const __nunjucks_template_import__asset_3608619fcaa3fb38614648b02c42606463dbb31d42a2d25a804eac685f5876e8 = function(arg0) {
             return require("./images/icons/" + arg0 + ".svg");
         };
         const __nunjucks_template_import__extensions_example = require("./extensions/example.js");
@@ -19,13 +19,13 @@ exports[`assembles a CommonJS module with dependencies 1`] = `
         const __nunjucks_module_dependencies__ = mergeDependencies(
             [__nunjucks_template_import__dep_0, __nunjucks_template_import__dep_1],
             {
-                templates: {"MjA1MzY5Mjk2": {path: /^partials\\/(.+)\\.njk$/, module: __nunjucks_template_import__dynamic_dep_MjA1MzY5Mjk2}},
+                templates: {"c46fa2e7b61c88879746218e54f4f2db3f709d35385d3d61900f02bf776e20e7": {path: /^partials\\/(.+)\\.njk$/, module: __nunjucks_template_import__dynamic_dep_c46fa2e7b61c88879746218e54f4f2db3f709d35385d3d61900f02bf776e20e7}},
                 globals: {["siteName"]: {module: __nunjucks_template_import__globals_siteName}},
                 extensions: {["example"]: {module: __nunjucks_template_import__extensions_example}},
                 filters: {["foo-filter"]: {module: __nunjucks_template_import__filters_foo_filter, async: false},
                 ["foo-filter-async"]: {module: __nunjucks_template_import__filters_foo_filter_async, async: true}},
-                assets: {"MjAyNjQxMzk4NQ==": {path: "logo.svg", module: __nunjucks_template_import__asset_MjAyNjQxMzk4NQ__},
-                "LTM3MDI3NzcwMQ==": {path: /^icons\\/(.+)\\.svg$/, module: __nunjucks_template_import__asset_LTM3MDI3NzcwMQ__}}
+                assets: {"c2b3a5f0b9e8a918bb5d240127759b0ec6f359ba4354e793d0e35778c9d51a3d": {path: "logo.svg", module: __nunjucks_template_import__asset_c2b3a5f0b9e8a918bb5d240127759b0ec6f359ba4354e793d0e35778c9d51a3d},
+                "3608619fcaa3fb38614648b02c42606463dbb31d42a2d25a804eac685f5876e8": {path: /^icons\\/(.+)\\.svg$/, module: __nunjucks_template_import__asset_3608619fcaa3fb38614648b02c42606463dbb31d42a2d25a804eac685f5876e8}}
             }
         );
         __nunjucks_module_dependencies__.templates["page.njk"] = {path: "page.njk", module: {root() {}}};
@@ -44,12 +44,12 @@ exports[`assembles a ESM module with dependencies 1`] = `
         import {createTemplate, mergeDependencies} from "./src/public/runtime.js";
         import __nunjucks_template_import__dep_0 from "./templates/base.njk";
         import __nunjucks_template_import__dep_1 from "./templates/layout.njk";
-        const __nunjucks_template_import__dynamic_dep_MjA1MzY5Mjk2 = function(arg0) {
+        const __nunjucks_template_import__dynamic_dep_c46fa2e7b61c88879746218e54f4f2db3f709d35385d3d61900f02bf776e20e7 = function(arg0) {
             return import("./templates/partials/" + arg0 + ".njk");
         };
         import __nunjucks_template_import__globals_siteName from "./globals/site-name.js";
-        import __nunjucks_template_import__asset_MjAyNjQxMzk4NQ__ from "./images/logo.svg";
-        const __nunjucks_template_import__asset_LTM3MDI3NzcwMQ__ = function(arg0) {
+        import __nunjucks_template_import__asset_c2b3a5f0b9e8a918bb5d240127759b0ec6f359ba4354e793d0e35778c9d51a3d from "./images/logo.svg";
+        const __nunjucks_template_import__asset_3608619fcaa3fb38614648b02c42606463dbb31d42a2d25a804eac685f5876e8 = function(arg0) {
             return import("./images/icons/" + arg0 + ".svg");
         };
         import __nunjucks_template_import__extensions_example from "./extensions/example.js";
@@ -58,13 +58,13 @@ exports[`assembles a ESM module with dependencies 1`] = `
         const __nunjucks_module_dependencies__ = mergeDependencies(
             [__nunjucks_template_import__dep_0, __nunjucks_template_import__dep_1],
             {
-                templates: {"MjA1MzY5Mjk2": {path: /^partials\\/(.+)\\.njk$/, module: __nunjucks_template_import__dynamic_dep_MjA1MzY5Mjk2}},
+                templates: {"c46fa2e7b61c88879746218e54f4f2db3f709d35385d3d61900f02bf776e20e7": {path: /^partials\\/(.+)\\.njk$/, module: __nunjucks_template_import__dynamic_dep_c46fa2e7b61c88879746218e54f4f2db3f709d35385d3d61900f02bf776e20e7}},
                 globals: {["siteName"]: {module: __nunjucks_template_import__globals_siteName}},
                 extensions: {["example"]: {module: __nunjucks_template_import__extensions_example}},
                 filters: {["foo-filter"]: {module: __nunjucks_template_import__filters_foo_filter, async: false},
                 ["foo-filter-async"]: {module: __nunjucks_template_import__filters_foo_filter_async, async: true}},
-                assets: {"MjAyNjQxMzk4NQ==": {path: "logo.svg", module: __nunjucks_template_import__asset_MjAyNjQxMzk4NQ__},
-                "LTM3MDI3NzcwMQ==": {path: /^icons\\/(.+)\\.svg$/, module: __nunjucks_template_import__asset_LTM3MDI3NzcwMQ__}}
+                assets: {"c2b3a5f0b9e8a918bb5d240127759b0ec6f359ba4354e793d0e35778c9d51a3d": {path: "logo.svg", module: __nunjucks_template_import__asset_c2b3a5f0b9e8a918bb5d240127759b0ec6f359ba4354e793d0e35778c9d51a3d},
+                "3608619fcaa3fb38614648b02c42606463dbb31d42a2d25a804eac685f5876e8": {path: /^icons\\/(.+)\\.svg$/, module: __nunjucks_template_import__asset_3608619fcaa3fb38614648b02c42606463dbb31d42a2d25a804eac685f5876e8}}
             }
         );
         __nunjucks_module_dependencies__.templates["page.njk"] = {path: "page.njk", module: {root() {}}};

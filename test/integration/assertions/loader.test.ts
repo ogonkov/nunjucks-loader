@@ -31,6 +31,7 @@ for (const mode of ['cjs', 'esm'] as const) {
         testTemplate('should render a macro imported with dynamic from import', 'fixtures/templates/dynamic-from-import.njk');
         testTemplate('should distinguish dynamic includes with overlapping paths', 'fixtures/templates/overlapping-dynamic-includes.njk');
         testTemplate('should distinguish a literal include from a dynamic reference with the same key', 'fixtures/templates/reference-collision.njk');
+        testTemplate('should render distinct static includes with the same hash', 'fixtures/templates/static-include-collision.njk');
 
         describe('globals', function() {
             testTemplate('should compile with given globals', 'fixtures/globals/base.njk');

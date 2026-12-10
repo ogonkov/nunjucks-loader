@@ -93,6 +93,13 @@ export function createTestGroups(root: string) {
             }
         },
         {
+            name: 'staticIncludeCollision',
+            options: {searchPaths: [fixture('templates/static-include-collision')]},
+            entry: {
+                staticIncludeCollision: 'fixtures/templates/static-include-collision.njk'
+            }
+        },
+        {
             name: 'concurrentDynamicIncludes',
             options: {
                 searchPaths: [fixture('')],
