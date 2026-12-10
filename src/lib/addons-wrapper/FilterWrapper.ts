@@ -13,14 +13,4 @@ export class FilterWrapper extends AddonWrapper<FilterFunction> {
     protected override isValid(value: unknown): boolean {
         return isFilter(value);
     }
-
-    get dependencyInject() {
-        const inject = super.dependencyInject;
-
-        return Promise.all([inject, this.instance]).then(function([inject, instance]) {
-            return inject.replace(/\n\s*\};$/, `,
-              async: ${JSON.stringify(instance.async === true)}
-            };`);
-        });
-    }
 }

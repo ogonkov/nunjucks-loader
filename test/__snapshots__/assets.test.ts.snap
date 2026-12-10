@@ -1,5 +1,10 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`Assets should distinguish a literal asset from a dynamic reference with the same key 1`] = `
+"bundles/fixtures/assets/reference-collision/arg0 / bundles/fixtures/assets/reference-collision/dynamic.txt
+"
+`;
+
 exports[`Assets should load dynamic assets 1`] = `
 "<!DOCTYPE html>
 <html lang="en">
@@ -126,6 +131,12 @@ exports[`Assets should load variables 1`] = `
 
   </body>
 </html>
+"
+`;
+
+exports[`Assets should render equivalent dynamic asset expressions 1`] = `
+"bundles/fixtures/django_project/app_example/static/foo/bar/dynamic-example-1.md
+bundles/fixtures/django_project/app_example/static/foo/bar/dynamic-example-2.md
 "
 `;
 

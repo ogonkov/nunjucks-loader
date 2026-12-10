@@ -78,6 +78,11 @@ exports[`Advanced compilation filters should compile async filters 1`] = `
 "
 `;
 
+exports[`Advanced compilation filters should compile async filters added by an extension preprocessor 1`] = `
+"CHILD / REWRITTEN
+"
+`;
+
 exports[`Advanced compilation filters should compile filters in inherited templates 1`] = `
 "<!DOCTYPE html>
 <html lang="en">
@@ -174,6 +179,12 @@ exports[`Advanced compilation should compile templates with non-relative paths 1
 "
 `;
 
+exports[`Advanced compilation should distinguish a literal include from a dynamic reference with the same key 1`] = `
+"STATIC
+ / DYNAMIC
+"
+`;
+
 exports[`Advanced compilation should distinguish dynamic includes with overlapping paths 1`] = `
 "FIRST
 SECOND
@@ -200,6 +211,12 @@ exports[`Advanced compilation should render a macro imported with dynamic from i
          value="" />
 </div>
 
+"
+`;
+
+exports[`Advanced compilation should render distinct static includes with the same hash 1`] = `
+"A
+B
 "
 `;
 

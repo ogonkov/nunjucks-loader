@@ -82,6 +82,24 @@ export function createTestGroups(root: string) {
             }
         },
         {
+            name: 'referenceCollisions',
+            options: {
+                searchPaths: [fixture('templates/reference-collision')],
+                assetsPaths: [fixture('assets/reference-collision')]
+            },
+            entry: {
+                templateReferenceCollision: 'fixtures/templates/reference-collision.njk',
+                assetReferenceCollision: 'fixtures/assets/reference-collision.njk'
+            }
+        },
+        {
+            name: 'staticIncludeCollision',
+            options: {searchPaths: [fixture('templates/static-include-collision')]},
+            entry: {
+                staticIncludeCollision: 'fixtures/templates/static-include-collision.njk'
+            }
+        },
+        {
             name: 'concurrentDynamicIncludes',
             options: {
                 searchPaths: [fixture('')],
@@ -134,6 +152,17 @@ export function createTestGroups(root: string) {
             }
         },
         {
+            name: 'preprocessedAsyncFilter',
+            options: {
+                searchPaths: [fixture('filters')],
+                extensions: {asyncFilterPreprocessor: fixture('filters/async-filter-preprocessor.js')},
+                filters: {upperAsync: fixture('filters/upper-async-filter.js')}
+            },
+            entry: {
+                preprocessedAsyncFilter: 'fixtures/filters/preprocessed-async.njk',
+            }
+        },
+        {
             name: 'assets',
             options: {assetsPaths},
             entry: {
@@ -141,6 +170,7 @@ export function createTestGroups(root: string) {
                 assetRepeatedImage: 'fixtures/assets/repeated-image.njk',
                 assetStaticAs: 'fixtures/assets/template-as.njk',
                 assetDynamic: 'fixtures/assets/dynamic.njk',
+                assetEquivalentDynamicExpressions: 'fixtures/assets/equivalent-dynamic-expressions.njk',
                 assetDynamicPropertyLookup: 'fixtures/assets/dynamic-property-lookup.njk',
                 assetDynamicTrailingSlash: 'fixtures/assets/dynamic-trailing-slash.njk',
                 assetDynamicAs: 'fixtures/assets/dynamic-as.njk',

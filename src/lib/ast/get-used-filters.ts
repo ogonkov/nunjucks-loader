@@ -1,12 +1,8 @@
-import nunjucks from 'nunjucks';
+import type {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
 
-import {getUsagesOf} from './get-usages-of.js';
-import type {NamedAddon} from './types.js';
-
-export function getUsedFilters<T extends NamedAddon>(nodes: nunjucks.nodes.Root, instances: T[]) {
-    return getUsagesOf(nunjucks.nodes.Filter, nodes)(
-        instances, ({name}) => (
-            ({name: filterName}) => filterName === name?.value
-        )
-    );
+export function getUsedFilters(filterNames: ReadonlySet<string>, filters: FilterWrapper[]) {
+    const filtersByName = new Map(filters.map(filter => [filter.name, filter]));
+    return [...filterNames]
+        .map(name => filtersByName.get(name))
+        .filter(filter => filter !== undefined);
 }

@@ -100,6 +100,18 @@ describe('Advanced compilation', function() {
         await expect(output()).resolves.toMatchSnapshot();
     });
 
+    test('should distinguish a literal include from a dynamic reference with the same key', async function() {
+        const output = await compiler('fixtures/templates/reference-collision.njk', loaderBaseOptions);
+
+        await expect(output()).resolves.toMatchSnapshot();
+    });
+
+    test('should render distinct static includes with the same hash', async function() {
+        const output = await compiler('fixtures/templates/static-include-collision.njk', loaderBaseOptions);
+
+        expect(output()).toMatchSnapshot();
+    });
+
     test('should register dynamic template globals in overlapping renders', async function() {
         const output = await compiler('fixtures/templates/concurrent-dynamic-includes.njk', loaderBaseOptions);
         const profile = {firstName: 'Ada', lastName: 'Lovelace'};
@@ -194,6 +206,18 @@ describe('Advanced compilation', function() {
             expect(output()).toMatchSnapshot();
         });
 
+        test('should fail compilation when a configured filter module is missing', async function() {
+            const fixture = 'fixtures/filters/single.njk';
+            const options = {
+                ...loaderBaseOptions,
+                filters: {
+                    ...registry[fixture].options.filters,
+                    unused: path.join(import.meta.dirname, 'fixtures/filters/missing-filter.js')
+                }
+            };
+            await expect(compiler(fixture, options)).rejects.toThrow('missing-filter.js');
+        });
+
         test('should compile multiple instances of same filter', async function() {
             const output = await compiler('fixtures/filters/multiple.njk', loaderBaseOptions);
 
@@ -219,6 +243,12 @@ describe('Advanced compilation', function() {
 
             expect(result).toMatchSnapshot();
 
+        });
+
+        test('should compile async filters added by an extension preprocessor', async function() {
+            const output = await compiler('fixtures/filters/preprocessed-async.njk', loaderBaseOptions);
+
+            await expect(output()).resolves.toMatchSnapshot();
         });
     });
 });

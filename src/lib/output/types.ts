@@ -1,10 +1,6 @@
 import type {AddonWrapper} from '../addons-wrapper/AddonWrapper.js';
 import type {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
-import type {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
-
-export type ImportPair = [path: ImportWrapper, importPath: ImportWrapper];
-export type AddonOutput = Pick<AddonWrapper, 'importStatement' | 'dependencyInject'>;
-export type FilterOutput = Pick<FilterWrapper, 'importStatement' | 'dependencyInject'>;
+import type {ResolvedImport} from '../ast/types.js';
 
 export interface DynamicImportOptions {
     esModule?: boolean;
@@ -12,26 +8,38 @@ export interface DynamicImportOptions {
 }
 
 export interface DynamicMetaOptions {
-    metaKey: string;
     importVar: string;
     depsKey: string;
 }
 
 export interface LoaderOutputOptions {
     templateImport: string;
-    imports: string;
+    imports: TemplateImports;
     defaultExport: string;
     precompiled: string;
     envOptions: string;
 }
 
 export interface TemplateImportsOptions {
-    assets: ImportPair[];
-    dependencies: ImportPair[];
+    assets: ResolvedImport[];
+    dependencies: ResolvedImport[];
     extensions: AddonWrapper[];
     filters: FilterWrapper[];
     globals: AddonWrapper[];
 }
 
-export type Assignments = Record<'templates' | 'globals' | 'extensions' | 'filters' | 'assets', string>;
-export type ImportsAndAssignments = [imports: string, assignments: Assignments];
+export interface DependencyEntry {
+    declaration: string;
+    entry: string;
+}
+
+export interface ChildTemplateImport {
+    declaration: string;
+    childTemplate: string;
+}
+
+export interface TemplateImports {
+    declarations: string[];
+    childTemplates: string[];
+    entries: Record<'templates' | 'globals' | 'extensions' | 'filters' | 'assets', string[]>;
+}

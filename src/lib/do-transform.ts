@@ -2,13 +2,16 @@ import {fileURLToPath} from 'node:url';
 
 import type {LoaderContext} from 'webpack';
 
+import {getAssets} from './ast/get-assets.js';
+import {getTemplateDependencyMetadata} from './ast/get-template-dependency-metadata.js';
+import {getTemplatesImports} from './ast/get-templates-imports.js';
 import {hasAsyncTags} from './ast/has-async-tags.js';
 import {getLoaderOutput} from './output/get-loader-output.js';
 import {getTemplateImports} from './output/get-template-imports.js';
 import {configureEnvironment} from './precompile/configure-environment.js';
+import {getAddonsMeta} from './precompile/get-addons-meta.js';
 import {getAST} from './precompile/get-ast.js';
 import {getUsedDependencies} from './precompile/get-used-dependencies.js';
-import {loadDependencies} from './precompile/load-dependencies.js';
 import {precompileToLocalVar} from './precompile/precompile-to-local-var.js';
 import type {TransformOptions} from './types.js';
 
@@ -30,36 +33,38 @@ export async function doTransform(source: string, loaderContext: LoaderContext<u
         dev: options.dev ?? loaderContext.mode === 'development'
     };
 
-    const {
-        extensions: extensionsInstances,
-        filters: filtersInstances
-    } = loadDependencies(
+    const extensionsInstances = getAddonsMeta(
         {
             StaticExtension: staticExtensionPath,
             ...options.extensions
         },
-        options.filters,
         {
             loaderContext,
-            es: options.esModule
+            es: options.esModule,
+            type: 'extensions'
         }
     );
+    const filtersInstances = getAddonsMeta(options.filters, {
+        loaderContext,
+        es: options.esModule,
+        type: 'filters'
+    });
     const nodes = await getAST(source, extensionsInstances, nunjucksOptions);
+    const metadata = getTemplateDependencyMetadata(nodes);
+    const [dependencies, assets] = await Promise.all([
+        getTemplatesImports(loaderContext, metadata.templateReferences, normalizedSearchPaths),
+        getAssets(metadata.assetReferences, options.assetsPaths)
+    ]);
     const {
-        assets,
-        templates: dependencies,
         globals,
         extensions,
         filters
-    } = await getUsedDependencies(
+    } = getUsedDependencies(
         loaderContext,
-        nodes,
+        metadata,
         extensionsInstances,
         filtersInstances,
-        {
-            ...options,
-            searchPaths: normalizedSearchPaths
-        }
+        options
     );
 
     const envOptions = JSON.stringify({

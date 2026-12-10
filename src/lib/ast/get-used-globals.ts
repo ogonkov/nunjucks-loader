@@ -1,12 +1,5 @@
-import nunjucks from 'nunjucks';
+import type {IndexedAddonPaths} from '../precompile/types.js';
 
-import {getUsagesOf} from './get-usages-of.js';
-import type {NamedAddon} from './types.js';
-
-export function getUsedGlobals<T extends NamedAddon>(nodes: nunjucks.nodes.Root, globals: T[]) {
-    return getUsagesOf(nunjucks.nodes.FunCall, nodes)(
-        globals, ({name: globalName}) => ({name}) => (
-            globalName !== null && 'value' in globalName && globalName.value === name
-        )
-    );
+export function getUsedGlobals(callNames: ReadonlySet<string>, globals: IndexedAddonPaths) {
+    return [...callNames].filter(name => globals.ids.includes(name));
 }

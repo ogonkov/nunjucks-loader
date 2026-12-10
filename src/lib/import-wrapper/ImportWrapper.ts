@@ -1,4 +1,4 @@
-import {getStringBase64Hash} from '../utils/get-string-base64-hash.js';
+import {getStringHash} from '../utils/get-string-base64-hash.js';
 import {toRegExpSource} from '../utils/to-regexp-source.js';
 import {unquote} from '../utils/unquote.js';
 
@@ -97,7 +97,7 @@ export class ImportWrapper {
     }
 
     getHash() {
-        return getStringBase64Hash(this.toString());
+        return getStringHash(this.isDynamic() ? this.toRegExp().toString() : this.toString());
     }
 
     toString(mapSymbols = true) {
