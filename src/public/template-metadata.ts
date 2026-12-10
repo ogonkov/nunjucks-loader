@@ -1,1 +1,1 @@
-export const TEMPLATE_METADATA = Symbol('nunjucks.templateMetadata');
+export const TEMPLATE_METADATA = Symbol.for('simple-nunjucks-loader.template-metadata');
