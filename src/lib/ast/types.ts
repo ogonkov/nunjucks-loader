@@ -1,8 +1,4 @@
-import type {NodeType} from 'nunjucks';
-
 import type {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
-
-export type NodeConstructor<T extends NodeType> = new (...args: any[]) => T;
 
 export interface NamedAddon {
     name: string;
