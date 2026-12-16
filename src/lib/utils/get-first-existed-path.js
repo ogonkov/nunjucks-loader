@@ -21,7 +21,7 @@ async function isExists(path) {
     try {
         await fsAccess(path.toString());
         return true;
-    } catch (exception) {
+    } catch {
         return false;
     }
 }
