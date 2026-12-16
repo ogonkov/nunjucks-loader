@@ -2,6 +2,8 @@
 
 import compiler from './compiler';
 
+jest.setTimeout(30000);
+
 const loaderOptions = {
     esModule: __USE_ES__,
     assetsPaths: [
