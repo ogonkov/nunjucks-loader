@@ -15,9 +15,12 @@ on:
     paths:
       - '.github/workflows/**'
       - '*.js'
+      - '*.mjs'
+      - 'contrib/**'
       - 'src/**'
       - 'test/**'
       - 'package.json'
+      - '.nvmrc'
 
 jobs:
   tests:

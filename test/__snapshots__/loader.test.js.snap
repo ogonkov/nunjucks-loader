@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Advanced compilation extensions should compile async extensions 1`] = `
 "<div id=\\"el100500\\">(async): 
