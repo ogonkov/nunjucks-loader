@@ -10,9 +10,7 @@ export function toListItem(list, callback) {
      * @param {Object<TNode>} item
      * @returns {?TNode}
      */
-    function findItem(item) {
+    return function findItem(item) {
         return list.find(callback(item));
-    }
-
-    return findItem;
+    };
 }

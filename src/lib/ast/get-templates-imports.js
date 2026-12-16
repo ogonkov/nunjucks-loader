@@ -6,7 +6,7 @@ import {getDependenciesTemplates} from './get-dependencies-templates';
 
 
 /**
- * Find first existed path
+ * Find the first existing path
  *
  * @param {string} path
  * @param {ImportWrapper[]} paths

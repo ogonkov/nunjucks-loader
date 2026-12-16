@@ -21,7 +21,7 @@ export function getUsagesOf(nodeType, nodes) {
         return (
             nodesOfType
                 .map(toListItem(list, callback))
-                .filter(Boolean)
+                .filter((addon) => Boolean(addon))
                 .filter(({name: addonName}, i, list) => (
                     i === list.findIndex(({name}) => addonName === name)
                 ))

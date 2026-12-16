@@ -2,6 +2,8 @@
 
 import path from 'path';
 
+import {describe, expect, jest, test} from '@jest/globals';
+
 import compiler from './compiler';
 import {statsCompiler} from './stats-compiler';
 

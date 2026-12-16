@@ -9,6 +9,7 @@ import {isUniqueAsset} from '../utils/is-unique-asset';
 
 import {getAddNodeValue} from './get-add-node-value';
 import {getNodesValues} from './get-nodes-values';
+import {isLiteral} from './is-literal';
 
 /**
  * @param {nunjucks.nodes.Node} node
@@ -16,10 +17,10 @@ import {getNodesValues} from './get-nodes-values';
  * @return {boolean}
  */
 function isExtension(node, ExtensionClass) {
-    return (
+    return 'extName' in node ? (
         node.extName instanceof ExtensionClass ||
         node.extName === ExtensionClass.name
-    );
+    ) : false;
 }
 
 function getNodeValue(node) {
@@ -39,11 +40,15 @@ function getNodeValue(node) {
         value.addSymbol(asset.value);
     }
 
-    if (asset instanceof nunjucks.nodes.Literal) {
+    if (isLiteral(asset)) {
         value.addLiteral(asset.value);
     }
 
     return value;
+}
+
+function isModuleNotFoundError(error) {
+    return error instanceof Error && 'code' in error && error.code === ERROR_MODULE_NOT_FOUND;
 }
 
 async function filterPaths([path, paths]) {
@@ -51,7 +56,7 @@ async function filterPaths([path, paths]) {
         const importPath = await getFirstExistedPath(paths);
         return [path, importPath];
     } catch (error) {
-        if (error.code !== ERROR_MODULE_NOT_FOUND) {
+        if (!isModuleNotFoundError(error)) {
             throw new Error(`Asset "${path}" not found`, {cause: error});
         }
 

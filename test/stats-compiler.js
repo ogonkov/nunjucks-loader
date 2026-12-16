@@ -39,6 +39,10 @@ export function statsCompiler(fixture, options = {}) {
                 return reject(error);
             }
 
+            if (!stats) {
+                return reject(new Error('Webpack did not return compilation stats'));
+            }
+
             resolve({
                 bundleName,
                 stats

@@ -7,11 +7,11 @@ import {toVar} from '../utils/to-var';
 
 
 export class AddonWrapper {
-    #name = null;
-    #importPath = null;
+    #name;
+    #importPath;
     #instance = null;
-    #type = null;
-    #loaderContext = null;
+    #type;
+    #loaderContext;
     #es = false;
 
     constructor({name, importPath, type, es, loaderContext}) {
@@ -42,6 +42,7 @@ export class AddonWrapper {
         return this.#name;
     }
 
+    /** Loaded addon module, or its pending import promise. */
     get instance() {
         if (this.#instance !== null) {
             return this.#instance;

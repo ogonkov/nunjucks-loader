@@ -5,10 +5,10 @@ export default async (fixture, options = {}) => {
     const {stats, bundleName} = await statsCompiler(fixture, options);
 
     if (stats.hasErrors()) {
-        const [error] = stats.toJson().errors;
-        const errorCopy = new Error(error.message);
+        const [error] = stats.toJson().errors ?? [];
+        const errorCopy = new Error(error?.message);
 
-        Object.entries(error).forEach(([k, v]) => {
+        Object.entries(error ?? {}).forEach(([k, v]) => {
             errorCopy[k] = v;
         });
 

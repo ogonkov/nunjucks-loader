@@ -4,9 +4,7 @@ import {isSymbol} from './is-symbol';
 
 function and(...fns) {
     return function(...args) {
-        return fns.reduce(function(a, b) {
-            return a?.(...args) && b(...args);
-        });
+        return fns.every(fn => fn(...args));
     }
 }
 

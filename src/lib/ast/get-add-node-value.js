@@ -2,6 +2,8 @@ import nunjucks from 'nunjucks';
 
 import {ImportWrapper} from '../import-wrapper/ImportWrapper';
 
+import {isLiteral} from './is-literal';
+
 
 /**
  * Parse `Add` value to expression
@@ -27,12 +29,12 @@ export function getAddNodeValue(node) {
             continue;
         }
 
-        if (node instanceof nunjucks.nodes.Literal) {
+        if (isLiteral(node) && typeof node.value === 'string') {
             value.addLiteral(node.value);
             continue;
         }
 
-        if (node instanceof nunjucks.nodes.Symbol) {
+        if (node instanceof nunjucks.nodes.Symbol && typeof node.value === 'string') {
             value.addSymbol(node.value);
             continue;
         }

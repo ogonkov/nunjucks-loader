@@ -9,11 +9,11 @@ import {getNodes} from '../ast/get-nodes';
  * @returns {Promise<nunjucks.nodes.Root>}
  */
 export async function getAST(source, extensions, options) {
-    await addonsLoader(extensions);
+    const loadedExtensions = await addonsLoader(extensions);
 
     return getNodes(
         source,
-        extensions.map(({instance}) => instance),
+        loadedExtensions.map(({instance}) => instance),
         options
     );
 }

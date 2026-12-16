@@ -3,20 +3,24 @@ import {getRegexMatches} from '../utils/get-regex-matches';
 
 import {ASSETS_KEY} from './contants';
 
+function isDynamicAsset(asset) {
+    return typeof asset.path !== 'string';
+}
+
 export class StaticExtension {
     constructor() {
         this.tags = ['static'];
     }
 
     parse(parser, nodes) {
-        const token = parser.nextToken();
+        const token = parser.expect('symbol');
         const assetPath = parser.parseExpression();
         const args = new nodes.NodeList();
         args.addChild(assetPath);
 
         if (parser.skipSymbol('as')) {
             const alias = parser.parsePrimary();
-            args.addChild(new nodes.Literal(alias.lineno, alias.colno, alias.value));
+            args.addChild(new nodes.Literal(alias.lineno, alias.colno, 'value' in alias ? alias.value : ''));
         }
 
         parser.advanceAfterBlockEnd(token.value);
@@ -25,8 +29,9 @@ export class StaticExtension {
     }
 
     run(...args) {
-        const callback = args.pop();
-        const [context, url, exportVar] = args;
+        const [context, url] = args;
+        const exportVar = args.length === 4 ? args[2] : undefined;
+        const callback = args.length === 4 ? args[3] : args[2];
         const assets = context.lookup(ASSETS_KEY);
         let asset;
 
@@ -36,7 +41,7 @@ export class StaticExtension {
             }
 
             const assetMeta = assets[assetUUID];
-            if (typeof assetMeta.path !== 'string' && assetMeta.path.test(url)) {
+            if (isDynamicAsset(assetMeta) && assetMeta.path.test(url)) {
                 asset = assetMeta;
             } else if (assetMeta.path === url) {
                 asset = assetMeta;
@@ -55,7 +60,7 @@ export class StaticExtension {
 
         const assetModule = getModule(asset.module);
 
-        if (typeof assetModule === 'function') {
+        if (isDynamicAsset(asset) && typeof assetModule === 'function') {
             const args = getRegexMatches(url, asset.path);
 
             Promise.resolve(assetModule(...args)).then(function(assetModule) {
@@ -74,12 +79,14 @@ export class StaticExtension {
             return;
         }
 
+        const assetValue = typeof assetModule === 'function' ? assetModule() : assetModule;
+
         if (exportVar) {
-            context.setVariable(exportVar, assetModule);
+            context.setVariable(exportVar, assetValue);
 
             return callback(null, '');
         }
 
-        callback(null, assetModule);
+        callback(null, assetValue);
     }
 }
