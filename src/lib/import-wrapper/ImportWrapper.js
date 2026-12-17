@@ -23,12 +23,14 @@ function setImportValue(instance, importValue) {
  * Wrapper for manage import strings
  */
 export class ImportWrapper {
+    importValue;
+    _optimizedImportValue;
+
     constructor(importValue = []) {
         throwNotSymbolOrLiteral('ImportWrapper', importValue);
 
         const value = [].concat(importValue);
-        this.importValue = null;
-        this._optimizedImportValue = null;
+
         setImportValue(this, value);
     }
 
