@@ -83,9 +83,8 @@ For typed `.njk` imports, add `simple-nunjucks-loader/types` to
 }
 ```
 
-Imported templates accept an optional context object. When a template renders
-synchronously, it returns `string | null`. When it renders asynchronously, it
-returns `Promise<string | null>`.
+Imported templates accept an optional context object and return `string` for
+synchronous rendering or `Promise<string | null>` for asynchronous rendering.
 
 ## How it works
 By default Nunjunks bundle all precompiled templates to
