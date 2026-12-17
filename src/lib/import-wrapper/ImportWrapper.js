@@ -24,9 +24,9 @@ function setImportValue(instance, importValue) {
  */
 export class ImportWrapper {
     constructor(importValue = []) {
-        const value = [].concat(importValue);
-        throwNotSymbolOrLiteral('ImportWrapper', value);
+        throwNotSymbolOrLiteral('ImportWrapper', importValue);
 
+        const value = [].concat(importValue);
         this.importValue = null;
         this._optimizedImportValue = null;
         setImportValue(this, value);
