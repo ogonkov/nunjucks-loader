@@ -1,4 +1,5 @@
 import schema from './schema.json';
+import {hasOwnProperty} from './utils/has-own-property';
 
 /**
  * Read and validate loader options, then apply missing schema defaults.
@@ -27,7 +28,7 @@ export function getLoaderOptions(loader, callback) {
     }
 
     for (const key in schema.properties) {
-        if (!Object.prototype.hasOwnProperty.call(schema.properties, key) ||
+        if (!hasOwnProperty(schema.properties, key) ||
             key in loaderOptions) {
             continue;
         }
@@ -37,7 +38,7 @@ export function getLoaderOptions(loader, callback) {
             continue;
         }
 
-        loaderOptions[key] = schemaProp['default'];
+        Object.assign(loaderOptions, {[key]: schemaProp['default']});
     }
 
     return loaderOptions;

@@ -10,7 +10,7 @@ import {getUsagesOf} from './get-usages-of';
 export function getUsedGlobals(nodes, globals) {
     return getUsagesOf(nunjucks.nodes.FunCall, nodes)(
         globals, ({name: globalName}) => ({name}) => (
-            globalName.value === name
+            globalName !== null && 'value' in globalName && globalName.value === name
         )
     );
 }

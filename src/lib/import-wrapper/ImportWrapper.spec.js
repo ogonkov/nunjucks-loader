@@ -1,3 +1,5 @@
+import {beforeEach, describe, expect, it} from '@jest/globals';
+
 import {ImportLiteral} from './ImportLiteral';
 import {ImportSymbol} from './ImportSymbol';
 import {ImportWrapper} from './ImportWrapper';

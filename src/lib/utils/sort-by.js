@@ -26,8 +26,8 @@ function numericalComparison(a, b) {
  * @returns {function(*, *): number}
  *     Comparator suitable for Array.prototype.sort.
  */
-export function sortBy(attribute, comparison = numericalComparison) {
+export function sortBy(attribute, comparison) {
     return function compare(a, b) {
-        return comparison(a?.[attribute], b?.[attribute]);
+        return comparison ? comparison(a?.[attribute], b?.[attribute]) : numericalComparison(a?.[attribute], b?.[attribute]);
     };
 }

@@ -5,7 +5,8 @@
   "main": "index.js",
   "files": [
     "lib",
-    "public"
+    "public",
+    "types"
   ],
   "scripts": {
     "build:cjs": "babel src --env-name cjs --out-dir=. --copy-files --no-copy-ignored --ignore \"src/**/*.spec.js\"",
@@ -50,7 +51,8 @@
     "@babel/cli": "^7.12.1",
     "@babel/core": "^7.12.3",
     "@babel/preset-env": "^7.12.1",
-    "ajv": "^8.8.2",
+    "@jest/globals": "^27.5.1",
+    "ajv": "^8.20.0",
     "babel-eslint": "^10.0.3",
     "eslint": "^7.0.0",
     "eslint-import-resolver-node": "^0.3.10",

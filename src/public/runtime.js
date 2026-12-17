@@ -66,7 +66,7 @@ export default function runtime(options, {
         isAsync() {
             return (
                 options.isAsyncTemplate === true ||
-                Object.values(filters).some(({async}) => async === true)
+                Object.values(filters ?? {}).some(({async}) => async === true)
             );
         }
     };

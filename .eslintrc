@@ -38,6 +38,17 @@
   },
   "overrides": [
     {
+      "files": ["src/public/**/*.js"],
+      "excludedFiles": ["**/*.spec.js"],
+      "env": {
+        "node": false,
+        "browser": true
+      },
+      "rules": {
+        "import/no-nodejs-modules": "error"
+      }
+    },
+    {
       "files": [
         "*.spec.js",
         "test/**/*.js"

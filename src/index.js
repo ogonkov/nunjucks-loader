@@ -14,8 +14,9 @@ export default function nunjucksLoader(source) {
         return;
     }
 
-    const normalizedSearchPaths = [].concat(options.searchPaths).map(path.normalize);
-    let resourcePathImport = getImportPath(
+    const searchPaths = Array.isArray(options.searchPaths) ? options.searchPaths : [options.searchPaths];
+    const normalizedSearchPaths = searchPaths.map(path.normalize);
+    const resourcePathImport = getImportPath(
         this.resourcePath,
         normalizedSearchPaths
     );

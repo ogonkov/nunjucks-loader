@@ -1,5 +1,7 @@
 /* globals __USE_ES__ */
 
+import {describe, expect, it, jest, test} from '@jest/globals';
+
 import compiler from './compiler';
 
 jest.setTimeout(30000);
