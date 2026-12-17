@@ -37,10 +37,18 @@ function getNodeValue(node) {
     const value = new ImportWrapper()
 
     if (asset instanceof nunjucks.nodes.Symbol) {
+        if (typeof asset.value !== 'string') {
+            return;
+        }
+
         value.addSymbol(asset.value);
     }
 
     if (isLiteral(asset)) {
+        if (typeof asset.value !== 'string') {
+            return;
+        }
+
         value.addLiteral(asset.value);
     }
 
