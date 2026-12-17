@@ -17,6 +17,7 @@
     "es6": true
   },
   "rules": {
+    "import/no-duplicates": "error",
     "quotes": [
       "error",
       "single",
@@ -45,7 +46,16 @@
         "browser": true
       },
       "rules": {
-        "import/no-nodejs-modules": "error"
+        "import/no-nodejs-modules": "error",
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [{
+              "name": "nunjucks",
+              "message": "Use nunjucks/browser/nunjucks-slim for browser runtime imports."
+            }]
+          }
+        ]
       }
     },
     {
