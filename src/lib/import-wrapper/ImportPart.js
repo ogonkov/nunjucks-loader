@@ -1,4 +1,6 @@
 export class ImportPart {
+    value;
+
     constructor(value) {
         if (typeof value !== 'string') {
             throw new TypeError(

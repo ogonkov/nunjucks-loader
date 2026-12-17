@@ -8,6 +8,8 @@ function isDynamicAsset(asset) {
 }
 
 export class StaticExtension {
+    tags;
+
     constructor() {
         this.tags = ['static'];
     }
@@ -58,9 +60,8 @@ export class StaticExtension {
             ));
         }
 
-        const assetModule = getModule(asset.module);
-
-        if (isDynamicAsset(asset) && typeof assetModule === 'function') {
+        if (isDynamicAsset(asset)) {
+            const assetModule = getModule(asset.module);
             const args = getRegexMatches(url, asset.path);
 
             Promise.resolve(assetModule(...args)).then(function(assetModule) {
@@ -79,6 +80,7 @@ export class StaticExtension {
             return;
         }
 
+        const assetModule = getModule(asset.module);
         const assetValue = typeof assetModule === 'function' ? assetModule() : assetModule;
 
         if (exportVar) {

@@ -8,11 +8,9 @@ function render(template, assets) {
     const environment = new Environment();
     environment.addExtension('StaticExtension', new StaticExtension());
 
-    const assetMap = {};
-    assets.forEach(function(asset, index) {
-        assetMap[index] = asset;
-    });
-    const context = {[ASSETS_KEY]: assetMap};
+    const context = {
+        [ASSETS_KEY]: Object.fromEntries(assets.map((asset, index) => [index, asset]))
+    };
 
     return new Promise(function(resolve, reject) {
         environment.renderString(template, context, function(error, result) {

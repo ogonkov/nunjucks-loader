@@ -29,7 +29,8 @@ export class ImportWrapper {
     constructor(importValue = []) {
         throwNotSymbolOrLiteral('ImportWrapper', importValue);
 
-        const value = [].concat(importValue);
+        let value = [];
+        value = value.concat(importValue);
 
         setImportValue(this, value);
     }
