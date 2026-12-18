@@ -1,8 +1,5 @@
 /**
- * Find nodes of the requested type and extract a value from each matching node.
- *
- * Mapping follows the order returned by findAll. All falsy mapped values are
- * discarded, including false, zero, empty strings, null, undefined, and NaN.
+ * Map matching nodes in findAll order, discarding all falsy results.
  *
  * @template Node
  * @template Result

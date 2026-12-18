@@ -13,11 +13,8 @@ function numericalComparison(a, b) {
 }
 
 /**
- * Create a comparator that orders objects by the selected property.
- *
- * Property values are passed to comparison in the same order as the objects.
- * A null or undefined object supplies undefined as its property value.
- * Without a custom comparison, property values are compared by subtraction.
+ * Compare objects by a property, using numeric order by default.
+ * Null or undefined objects supply undefined to the comparison.
  *
  * @param {string} attribute
  *     Name of the property whose values determine the ordering.

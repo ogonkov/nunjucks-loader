@@ -1,8 +1,5 @@
 /**
- * Resolve addon instances and return their wrappers in the original order.
- *
- * Each wrapper stays in the returned list; its instance is awaited rather than
- * substituted for the wrapper. A rejected instance promise rejects the result.
+ * Await addon instances and return their wrappers in input order.
  *
  * @template Addon
  * @param {Addon[]} list

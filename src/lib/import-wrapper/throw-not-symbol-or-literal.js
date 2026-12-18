@@ -1,4 +1,4 @@
-import {isNotSymbolOrLiteral} from './is-not-symbol-or-literal';
+import {isSymbolOrLiteral} from './is-symbol-or-literal';
 
 
 /**
@@ -6,8 +6,7 @@ import {isNotSymbolOrLiteral} from './is-not-symbol-or-literal';
  * @param {(ImportLiteralOrSymbol | ImportLiteralOrSymbol[])} value
  */
 export function throwNotSymbolOrLiteral(methodName, value) {
-    const assertedValue = [].concat(value);
-    if (assertedValue.some(isNotSymbolOrLiteral)) {
+    if (!isSymbolOrLiteral(value)) {
         throw new TypeError(
             `${methodName}: all parts should be a symbol or literal instances`
         );

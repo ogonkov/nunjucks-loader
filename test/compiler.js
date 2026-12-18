@@ -8,9 +8,7 @@ export default async (fixture, options = {}) => {
         const [error] = stats.toJson().errors ?? [];
         const errorCopy = new Error(error?.message);
 
-        Object.entries(error ?? {}).forEach(([k, v]) => {
-            errorCopy[k] = v;
-        });
+        Object.assign(errorCopy, error);
 
         throw errorCopy;
     }
