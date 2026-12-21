@@ -289,8 +289,11 @@ module.exports = {
 };
 ```
 
-> :boom: Using ES modules syntax for extensions
-> [is not yet possible](https://github.com/ogonkov/nunjucks-loader/issues/81)
+> v3 loads extensions through `require()`. Synchronous ES modules with a default
+> export work without a flag on Node.js 20.19.0 and later within 20.x,
+> 22.12.0 and later within 22.x, and 23.0.0 or later. Top-level `await` is
+> unsupported in the addon or any of its dependencies.
+> [Node.js ESM support in `require()`][node-require-esm]
 
 **extension.js**
 ```js
@@ -336,8 +339,11 @@ module.exports = {
 };
 ```
 
-> :boom: Using ES modules syntax for filters
-> [is not yet possible](https://github.com/ogonkov/nunjucks-loader/issues/81)
+> v3 loads filters through `require()`. Synchronous ES modules with a default
+> export work without a flag on Node.js 20.19.0 and later within 20.x,
+> 22.12.0 and later within 22.x, and 23.0.0 or later. Top-level `await` is
+> unsupported in the addon or any of its dependencies.
+> [Node.js ESM support in `require()`][node-require-esm]
 
 **filter.js**
 
@@ -380,6 +386,7 @@ module.exports = asyncFilter;
 [nunjucks-docs-addglobal]:https://mozilla.github.io/nunjucks/api.html#addglobal
 [nunjucks-docs-addextension]:https://mozilla.github.io/nunjucks/api.html#addextension
 [nunjucks-docs-addfilter]:https://mozilla.github.io/nunjucks/api.html#addfilter
+[node-require-esm]: https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require
 [django-settings-staticfiles-dirs]: https://docs.djangoproject.com/en/1.11/ref/settings/#std:setting-STATICFILES_DIRS
 
 [npm-image]:https://img.shields.io/npm/v/simple-nunjucks-loader.svg
