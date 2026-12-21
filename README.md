@@ -289,11 +289,8 @@ module.exports = {
 };
 ```
 
-> v3 loads extensions through `require()`. Synchronous ES modules with a default
-> export work without a flag on Node.js 20.19.0 or later within 20.x, or
-> Node.js 22.12.0 or later. Top-level `await` is unsupported in the addon or
-> any of its dependencies.
-> [Node.js ESM support in `require()`][node-require-esm]
+> For ES module extensions, see [Node.js support for loading ESM with
+> `require()`][node-require-esm].
 
 **extension.js**
 ```js
@@ -339,11 +336,8 @@ module.exports = {
 };
 ```
 
-> v3 loads filters through `require()`. Synchronous ES modules with a default
-> export work without a flag on Node.js 20.19.0 or later within 20.x, or
-> Node.js 22.12.0 or later. Top-level `await` is unsupported in the addon or
-> any of its dependencies.
-> [Node.js ESM support in `require()`][node-require-esm]
+> For ES module filters, see [Node.js support for loading ESM with
+> `require()`][node-require-esm].
 
 **filter.js**
 
