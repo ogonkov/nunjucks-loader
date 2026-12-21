@@ -2,7 +2,7 @@ name: Release Please
 
 on:
   push:
-    branches: [master, beta]
+    branches: [trunk-v3]
 
 jobs:
   release:
@@ -47,6 +47,4 @@ jobs:
 
       - run: npm install
 
-      - run: npm publish --tag "$NPM_DIST_TAG"
-        env:
-          NPM_DIST_TAG: ${{ github.ref_name == 'beta' && 'beta' || 'latest' }}
+      - run: npm publish --tag maintenance-v3
