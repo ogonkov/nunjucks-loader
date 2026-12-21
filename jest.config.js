@@ -94,6 +94,7 @@ module.exports = {
   projects: [
     {
       displayName: 'cjs',
+      testPathIgnorePatterns: ['/node_modules/', '<rootDir>/test/integration/'],
       roots: ['<rootDir>/src', '<rootDir>/test'],
       globals: {
         __USE_ES__: false
@@ -101,6 +102,7 @@ module.exports = {
     },
     {
       displayName: 'es',
+      testPathIgnorePatterns: ['/node_modules/', '<rootDir>/test/integration/'],
       roots: ['<rootDir>/test'],
       globals: {
         __USE_ES__: true
