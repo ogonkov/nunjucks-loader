@@ -113,6 +113,16 @@ export function createTestGroups(root) {
             }
         },
         {
+            name: 'wrappedAddons',
+            options: {
+                extensions: {RemoteExtension: fixture('addons/wrapped-extension.js')},
+                filters: {foo: fixture('addons/wrapped-async-filter.js')}
+            },
+            entry: {
+                wrappedAddons: 'fixtures/addons/wrapped.njk',
+            }
+        },
+        {
             name: 'assets',
             options: {assetsPaths},
             entry: {

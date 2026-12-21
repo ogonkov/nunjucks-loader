@@ -18,6 +18,7 @@ import macroCJS from '#dist/cjs/macro.cjs';
 import multipleIncludesCJS from '#dist/cjs/multipleIncludes.cjs';
 import nonRelativeCJS from '#dist/cjs/nonRelative.cjs';
 import singleCJS from '#dist/cjs/single.cjs';
+import wrappedAddonsCJS from '#dist/cjs/wrappedAddons.cjs';
 import asyncExtensionsESM from '#dist/esm/asyncExtensions.cjs';
 import asyncFiltersESM from '#dist/esm/asyncFilters.cjs';
 import builtinFiltersESM from '#dist/esm/builtinFilters.cjs';
@@ -38,6 +39,7 @@ import macroESM from '#dist/esm/macro.cjs';
 import multipleIncludesESM from '#dist/esm/multipleIncludes.cjs';
 import nonRelativeESM from '#dist/esm/nonRelative.cjs';
 import singleESM from '#dist/esm/single.cjs';
+import wrappedAddonsESM from '#dist/esm/wrappedAddons.cjs';
 
 export const renders = {
     'fixtures/single.njk': {cjs: singleCJS, esm: singleESM},
@@ -60,4 +62,5 @@ export const renders = {
     'fixtures/filters/multiple.njk': {cjs: filtersMultipleCJS, esm: filtersMultipleESM},
     'fixtures/filters/children.njk': {cjs: filtersChildrenCJS, esm: filtersChildrenESM},
     'fixtures/filters/children.njk?async': {cjs: asyncFiltersCJS, esm: asyncFiltersESM},
+    'fixtures/addons/wrapped.njk': {cjs: wrappedAddonsCJS, esm: wrappedAddonsESM},
 };

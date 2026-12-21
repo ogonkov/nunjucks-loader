@@ -1,8 +1,9 @@
 import path from 'path';
 
-import {describe, expect, it} from '@jest/globals';
+import {describe, expect, it, jest} from '@jest/globals';
 
 import {AddonWrapper} from './AddonWrapper';
+import {FilterWrapper} from './FilterWrapper';
 import {addonsLoader} from './addons-loader';
 
 describe('constructor', function() {
@@ -51,5 +52,61 @@ describe('instance', function() {
         expect(loaded).toBe(addon);
         expect(loaded.instance).toBe(path);
         expect(loaded.instance.join('a', 'b')).toBe(path.join('a', 'b'));
+    });
+});
+
+function loadAddon(type, value) {
+    const importPath = 'test-addon';
+    jest.resetModules();
+    jest.doMock(importPath, () => value, {virtual: true});
+
+    const options = {
+        name: 'example',
+        type,
+        importPath,
+        es: false,
+        loaderContext: {}
+    };
+    return type === 'filters' ? new FilterWrapper(options) : new AddonWrapper(options);
+}
+
+describe('addon module shape', function() {
+    const filter = () => {};
+    const extension = {tags: ['example'], parse() {}};
+
+    it.each([
+        ['direct', filter],
+        ['wrapped', {default: filter}]
+    ])('should load and cache a %s filter', async function(_shape, value) {
+        const addon = loadAddon('filters', value);
+
+        await expect(addon.instance).resolves.toBe(filter);
+        expect(addon.instance).toBe(filter);
+    });
+
+    it.each([
+        ['direct', extension],
+        ['wrapped', {default: extension}],
+        ['with mixed tags', {...extension, tags: [false, 'example']}]
+    ])('should load an extension %s', async function(_shape, value) {
+        await expect(loadAddon('extensions', value).instance).resolves.toEqual(
+            expect.objectContaining({tags: expect.arrayContaining(['example']), parse: expect.any(Function)})
+        );
+    });
+
+    it.each([
+        ['filters', {}],
+        ['filters', {default: {}}],
+        ['extensions', null],
+        ['extensions', {parse() {}}],
+        ['extensions', {...extension, tags: []}],
+        ['extensions', {...extension, tags: [false]}],
+        ['extensions', {...extension, tags: 'example'}],
+        ['extensions', {...extension, parse: true}],
+        ['extensions', {default: {...extension, tags: []}}]
+    ])('should reject an invalid %s export %p', async function(type, value) {
+        await expect(loadAddon(type, value).instance).rejects.toThrow(
+            new TypeError(`AddonWrapper: invalid ${type} module "example"`)
+        );
     });
 });
