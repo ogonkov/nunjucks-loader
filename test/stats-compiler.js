@@ -3,8 +3,17 @@ import path from 'path';
 import {nanoid} from 'nanoid';
 import webpack from 'webpack';
 
+import {createTestRegistry} from './registry';
+
+const registry = createTestRegistry(path.resolve(__dirname, '..'));
 
 export function statsCompiler(fixture, options = {}) {
+    const testCase = registry[fixture];
+
+    if (!testCase) {
+        throw new Error(`Unknown test case: ${fixture}`);
+    }
+
     const bundleName = nanoid();
 
     const compiler = webpack({
@@ -12,7 +21,7 @@ export function statsCompiler(fixture, options = {}) {
         devtool: false,
         target: 'node',
         context: __dirname,
-        entry: `./${fixture}`,
+        entry: `./${testCase.fixture}`,
         output: {
             libraryTarget: 'commonjs2',
             path: path.join(__dirname, 'bundles'),
@@ -24,7 +33,7 @@ export function statsCompiler(fixture, options = {}) {
                 test: /\.njk$/,
                 use: {
                     loader: path.resolve(__dirname, '../src/index.js'),
-                    options: options
+                    options: {...testCase.options, ...options}
                 }
             }, {
                 test: /\.(css|txt|md)$/,

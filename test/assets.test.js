@@ -7,10 +7,7 @@ import compiler from './compiler';
 jest.setTimeout(30000);
 
 const loaderOptions = {
-    esModule: __USE_ES__,
-    assetsPaths: [
-        'test/fixtures/django_project/app_example/static'
-    ]
+    esModule: __USE_ES__
 };
 
 describe('Assets', function() {

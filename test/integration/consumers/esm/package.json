@@ -1,0 +1,26 @@
+{
+  "name": "nunjucks-loader-consumer-esm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "webpack --config webpack.config.js --json dist/webpack/stats.json",
+    "build:tests": "tsc -p tsconfig.json",
+    "build:rspack": "rspack build --config webpack.config.js --env bundler=rspack --json dist/rspack/stats.json",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@rspack/cli": "^2.3.4",
+    "@rspack/core": "^2.3.4",
+    "@types/node": "^22.0.0",
+    "nunjucks": "^3.2.4",
+    "typescript": "^6.0.3",
+    "webpack": "^5.111.1",
+    "webpack-cli": "^6.0.1"
+  },
+  "imports": {
+    "#dist/*": {
+      "rspack": "./dist/rspack/*",
+      "default": "./dist/webpack/*"
+    }
+  }
+}
