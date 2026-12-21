@@ -109,4 +109,8 @@ describe('addon module shape', function() {
             new TypeError(`AddonWrapper: invalid ${type} module "example"`)
         );
     });
+
+    it('should preserve other addon types', async function() {
+        await expect(loadAddon('globals', {value: 42}).instance).resolves.toEqual({value: 42});
+    });
 });
