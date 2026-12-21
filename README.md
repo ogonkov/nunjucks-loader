@@ -265,6 +265,8 @@ module.exports = function globalFn(foo, bar) {
 Set map of extensions that would be imported before each template render.
 Extension should return instance, that would be added via
 [`env.addExtension`][nunjucks-docs-addextension].
+The loaded value is validated as an object with a `parse` method and a `tags`
+array containing at least one string. Invalid values cause a `TypeError`.
 
 **webpack.config.js**
 ```js
@@ -287,8 +289,8 @@ module.exports = {
 };
 ```
 
-> :boom: Using ES modules syntax for extensions
-> [is not yet possible](https://github.com/ogonkov/nunjucks-loader/issues/81)
+> For ES module extensions, see [Node.js support for loading ESM with
+> `require()`][node-require-esm].
 
 **extension.js**
 ```js
@@ -310,6 +312,7 @@ imports.
 Map of filters, that would be imported before each template render.
 Filter should return instance, that would be added via
 [`env.addFilter`][nunjucks-docs-addfilter].
+The loaded value is validated as a function. Invalid values cause a `TypeError`.
 
 **webpack.config.js**
 
@@ -333,8 +336,8 @@ module.exports = {
 };
 ```
 
-> :boom: Using ES modules syntax for filters
-> [is not yet possible](https://github.com/ogonkov/nunjucks-loader/issues/81)
+> For ES module filters, see [Node.js support for loading ESM with
+> `require()`][node-require-esm].
 
 **filter.js**
 
@@ -377,6 +380,7 @@ module.exports = asyncFilter;
 [nunjucks-docs-addglobal]:https://mozilla.github.io/nunjucks/api.html#addglobal
 [nunjucks-docs-addextension]:https://mozilla.github.io/nunjucks/api.html#addextension
 [nunjucks-docs-addfilter]:https://mozilla.github.io/nunjucks/api.html#addfilter
+[node-require-esm]: https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require
 [django-settings-staticfiles-dirs]: https://docs.djangoproject.com/en/1.11/ref/settings/#std:setting-STATICFILES_DIRS
 
 [npm-image]:https://img.shields.io/npm/v/simple-nunjucks-loader.svg

@@ -4,12 +4,12 @@ import assetDynamicTrailingSlashCJS from '#dist/cjs/assetDynamicTrailingSlash.cj
 import assetStaticCJS from '#dist/cjs/assetStatic.cjs';
 import assetStaticAsCJS from '#dist/cjs/assetStaticAs.cjs';
 import assetVariablesCJS from '#dist/cjs/assetVariables.cjs';
-import assetDynamicESM from '#dist/esm/assetDynamic.cjs';
-import assetDynamicAsESM from '#dist/esm/assetDynamicAs.cjs';
-import assetDynamicTrailingSlashESM from '#dist/esm/assetDynamicTrailingSlash.cjs';
-import assetStaticESM from '#dist/esm/assetStatic.cjs';
-import assetStaticAsESM from '#dist/esm/assetStaticAs.cjs';
-import assetVariablesESM from '#dist/esm/assetVariables.cjs';
+import assetDynamicESM from '#dist/esm/assetDynamic.mjs';
+import assetDynamicAsESM from '#dist/esm/assetDynamicAs.mjs';
+import assetDynamicTrailingSlashESM from '#dist/esm/assetDynamicTrailingSlash.mjs';
+import assetStaticESM from '#dist/esm/assetStatic.mjs';
+import assetStaticAsESM from '#dist/esm/assetStaticAs.mjs';
+import assetVariablesESM from '#dist/esm/assetVariables.mjs';
 
 export const renders = {
     'fixtures/assets/template.njk': {cjs: assetStaticCJS, esm: assetStaticESM},

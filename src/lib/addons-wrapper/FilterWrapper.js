@@ -1,4 +1,5 @@
 import {AddonWrapper} from './AddonWrapper';
+import {isFilter} from './is-filter';
 
 export class FilterWrapper extends AddonWrapper {
     constructor(options) {
@@ -6,6 +7,10 @@ export class FilterWrapper extends AddonWrapper {
             ...options,
             type: 'filters'
         });
+    }
+
+    isValid(value) {
+        return isFilter(value);
     }
 
     get dependencyInject() {

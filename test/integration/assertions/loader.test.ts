@@ -46,6 +46,8 @@ for (const mode of ['cjs', 'esm'] as const) {
             testTemplate('should compile multiple instances of same global', 'fixtures/globals/multiple.njk');
         });
 
+        testTemplate('should compile wrapped addons', 'fixtures/addons/wrapped.njk');
+
         describe('extensions', function() {
             testTemplate('should compile custom tags', 'fixtures/extensions/base.njk');
             testTemplate('should compile custom tags from parent template', 'fixtures/extensions/child.njk');

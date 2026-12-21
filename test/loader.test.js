@@ -104,6 +104,12 @@ describe('Advanced compilation', function() {
         })
     });
 
+    test('should compile wrapped addons', async function() {
+        const output = await compiler('fixtures/addons/wrapped.njk', loaderBaseOptions);
+
+        await expect(output()).resolves.toMatchSnapshot();
+    });
+
     describe('extensions', function() {
         test('should compile custom tags', async function() {
             const output = await compiler('fixtures/extensions/base.njk', loaderBaseOptions);
