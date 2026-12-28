@@ -39,9 +39,8 @@ export function getDependenciesTemplates(nodes, dynamicTemplates) {
             const templateImport = getAddNodeValue(template);
 
             return new Error(
-                `Dynamic templates expressions is not yet supported. Skipping ${
-                    templateImport.toString()
-                }.`
+                'Dynamic template expressions are disabled. Set features.dynamicTemplates to true to enable them. ' +
+                `Skipping ${templateImport.toString()}.`
             );
         }
 

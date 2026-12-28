@@ -87,7 +87,10 @@ describe('Advanced compilation', function() {
 
         expect(stats.hasErrors()).toBe(false);
         expect(stats.toJson().warnings).toContainEqual(expect.objectContaining({
-            message: expect.stringContaining('Skipping "test/fixtures/assets/ba" + name + ".njk".')
+            message: expect.stringContaining(
+                'Set features.dynamicTemplates to true to enable them. ' +
+                'Skipping "test/fixtures/assets/ba" + name + ".njk".'
+            )
         }));
         expect(stats.toJson().warnings).toContainEqual(expect.objectContaining({
             message: expect.stringContaining('Skipping "test/fixtures/" + macroName + "-macro.njk".')

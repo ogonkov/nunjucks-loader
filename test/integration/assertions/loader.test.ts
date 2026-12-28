@@ -40,7 +40,10 @@ for (const mode of ['cjs', 'esm'] as const) {
             const stats: BuildStats = JSON.parse(await readFile(resolve('#dist/stats.json'), 'utf8'));
             const warnings = stats.children.find(child => child.name === `${mode}-warnings`)?.warnings;
 
-            assert.ok(warnings?.some(warning => warning.message.includes('Skipping "test/fixtures/assets/ba" + name + ".njk".')));
+            assert.ok(warnings?.some(warning => warning.message.includes(
+                'Set features.dynamicTemplates to true to enable them. ' +
+                'Skipping "test/fixtures/assets/ba" + name + ".njk".'
+            )));
             assert.ok(warnings?.some(warning => warning.message.includes('Skipping "test/fixtures/" + macroName + "-macro.njk".')));
         });
 
