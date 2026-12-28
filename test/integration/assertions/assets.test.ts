@@ -6,6 +6,7 @@ import {testRender} from './snapshot.js';
 for (const mode of ['cjs', 'esm'] as const) {
     describe(`Assets (${mode})`, function() {
         testRender('should load static assets', renders['fixtures/assets/template.njk'][mode]);
+        testRender('should render the same image twice', renders['fixtures/assets/repeated-image.njk'][mode]);
         testRender('should load exported static assets', renders['fixtures/assets/template-as.njk'][mode]);
         testRender('should load dynamic assets', renders['fixtures/assets/dynamic.njk'][mode]);
         testRender('should load dynamic assets with trailing slashes', renders['fixtures/assets/dynamic-trailing-slash.njk'][mode]);

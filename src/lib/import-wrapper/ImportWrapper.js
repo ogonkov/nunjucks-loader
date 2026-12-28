@@ -187,6 +187,6 @@ export class ImportWrapper {
             return `${regex}${valueRegexp}`;
         }, '');
 
-        return new RegExp(`${regexpSource}$`);
+        return new RegExp(`^${regexpSource}$`);
     }
 }

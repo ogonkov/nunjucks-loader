@@ -19,7 +19,10 @@ describe('WebpackPrecompiledLoader', function() {
         describe('template return', function() {
             test('returns precompiled template', function() {
                 const loader = new WebpackPrecompiledLoader({
-                    'foo.njk': precompiledTemplateMock
+                    'foo.njk': {
+                        path: 'foo.njk',
+                        module: precompiledTemplateMock
+                    }
                 });
 
                 expect(loader.getSource('foo.njk')).toEqual({

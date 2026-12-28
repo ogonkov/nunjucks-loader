@@ -3,6 +3,8 @@ import asyncFiltersCJS from '#dist/cjs/asyncFilters.cjs';
 import builtinFiltersCJS from '#dist/cjs/builtinFilters.cjs';
 import builtinTagsCJS from '#dist/cjs/builtinTags.cjs';
 import childCJS from '#dist/cjs/child.cjs';
+import dynamicFromImportCJS from '#dist/cjs/dynamicFromImport.cjs';
+import dynamicTemplatesCJS from '#dist/cjs/dynamicTemplates.cjs';
 import extensionsBaseCJS from '#dist/cjs/extensionsBase.cjs';
 import extensionsChildCJS from '#dist/cjs/extensionsChild.cjs';
 import extensionsMultipleCJS from '#dist/cjs/extensionsMultiple.cjs';
@@ -17,6 +19,7 @@ import jinjaCJS from '#dist/cjs/jinja.cjs';
 import macroCJS from '#dist/cjs/macro.cjs';
 import multipleIncludesCJS from '#dist/cjs/multipleIncludes.cjs';
 import nonRelativeCJS from '#dist/cjs/nonRelative.cjs';
+import overlappingDynamicIncludesCJS from '#dist/cjs/overlappingDynamicIncludes.cjs';
 import singleCJS from '#dist/cjs/single.cjs';
 import wrappedAddonsCJS from '#dist/cjs/wrappedAddons.cjs';
 import asyncExtensionsESM from '#dist/esm/asyncExtensions.mjs';
@@ -24,6 +27,8 @@ import asyncFiltersESM from '#dist/esm/asyncFilters.mjs';
 import builtinFiltersESM from '#dist/esm/builtinFilters.mjs';
 import builtinTagsESM from '#dist/esm/builtinTags.mjs';
 import childESM from '#dist/esm/child.mjs';
+import dynamicFromImportESM from '#dist/esm/dynamicFromImport.mjs';
+import dynamicTemplatesESM from '#dist/esm/dynamicTemplates.mjs';
 import extensionsBaseESM from '#dist/esm/extensionsBase.mjs';
 import extensionsChildESM from '#dist/esm/extensionsChild.mjs';
 import extensionsMultipleESM from '#dist/esm/extensionsMultiple.mjs';
@@ -38,6 +43,7 @@ import jinjaESM from '#dist/esm/jinja.mjs';
 import macroESM from '#dist/esm/macro.mjs';
 import multipleIncludesESM from '#dist/esm/multipleIncludes.mjs';
 import nonRelativeESM from '#dist/esm/nonRelative.mjs';
+import overlappingDynamicIncludesESM from '#dist/esm/overlappingDynamicIncludes.mjs';
 import singleESM from '#dist/esm/single.mjs';
 import wrappedAddonsESM from '#dist/esm/wrappedAddons.mjs';
 
@@ -51,6 +57,9 @@ export const renders = {
     'fixtures/macro.njk': {cjs: macroCJS, esm: macroESM},
     'fixtures/jinja-syntax.njk': {cjs: jinjaCJS, esm: jinjaESM},
     'fixtures/django_project/app_example/templates/main/main.njk': {cjs: nonRelativeCJS, esm: nonRelativeESM},
+    'fixtures/templates/dynamic.njk': {cjs: dynamicTemplatesCJS, esm: dynamicTemplatesESM},
+    'fixtures/templates/dynamic-from-import.njk': {cjs: dynamicFromImportCJS, esm: dynamicFromImportESM},
+    'fixtures/templates/overlapping-dynamic-includes.njk': {cjs: overlappingDynamicIncludesCJS, esm: overlappingDynamicIncludesESM},
     'fixtures/globals/base.njk': {cjs: globalsBaseCJS, esm: globalsBaseESM},
     'fixtures/globals/child.njk': {cjs: globalsChildCJS, esm: globalsChildESM},
     'fixtures/globals/multiple.njk': {cjs: globalsMultipleCJS, esm: globalsMultipleESM},

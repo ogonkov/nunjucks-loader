@@ -1,6 +1,18 @@
 import {describe, expect, jest, test} from '@jest/globals';
+import {Environment, precompileString} from 'nunjucks';
 
 import runtime from './runtime';
+
+function compile(template) {
+    const environment = new Environment();
+    const source = precompileString(template, {
+        env: environment,
+        name: 'template.njk',
+        wrapper: templates => templates[0].template
+    });
+
+    return new Function(source)();
+}
 
 describe('render', function() {
     test('should render template', async function() {
@@ -18,7 +30,10 @@ describe('render', function() {
             extensions: undefined,
             filters: undefined,
             templates: {
-                'foo.njk': precompiled
+                'foo.njk': {
+                    path: 'foo.njk',
+                    module: precompiled
+                }
             }
         });
 
@@ -37,6 +52,44 @@ describe('render', function() {
 });
 
 describe('isAsync', function() {
+    test.each([false, true])('renders a dynamic entry (default export: %s)', async function(hasDefault) {
+        const loadPartial = jest.fn((directory, name) => {
+            const template = {
+                __nunjucks_precompiled_template__: compile('{{ directory }}/{{ name | uppercase }}'),
+                __nunjucks_module_dependencies__: {
+                    globals: {
+                        directory: {module: directory},
+                        name: {module: name}
+                    },
+                    filters: {
+                        uppercase: {
+                            module: (value) => value.toUpperCase()
+                        }
+                    }
+                }
+            };
+            return hasDefault ? Promise.resolve({default: template}) : template;
+        });
+        const tpl = runtime({}, {
+            templates: {
+                'foo.njk': {
+                    path: 'foo.njk',
+                    module: compile('Foo')
+                },
+                dynamic: {
+                    path: /^partials\/([^/]+)\/(.+)\.njk$/,
+                    module: loadPartial
+                }
+            }
+        });
+
+        expect(tpl.isAsync()).toBe(true);
+        await expect(tpl.renderAsync('foo.njk')).resolves.toBe('Foo');
+        await expect(tpl.renderAsync('partials/nav/header.njk')).resolves.toBe('nav/HEADER');
+        expect(loadPartial).toHaveBeenCalledWith('nav', 'header');
+        await expect(tpl.renderAsync('missing.njk')).rejects.toThrow('template not found');
+    });
+
     test('should return true with async filters', function() {
         const tpl = runtime({}, {
             globals: undefined,
