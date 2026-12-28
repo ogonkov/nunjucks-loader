@@ -58,15 +58,11 @@ export default function runtime(options, {
                 continue;
             }
 
-            try {
-                env.getFilter(filterName);
-            } catch {
-                env.addFilter(
-                    filterName,
-                    filters[filterName].module,
-                    filters[filterName].async === true
-                );
-            }
+            env.addFilter(
+                filterName,
+                filters[filterName].module,
+                filters[filterName].async === true
+            );
         }
     }
 

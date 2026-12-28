@@ -49,6 +49,22 @@ describe('render', function() {
             })
         );
     });
+
+    test('uses a configured filter in place of the built-in filter', function() {
+        const tpl = runtime({}, {
+            filters: {
+                upper: {module: value => `custom:${value}`}
+            },
+            templates: {
+                'foo.njk': {
+                    path: 'foo.njk',
+                    module: compile('{{ "hello" | upper }}')
+                }
+            }
+        });
+
+        expect(tpl.render('foo.njk')).toBe('custom:hello');
+    });
 });
 
 describe('isAsync', function() {
