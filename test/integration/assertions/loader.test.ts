@@ -1,10 +1,16 @@
-import {describe} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import path from 'node:path';
+import {describe, test} from 'node:test';
 
 import {createTestRegistry} from '../../registry.js';
 
 import {renders} from './loader-renders.js';
 import {testRender} from './snapshot.js';
+import type {BuildStats} from './types.js';
 
+const {resolve} = createRequire(path.resolve('package.json'));
 const registry = createTestRegistry(process.cwd());
 
 for (const mode of ['cjs', 'esm'] as const) {
@@ -29,6 +35,14 @@ for (const mode of ['cjs', 'esm'] as const) {
         testTemplate('should render dynamic template dependencies', 'fixtures/templates/dynamic.njk');
         testTemplate('should render a macro imported with dynamic from import', 'fixtures/templates/dynamic-from-import.njk');
         testTemplate('should distinguish dynamic includes with overlapping paths', 'fixtures/templates/overlapping-dynamic-includes.njk');
+
+        test('should warn about dynamic templates by default', async function() {
+            const stats: BuildStats = JSON.parse(await readFile(resolve('#dist/stats.json'), 'utf8'));
+            const warnings = stats.children.find(child => child.name === `${mode}-warnings`)?.warnings;
+
+            assert.ok(warnings?.some(warning => warning.message.includes('Skipping "test/fixtures/assets/ba" + name + ".njk".')));
+            assert.ok(warnings?.some(warning => warning.message.includes('Skipping "test/fixtures/" + macroName + "-macro.njk".')));
+        });
 
         describe('globals', function() {
             testTemplate('should compile with given globals', 'fixtures/globals/base.njk');

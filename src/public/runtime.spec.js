@@ -15,7 +15,7 @@ function compile(template) {
 }
 
 describe('render', function() {
-    test('should render template', async function() {
+    test.each([false, true])('should render a static template (dynamic templates: %s)', async function(dynamicTemplates) {
         const contextSpy = jest.fn();
 
         const precompiled = {
@@ -25,7 +25,7 @@ describe('render', function() {
                 cb(null, 'Foo');
             }
         };
-        const tpl = runtime({}, {
+        const tpl = runtime({dynamicTemplates}, {
             globals: undefined,
             extensions: undefined,
             filters: undefined,
@@ -70,7 +70,7 @@ describe('isAsync', function() {
             };
             return hasDefault ? Promise.resolve({default: template}) : template;
         });
-        const tpl = runtime({}, {
+        const tpl = runtime({dynamicTemplates: true}, {
             templates: {
                 'foo.njk': {
                     path: 'foo.njk',
@@ -88,6 +88,26 @@ describe('isAsync', function() {
         await expect(tpl.renderAsync('partials/nav/header.njk')).resolves.toBe('nav/HEADER');
         expect(loadPartial).toHaveBeenCalledWith('nav', 'header');
         await expect(tpl.renderAsync('missing.njk')).rejects.toThrow('template not found');
+    });
+
+    test('keeps rendering synchronous when lazy template metadata is present and the feature is disabled', function() {
+        const loadPartial = jest.fn();
+        const tpl = runtime({}, {
+            templates: {
+                'foo.njk': {
+                    path: 'foo.njk',
+                    module: compile('Foo')
+                },
+                dynamic: {
+                    path: /^partials\/(.+)\.njk$/,
+                    module: loadPartial
+                }
+            }
+        });
+
+        expect(tpl.isAsync()).toBe(false);
+        expect(tpl.render('foo.njk')).toBe('Foo');
+        expect(loadPartial).not.toHaveBeenCalled();
     });
 
     test('should return true with async filters', function() {

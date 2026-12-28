@@ -79,6 +79,21 @@ describe('Advanced compilation', function() {
         await expect(output()).resolves.toMatchSnapshot();
     });
 
+    test.each([
+        ['omitted', {}],
+        ['false', {features: {dynamicTemplates: false}}]
+    ])('should warn about dynamic templates when the option is %s', async function(_label, options) {
+        const {stats} = await statsCompiler('fixtures/templates/dynamic.njk?disabled', {...loaderBaseOptions, ...options});
+
+        expect(stats.hasErrors()).toBe(false);
+        expect(stats.toJson().warnings).toContainEqual(expect.objectContaining({
+            message: expect.stringContaining('Skipping "test/fixtures/assets/ba" + name + ".njk".')
+        }));
+        expect(stats.toJson().warnings).toContainEqual(expect.objectContaining({
+            message: expect.stringContaining('Skipping "test/fixtures/" + macroName + "-macro.njk".')
+        }));
+    });
+
     test('should render a macro imported with dynamic from import', async function() {
         const output = await compiler('fixtures/templates/dynamic-from-import.njk', loaderBaseOptions);
 

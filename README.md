@@ -16,8 +16,9 @@ This Webpack loader compiles [Nunjucks][nunjucks-github] templates.
 npm install --save-dev simple-nunjucks-loader
 ```
 
-If you don't use [dynamic assets](#dynamic-assets) in your code, then you could
-save a bit on optional `glob` dependency:
+If you use neither [dynamic assets](#dynamic-assets) nor
+[dynamic template dependencies](#featuresdynamictemplates), you can skip the
+optional `glob` dependency:
 
 ```bash
 npm install --no-optional --save-dev simple-nunjucks-loader
@@ -149,6 +150,7 @@ All other options get passed to Nunjunks `Environment` during files loading.
 |**[`globals`](#globals)**|`Object.<string, string>`|`{}`|Map global function to corresponding module|
 |**[`extensions`](#extensions)**|`Object.<string, string>`|`{}`|Map extension to corresponding module|
 |**[`filters`](#filters)**|`Object.<string, string>`|`{}`|Map filters to corresponding module|
+|**[`features.dynamicTemplates`](#featuresdynamictemplates)**|`{Boolean}`|`false`|Enable dynamic template dependencies|
 |<!-- Add custom options above -->**`autoescape`**|`{Boolean}`|`true`|See [Nunjuncks options][nunjucks-docs-configure] for description of options below|
 |**`throwOnUndefined`**|`{Boolean}`|`false`||
 |**`trimBlocks`**|`{Boolean}`|`false`||
@@ -171,6 +173,15 @@ All other options get passed to Nunjunks `Environment` during files loading.
 ### jinjaCompat
 
 Installs Jinja syntax. This option install it for whole bundle.
+
+### features.dynamicTemplates
+
+Set `features: {dynamicTemplates: true}` in the loader options to enable
+dynamic paths in `{% include %}`, `{% extends %}`, `{% import %}`, and
+`{% from ... import %}`. For example, `{% include "partials/" + name + ".njk" %}`
+loads the matching template at render time. A renderer with a dynamic template
+dependency returns a `Promise`. Build-time path matching requires the optional
+`glob` dependency.
 
 ### searchPaths
 

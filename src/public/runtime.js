@@ -14,7 +14,8 @@ export default function runtime(options, {
         nunjucks.installJinjaCompat();
     }
 
-    const hasDynamicTemplates = Object.values(precompiled).some(({path}) => typeof path !== 'string');
+    const hasDynamicTemplates = options.dynamicTemplates === true &&
+        Object.values(precompiled).some(({path}) => typeof path !== 'string');
     const loader = hasDynamicTemplates
         ? new AsyncWebpackPrecompiledLoader(precompiled, registerDependencies, () => registerAddons({globals, extensions, filters}))
         : new WebpackPrecompiledLoader(precompiled);

@@ -36,6 +36,7 @@ const renderData = {
 export function createTestGroups(root) {
     const fixture = (file) => path.join(root, 'test/fixtures', file);
     const assetsPaths = [fixture('django_project/app_example/static')];
+    const features = {dynamicTemplates: true};
     return [
         {
             name: 'basic',
@@ -66,7 +67,7 @@ export function createTestGroups(root) {
         },
         {
             name: 'dynamicTemplates',
-            options: {assetsPaths},
+            options: {assetsPaths, features},
             entry: {
                 dynamicTemplates: 'fixtures/templates/dynamic.njk',
                 dynamicFromImport: 'fixtures/templates/dynamic-from-import.njk',
@@ -74,8 +75,15 @@ export function createTestGroups(root) {
             }
         },
         {
+            name: 'warnings',
+            options: {},
+            entry: {
+                warnings: 'fixtures/templates/dynamic.njk?disabled',
+            }
+        },
+        {
             name: 'overlappingDynamicIncludes',
-            options: {searchPaths: [fixture('templates')]},
+            options: {searchPaths: [fixture('templates')], features},
             entry: {
                 overlappingDynamicIncludes: 'fixtures/templates/overlapping-dynamic-includes.njk',
             }
@@ -83,6 +91,7 @@ export function createTestGroups(root) {
         {
             name: 'concurrentDynamicIncludes',
             options: {
+                features,
                 searchPaths: [fixture('')],
                 filters: {profileName: fixture('filters/profile-name-filter.js')},
                 globals: {foobar: fixture('globals/globals.js')}
@@ -157,7 +166,7 @@ export function createTestGroups(root) {
         },
         {
             name: 'compilationFailures',
-            options: {},
+            options: {features},
             entry: {
                 missingLiteralInclude: 'fixtures/templates/missing-literal-include.njk',
                 missingDynamicInclude: 'fixtures/templates/missing-dynamic-include.njk',

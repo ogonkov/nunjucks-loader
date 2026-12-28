@@ -21,6 +21,16 @@
       "type": "boolean",
       "default": false
     },
+    "features": {
+      "type": "object",
+      "properties": {
+        "dynamicTemplates": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false
+    },
     "tags": {
       "type": "object",
       "properties": {
