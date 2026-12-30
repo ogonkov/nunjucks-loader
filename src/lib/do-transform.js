@@ -9,7 +9,7 @@ import {precompileToLocalVar} from './precompile/precompile-to-local-var.js';
 
 
 const staticExtensionPath = require.resolve(
-    '../public/static-extension/get-static-extension'
+    '../public/static-extension/get-static-extension.js'
 );
 
 export async function doTransform(source, loaderContext, {
