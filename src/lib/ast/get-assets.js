@@ -41,7 +41,7 @@ async function filterPaths([path, paths]) {
         return [path, importPath];
     } catch (error) {
         if (!isModuleNotFoundError(error)) {
-            throw new Error(`Asset "${path}" not found`, {cause: error});
+            throw new Error(`Asset "${path.toString(false)}" not found`, {cause: error});
         }
 
         throw error;
