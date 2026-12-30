@@ -1,6 +1,6 @@
 import {describe, expect, test} from '@jest/globals';
 
-import {WebpackPrecompiledLoader} from './WebpackPrecompiledLoader';
+import {WebpackPrecompiledLoader} from './WebpackPrecompiledLoader.js';
 
 const precompiledTemplateMock = {
     root() {}

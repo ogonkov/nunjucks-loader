@@ -1,7 +1,7 @@
 import {describe, expect, jest, test} from '@jest/globals';
 import {Environment, precompileString} from 'nunjucks';
 
-import runtime from './runtime';
+import runtime from './runtime.js';
 
 function compile(template) {
     const environment = new Environment();

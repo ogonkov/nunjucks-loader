@@ -2,9 +2,9 @@ import path from 'path';
 
 import {describe, expect, it, jest} from '@jest/globals';
 
-import {AddonWrapper} from './AddonWrapper';
-import {FilterWrapper} from './FilterWrapper';
-import {addonsLoader} from './addons-loader';
+import {AddonWrapper} from './AddonWrapper.js';
+import {FilterWrapper} from './FilterWrapper.js';
+import {addonsLoader} from './addons-loader.js';
 
 describe('constructor', function() {
     it('should throw with wrong name', function() {

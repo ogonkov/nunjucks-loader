@@ -1,6 +1,6 @@
 import nunjucks from 'nunjucks';
 
-import {isLiteral} from './is-literal';
+import {isLiteral} from './is-literal.js';
 
 
 export function getPathSymbol(node) {

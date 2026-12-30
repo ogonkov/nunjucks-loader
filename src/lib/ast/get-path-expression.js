@@ -1,10 +1,10 @@
 import nunjucks from 'nunjucks';
 
-import {ImportWrapper} from '../import-wrapper/ImportWrapper';
+import {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
 
-import {getAddNodeValue} from './get-add-node-value';
-import {getPathSymbol} from './get-path-symbol';
-import {isLiteral} from './is-literal';
+import {getAddNodeValue} from './get-add-node-value.js';
+import {getPathSymbol} from './get-path-symbol.js';
+import {isLiteral} from './is-literal.js';
 
 export function getPathExpression(node) {
     if (node instanceof nunjucks.nodes.Add) {

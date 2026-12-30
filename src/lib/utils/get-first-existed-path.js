@@ -1,7 +1,7 @@
 import fs from 'fs';
 import {promisify} from 'util';
 
-import {getGlob} from './get-glob';
+import {getGlob} from './get-glob.js';
 
 
 const fsAccess = promisify(fs.access);

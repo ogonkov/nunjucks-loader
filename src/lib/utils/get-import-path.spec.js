@@ -1,6 +1,6 @@
 import {expect, it} from '@jest/globals';
 
-import {getImportPath} from './get-import-path';
+import {getImportPath} from './get-import-path.js';
 
 
 it('should return shortest path', function() {

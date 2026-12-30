@@ -1,4 +1,4 @@
-import {isUniqueObject} from './is-unique-object';
+import {isUniqueObject} from './is-unique-object.js';
 
 
 export const isUniqueAsset = isUniqueObject(getAssetIndex);

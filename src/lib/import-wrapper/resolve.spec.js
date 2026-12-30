@@ -1,7 +1,7 @@
 import {expect, it} from '@jest/globals';
 
-import {ImportWrapper} from './ImportWrapper';
-import {resolve} from './resolve';
+import {ImportWrapper} from './ImportWrapper.js';
+import {resolve} from './resolve.js';
 
 
 it('should prepend import', function() {

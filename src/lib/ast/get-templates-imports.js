@@ -1,8 +1,8 @@
-import {getFirstExistedPath} from '../utils/get-first-existed-path';
-import {getPossiblePaths} from '../utils/get-possible-paths';
-import {isUniqueTemplate} from '../utils/is-unique-template';
+import {getFirstExistedPath} from '../utils/get-first-existed-path.js';
+import {getPossiblePaths} from '../utils/get-possible-paths.js';
+import {isUniqueTemplate} from '../utils/is-unique-template.js';
 
-import {getDependenciesTemplates} from './get-dependencies-templates';
+import {getDependenciesTemplates} from './get-dependencies-templates.js';
 
 
 /**

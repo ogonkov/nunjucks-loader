@@ -1,9 +1,9 @@
 import nunjucks from 'nunjucks';
 
-import {ImportWrapper} from '../import-wrapper/ImportWrapper';
+import {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
 
-import {getAddNodeValue} from './get-add-node-value';
-import {getPathExpression} from './get-path-expression';
+import {getAddNodeValue} from './get-add-node-value.js';
+import {getPathExpression} from './get-path-expression.js';
 
 
 /**

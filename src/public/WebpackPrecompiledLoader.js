@@ -1,6 +1,6 @@
-import {findPathDescriptor} from './utils/find-path-descriptor';
-import {getModule} from './utils/get-module';
-import {getRegexMatches} from './utils/get-regex-matches';
+import {findPathDescriptor} from './utils/find-path-descriptor.js';
+import {getModule} from './utils/get-module.js';
+import {getRegexMatches} from './utils/get-regex-matches.js';
 
 function toSource(path, template) {
     return {

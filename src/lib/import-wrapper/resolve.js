@@ -1,8 +1,8 @@
 import path from 'path';
 
-import {ImportLiteral} from './ImportLiteral';
-import {ImportSymbol} from './ImportSymbol';
-import {normalizeTrailingSlash} from './normalize-trailing-slash';
+import {ImportLiteral} from './ImportLiteral.js';
+import {ImportSymbol} from './ImportSymbol.js';
+import {normalizeTrailingSlash} from './normalize-trailing-slash.js';
 
 
 /**

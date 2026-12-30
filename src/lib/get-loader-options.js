@@ -1,5 +1,5 @@
 import schema from './schema.json';
-import {hasOwnProperty} from './utils/has-own-property';
+import {hasOwnProperty} from './utils/has-own-property.js';
 
 /**
  * Validate options and apply missing defaults in place.

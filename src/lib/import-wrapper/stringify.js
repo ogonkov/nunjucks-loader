@@ -1,8 +1,8 @@
-import {stringifyRequest} from '../utils/stringify-request';
+import {stringifyRequest} from '../utils/stringify-request.js';
 
-import {ImportLiteral} from './ImportLiteral';
-import {isSymbol} from './is-symbol';
-import {normalizeTrailingSlash} from './normalize-trailing-slash';
+import {ImportLiteral} from './ImportLiteral.js';
+import {isSymbol} from './is-symbol.js';
+import {normalizeTrailingSlash} from './normalize-trailing-slash.js';
 
 
 export function stringify(loaderContext, templateImport) {

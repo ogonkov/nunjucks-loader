@@ -1,15 +1,15 @@
-import {hasAsyncTags} from './ast/has-async-tags';
-import {getLoaderOutput} from './output/get-loader-output';
-import {getTemplateImports} from './output/get-template-imports';
-import {configureEnvironment} from './precompile/configure-environment';
-import {getAST} from './precompile/get-ast';
-import {getUsedDependencies} from './precompile/get-used-dependencies';
-import {loadDependencies} from './precompile/load-dependencies';
-import {precompileToLocalVar} from './precompile/precompile-to-local-var';
+import {hasAsyncTags} from './ast/has-async-tags.js';
+import {getLoaderOutput} from './output/get-loader-output.js';
+import {getTemplateImports} from './output/get-template-imports.js';
+import {configureEnvironment} from './precompile/configure-environment.js';
+import {getAST} from './precompile/get-ast.js';
+import {getUsedDependencies} from './precompile/get-used-dependencies.js';
+import {loadDependencies} from './precompile/load-dependencies.js';
+import {precompileToLocalVar} from './precompile/precompile-to-local-var.js';
 
 
 const staticExtensionPath = require.resolve(
-    '../public/static-extension/get-static-extension'
+    '../public/static-extension/get-static-extension.js'
 );
 
 export async function doTransform(source, loaderContext, {
