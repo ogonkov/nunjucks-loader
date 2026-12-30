@@ -17,6 +17,9 @@ class BasePrecompiledLoader {
 
     /**
      * Retain the precompiled template map by reference.
+     *
+     * @param {Object.<string, Object>} [precompiled={}]
+     *     Template descriptors indexed by template name or dynamic dependency key.
      */
     constructor(precompiled = {}) {
         this.precompiled = precompiled;
@@ -24,6 +27,12 @@ class BasePrecompiledLoader {
 
     /**
      * Return a precompiled source descriptor, or null to let another loader resolve it.
+     *
+     * @param {string} name
+     *     Template name to look up in the precompiled template map.
+     * @returns {?Object}
+     *     Descriptor containing src.type, src.obj, and path, or null when the
+     *     requested name is absent from the template map or requires lazy loading.
      */
     findSource(name) {
         if (!(name in this.precompiled)) {
