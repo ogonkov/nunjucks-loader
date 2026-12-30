@@ -1,4 +1,4 @@
-import {resolveSearchPaths} from './resolve-search-paths';
+import {resolveSearchPaths} from './resolve-search-paths.js';
 
 /**
  * @param {ImportWrapper[]} paths

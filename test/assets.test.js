@@ -2,7 +2,7 @@
 
 import {describe, expect, it, jest, test} from '@jest/globals';
 
-import compiler from './compiler';
+import compiler from './compiler.js';
 
 jest.setTimeout(30000);
 

@@ -1,5 +1,5 @@
-import {AddonWrapper} from './AddonWrapper';
-import {isFilter} from './is-filter';
+import {AddonWrapper} from './AddonWrapper.js';
+import {isFilter} from './is-filter.js';
 
 export class FilterWrapper extends AddonWrapper {
     constructor(options) {

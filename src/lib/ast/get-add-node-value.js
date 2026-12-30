@@ -1,9 +1,9 @@
 import nunjucks from 'nunjucks';
 
-import {ImportWrapper} from '../import-wrapper/ImportWrapper';
+import {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
 
-import {getPathSymbol} from './get-path-symbol';
-import {isLiteral} from './is-literal';
+import {getPathSymbol} from './get-path-symbol.js';
+import {isLiteral} from './is-literal.js';
 
 
 /**

@@ -1,8 +1,8 @@
 import {describe, expect, test} from '@jest/globals';
 import {Environment} from 'nunjucks';
 
-import {StaticExtension} from './StaticExtension';
-import {ASSETS_KEY} from './contants';
+import {StaticExtension} from './StaticExtension.js';
+import {ASSETS_KEY} from './contants.js';
 
 function render(template, assets) {
     const environment = new Environment();

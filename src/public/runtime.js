@@ -1,6 +1,6 @@
-import nunjucks from 'nunjucks/browser/nunjucks-slim';
+import nunjucks from 'nunjucks/browser/nunjucks-slim.js';
 
-import {AsyncWebpackPrecompiledLoader, WebpackPrecompiledLoader} from './WebpackPrecompiledLoader';
+import {AsyncWebpackPrecompiledLoader, WebpackPrecompiledLoader} from './WebpackPrecompiledLoader.js';
 
 
 export default function runtime(options, {

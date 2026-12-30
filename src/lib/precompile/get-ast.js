@@ -1,5 +1,5 @@
-import {addonsLoader} from '../addons-wrapper/addons-loader';
-import {getNodes} from '../ast/get-nodes';
+import {addonsLoader} from '../addons-wrapper/addons-loader.js';
+import {getNodes} from '../ast/get-nodes.js';
 
 /**
  *

@@ -1,13 +1,13 @@
 import nunjucks from 'nunjucks';
 
-import {StaticExtension} from '../../public/static-extension/StaticExtension';
-import {ERROR_MODULE_NOT_FOUND} from '../constants';
-import {getFirstExistedPath} from '../utils/get-first-existed-path';
-import {getPossiblePaths} from '../utils/get-possible-paths';
-import {isUniqueAsset} from '../utils/is-unique-asset';
+import {StaticExtension} from '../../public/static-extension/StaticExtension.js';
+import {ERROR_MODULE_NOT_FOUND} from '../constants.js';
+import {getFirstExistedPath} from '../utils/get-first-existed-path.js';
+import {getPossiblePaths} from '../utils/get-possible-paths.js';
+import {isUniqueAsset} from '../utils/is-unique-asset.js';
 
-import {getNodesValues} from './get-nodes-values';
-import {getPathExpression} from './get-path-expression';
+import {getNodesValues} from './get-nodes-values.js';
+import {getPathExpression} from './get-path-expression.js';
 
 /**
  * @param {nunjucks.nodes.Node} node

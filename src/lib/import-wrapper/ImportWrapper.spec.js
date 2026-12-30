@@ -1,8 +1,8 @@
 import {beforeEach, describe, expect, it} from '@jest/globals';
 
-import {ImportLiteral} from './ImportLiteral';
-import {ImportSymbol} from './ImportSymbol';
-import {ImportWrapper} from './ImportWrapper';
+import {ImportLiteral} from './ImportLiteral.js';
+import {ImportSymbol} from './ImportSymbol.js';
+import {ImportWrapper} from './ImportWrapper.js';
 
 
 describe('constructor', function() {

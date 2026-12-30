@@ -1,6 +1,6 @@
 import nunjucks from 'nunjucks';
 
-import {addonsLoader} from '../addons-wrapper/addons-loader';
+import {addonsLoader} from '../addons-wrapper/addons-loader.js';
 
 
 /**

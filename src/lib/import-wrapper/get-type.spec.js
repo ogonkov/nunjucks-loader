@@ -1,8 +1,8 @@
 import {expect, it} from '@jest/globals';
 
-import {ImportLiteral} from './ImportLiteral';
-import {ImportSymbol} from './ImportSymbol';
-import {getType} from './get-type';
+import {ImportLiteral} from './ImportLiteral.js';
+import {ImportSymbol} from './ImportSymbol.js';
+import {getType} from './get-type.js';
 
 
 it('should return type of instance tag', function() {

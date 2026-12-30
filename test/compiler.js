@@ -1,4 +1,4 @@
-import {statsCompiler} from './stats-compiler';
+import {statsCompiler} from './stats-compiler.js';
 
 
 export default async (fixture, options = {}) => {

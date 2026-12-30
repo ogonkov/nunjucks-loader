@@ -1,6 +1,6 @@
-import {stringify} from '../import-wrapper/stringify';
-import {getImportStr} from '../utils/get-import-str';
-import {stringifyRequest} from '../utils/stringify-request';
+import {stringify} from '../import-wrapper/stringify.js';
+import {getImportStr} from '../utils/get-import-str.js';
+import {stringifyRequest} from '../utils/stringify-request.js';
 
 
 export function getDynamicImport(loaderContext, assetPath, assetImport, {

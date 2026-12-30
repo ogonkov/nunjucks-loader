@@ -1,4 +1,4 @@
-import {isSymbolOrLiteral} from './is-symbol-or-literal';
+import {isSymbolOrLiteral} from './is-symbol-or-literal.js';
 
 
 /**

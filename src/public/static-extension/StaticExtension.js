@@ -1,8 +1,8 @@
-import {findPathDescriptor} from '../utils/find-path-descriptor';
-import {getModule} from '../utils/get-module';
-import {getRegexMatches} from '../utils/get-regex-matches';
+import {findPathDescriptor} from '../utils/find-path-descriptor.js';
+import {getModule} from '../utils/get-module.js';
+import {getRegexMatches} from '../utils/get-regex-matches.js';
 
-import {ASSETS_KEY} from './contants';
+import {ASSETS_KEY} from './contants.js';
 
 function isDynamicAsset(asset) {
     return typeof asset.path !== 'string';

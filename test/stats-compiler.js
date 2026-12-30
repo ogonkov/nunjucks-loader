@@ -3,7 +3,7 @@ import path from 'path';
 import {nanoid} from 'nanoid';
 import webpack from 'webpack';
 
-import {createTestRegistry} from './registry';
+import {createTestRegistry} from './registry.js';
 
 const registry = createTestRegistry(path.resolve(__dirname, '..'));
 

@@ -1,5 +1,5 @@
-import {AddonWrapper} from '../addons-wrapper/AddonWrapper';
-import {FilterWrapper} from '../addons-wrapper/FilterWrapper';
+import {AddonWrapper} from '../addons-wrapper/AddonWrapper.js';
+import {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
 
 
 /**

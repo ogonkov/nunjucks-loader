@@ -1,10 +1,10 @@
-import {IMPORTS_PREFIX, TEMPLATE_DEPENDENCIES} from '../constants';
-import {getImportStr} from '../utils/get-import-str';
-import {stringifyRequest} from '../utils/stringify-request';
-import {toVar} from '../utils/to-var';
+import {IMPORTS_PREFIX, TEMPLATE_DEPENDENCIES} from '../constants.js';
+import {getImportStr} from '../utils/get-import-str.js';
+import {stringifyRequest} from '../utils/stringify-request.js';
+import {toVar} from '../utils/to-var.js';
 
-import {getDynamicImport} from './get-dynamic-import';
-import {getDynamicMeta} from './get-dynamic-meta';
+import {getDynamicImport} from './get-dynamic-import.js';
+import {getDynamicMeta} from './get-dynamic-meta.js';
 
 function getAssignments(assignments) {
     if (assignments === '') {

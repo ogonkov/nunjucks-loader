@@ -1,4 +1,4 @@
-import {TEMPLATE_DEPENDENCIES} from '../constants';
+import {TEMPLATE_DEPENDENCIES} from '../constants.js';
 
 
 export function getDynamicMeta(assetPath, assetImport, {

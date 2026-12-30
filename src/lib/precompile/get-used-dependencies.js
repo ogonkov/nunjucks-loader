@@ -1,10 +1,10 @@
-import {getAssets} from '../ast/get-assets';
-import {getTemplatesImports} from '../ast/get-templates-imports';
-import {getUsedExtensions} from '../ast/get-used-extensions';
-import {getUsedFilters} from '../ast/get-used-filters';
-import {getUsedGlobals} from '../ast/get-used-globals';
+import {getAssets} from '../ast/get-assets.js';
+import {getTemplatesImports} from '../ast/get-templates-imports.js';
+import {getUsedExtensions} from '../ast/get-used-extensions.js';
+import {getUsedFilters} from '../ast/get-used-filters.js';
+import {getUsedGlobals} from '../ast/get-used-globals.js';
 
-import {getAddonsMeta} from './get-addons-meta';
+import {getAddonsMeta} from './get-addons-meta.js';
 
 /**
  * @typedef {Object} NunjucksOptions

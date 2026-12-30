@@ -1,4 +1,4 @@
-import {ImportPart} from './ImportPart';
+import {ImportPart} from './ImportPart.js';
 
 
 export class ImportSymbol extends ImportPart {

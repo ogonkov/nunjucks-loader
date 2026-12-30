@@ -1,7 +1,7 @@
 import {expect, it} from '@jest/globals';
 
-import {ImportLiteral} from './ImportLiteral';
-import {normalizeTrailingSlash} from './normalize-trailing-slash';
+import {ImportLiteral} from './ImportLiteral.js';
+import {normalizeTrailingSlash} from './normalize-trailing-slash.js';
 
 
 it('should append trailing slash', function() {

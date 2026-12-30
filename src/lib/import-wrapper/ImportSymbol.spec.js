@@ -1,6 +1,6 @@
 import {describe, expect, it} from '@jest/globals';
 
-import {ImportSymbol} from './ImportSymbol';
+import {ImportSymbol} from './ImportSymbol.js';
 
 
 describe('toString', function() {

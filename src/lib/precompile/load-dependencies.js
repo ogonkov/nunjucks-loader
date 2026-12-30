@@ -1,4 +1,4 @@
-import {getAddonsMeta} from './get-addons-meta';
+import {getAddonsMeta} from './get-addons-meta.js';
 
 
 /**

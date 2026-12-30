@@ -1,5 +1,5 @@
-import {ImportLiteral} from './ImportLiteral';
-import {isSymbol} from './is-symbol';
+import {ImportLiteral} from './ImportLiteral.js';
+import {isSymbol} from './is-symbol.js';
 
 
 function and(...fns) {
