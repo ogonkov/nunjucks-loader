@@ -24,6 +24,10 @@
     "features": {
       "type": "object",
       "properties": {
+        "checkAddons": {
+          "type": "boolean",
+          "default": true
+        },
         "dynamicTemplates": {
           "type": "boolean",
           "default": false

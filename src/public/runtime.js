@@ -14,6 +14,7 @@ export default function runtime(options, {
         nunjucks.installJinjaCompat();
     }
 
+    const checkAddons = options.checkAddons !== false;
     const hasDynamicTemplates = options.dynamicTemplates === true &&
         Object.values(precompiled).some(({path}) => typeof path !== 'string');
     const loader = hasDynamicTemplates
@@ -36,11 +37,16 @@ export default function runtime(options, {
                 continue;
             }
 
-            try {
-                env.getGlobal(globalName);
-            } catch {
-                env.addGlobal(globalName, globals[globalName].module);
+            if (checkAddons) {
+                try {
+                    env.getGlobal(globalName);
+                    continue;
+                } catch {
+                    // Register globals that the environment does not have yet.
+                }
             }
+
+            env.addGlobal(globalName, globals[globalName].module);
         }
 
         for (const extensionName in extensions) {
@@ -48,7 +54,7 @@ export default function runtime(options, {
                 continue;
             }
 
-            if (!env.hasExtension(extensionName)) {
+            if (!checkAddons || !env.hasExtension(extensionName)) {
                 env.addExtension(extensionName, extensions[extensionName].module);
             }
         }
@@ -56,6 +62,15 @@ export default function runtime(options, {
         for (const filterName in filters) {
             if (!Object.prototype.hasOwnProperty.call(filters, filterName)) {
                 continue;
+            }
+
+            if (checkAddons) {
+                try {
+                    env.getFilter(filterName);
+                    continue;
+                } catch {
+                    // Register filters that the environment does not have yet.
+                }
             }
 
             env.addFilter(

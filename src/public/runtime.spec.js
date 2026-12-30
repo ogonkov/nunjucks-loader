@@ -50,20 +50,57 @@ describe('render', function() {
         );
     });
 
-    test('uses a configured filter in place of the built-in filter', function() {
-        const tpl = runtime({}, {
+    test.each([
+        ['omitted', {}, '0,1 / HELLO'],
+        ['true', {checkAddons: true}, '0,1 / HELLO'],
+        ['false', {checkAddons: false}, 'custom range / custom:hello']
+    ])('registers globals and filters when checkAddons is %s', function(_label, options, expected) {
+        const tpl = runtime(options, {
+            globals: {
+                range: {module: () => 'custom range'}
+            },
             filters: {
                 upper: {module: value => `custom:${value}`}
             },
             templates: {
                 'foo.njk': {
                     path: 'foo.njk',
-                    module: compile('{{ "hello" | upper }}')
+                    module: compile('{{ range(2) }} / {{ "hello" | upper }}')
                 }
             }
         });
 
-        expect(tpl.render('foo.njk')).toBe('custom:hello');
+        expect(tpl.render('foo.njk')).toBe(expected);
+    });
+
+    test.each([
+        [true, 'initial'],
+        [false, 'loaded']
+    ])('registers extensions from lazy dependencies when checkAddons is %s', async function(checkAddons, expected) {
+        const tpl = runtime({dynamicTemplates: true, checkAddons}, {
+            extensions: {
+                Example: {module: {value: 'initial'}}
+            },
+            templates: {
+                dynamic: {
+                    path: /^partials\/(.+)\.njk$/,
+                    module: () => ({
+                        __nunjucks_precompiled_template__: {
+                            root(env, context, frame, runtime, cb) {
+                                cb(null, env.getExtension('Example').value);
+                            }
+                        },
+                        __nunjucks_module_dependencies__: {
+                            extensions: {
+                                Example: {module: {value: 'loaded'}}
+                            }
+                        }
+                    })
+                }
+            }
+        });
+
+        await expect(tpl.renderAsync('partials/example.njk')).resolves.toBe(expected);
     });
 });
 

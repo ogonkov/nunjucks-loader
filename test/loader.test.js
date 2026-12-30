@@ -47,6 +47,20 @@ describe('Simple compilation', function() {
         expect(output(registry['fixtures/builtin-filters.njk'].renderData)).toMatchSnapshot();
     });
 
+    test.each([
+        ['omitted', {}, 'Nunjucks barlter'],
+        ['false', {features: {checkAddons: false}}, 'Nunjucks foolter10']
+    ])('should render a built-in filter with a configured override when checkAddons is %s', async function(_label, options, expected) {
+        const output = await compiler('fixtures/builtin-filters.njk', {
+            ...loaderBaseOptions,
+            ...options,
+            filters: {replace: path.join(__dirname, 'fixtures/filters/foo-filter.js')}
+        });
+        const rendered = output(registry['fixtures/builtin-filters.njk'].renderData);
+
+        expect(rendered).toContain(expected);
+    });
+
     test('should compile builtin tags', async function() {
         const output = await compiler('fixtures/builtin-tags.njk', loaderBaseOptions);
 
