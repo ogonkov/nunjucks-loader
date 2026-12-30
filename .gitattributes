@@ -1,2 +1,3 @@
 /test/fixtures/** text=auto eol=lf
 /test/integration/expected/** text=auto eol=lf
+*.snap linguist-generated
