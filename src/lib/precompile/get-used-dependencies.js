@@ -54,11 +54,12 @@ export async function getUsedDependencies(
         searchPaths,
         assetsPaths,
         globals,
-        esModule
+        esModule,
+        dynamicTemplates
     } = loaderOptions;
 
     const [templates, assets, _globals] = await Promise.all([
-        getTemplatesImports(loaderContext, nodes, searchPaths),
+        getTemplatesImports(loaderContext, nodes, searchPaths, dynamicTemplates),
         getAssets(nodes, assetsPaths),
         getAddonsMeta(globals, {
             es: esModule,

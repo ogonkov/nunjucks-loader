@@ -2,14 +2,12 @@ import nunjucks from 'nunjucks';
 
 import {StaticExtension} from '../../public/static-extension/StaticExtension';
 import {ERROR_MODULE_NOT_FOUND} from '../constants';
-import {ImportWrapper} from '../import-wrapper/ImportWrapper';
 import {getFirstExistedPath} from '../utils/get-first-existed-path';
 import {getPossiblePaths} from '../utils/get-possible-paths';
 import {isUniqueAsset} from '../utils/is-unique-asset';
 
-import {getAddNodeValue} from './get-add-node-value';
 import {getNodesValues} from './get-nodes-values';
-import {isLiteral} from './is-literal';
+import {getPathExpression} from './get-path-expression';
 
 /**
  * @param {nunjucks.nodes.Node} node
@@ -30,29 +28,7 @@ function getNodeValue(node) {
 
     const [asset] = node.args.children;
 
-    if (asset instanceof nunjucks.nodes.Add) {
-        return getAddNodeValue(asset);
-    }
-
-    const value = new ImportWrapper()
-
-    if (asset instanceof nunjucks.nodes.Symbol) {
-        if (typeof asset.value !== 'string') {
-            return;
-        }
-
-        value.addSymbol(asset.value);
-    }
-
-    if (isLiteral(asset)) {
-        if (typeof asset.value !== 'string') {
-            return;
-        }
-
-        value.addLiteral(asset.value);
-    }
-
-    return value;
+    return getPathExpression(asset);
 }
 
 function isModuleNotFoundError(error) {

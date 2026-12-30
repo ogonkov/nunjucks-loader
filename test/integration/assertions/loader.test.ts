@@ -32,11 +32,18 @@ for (const mode of ['cjs', 'esm'] as const) {
     describe(`Advanced compilation (${mode})`, function() {
         testTemplate('should compile templates with non-relative paths', 'fixtures/django_project/app_example/templates/main/main.njk');
 
-        test('should output warning for dynamic templates imports', async function() {
+        testTemplate('should render dynamic template dependencies', 'fixtures/templates/dynamic.njk');
+        testTemplate('should render a macro imported with dynamic from import', 'fixtures/templates/dynamic-from-import.njk');
+        testTemplate('should distinguish dynamic includes with overlapping paths', 'fixtures/templates/overlapping-dynamic-includes.njk');
+
+        test('should warn about dynamic templates by default', async function() {
             const stats: BuildStats = JSON.parse(await readFile(resolve('#dist/stats.json'), 'utf8'));
             const warnings = stats.children.find(child => child.name === `${mode}-warnings`)?.warnings;
 
-            assert.ok(warnings?.some(warning => warning.message.includes('Skipping "test/fixtures/assets/" + name.')));
+            assert.ok(warnings?.some(warning => warning.message.includes(
+                'Set features.dynamicTemplates to true to enable them. ' +
+                'Skipping "test/fixtures/assets/ba" + name + ".njk".'
+            )));
             assert.ok(warnings?.some(warning => warning.message.includes('Skipping "test/fixtures/" + macroName + "-macro.njk".')));
         });
 

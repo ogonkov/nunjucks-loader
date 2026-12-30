@@ -17,6 +17,8 @@ export async function doTransform(source, loaderContext, {
     options,
     normalizedSearchPaths
 }) {
+    const checkAddons = options.features?.checkAddons !== false;
+    const dynamicTemplates = options.features?.dynamicTemplates === true;
     const nunjucksOptions = {
         // https://mozilla.github.io/nunjucks/api.html#configure
         autoescape: options.autoescape,
@@ -55,6 +57,7 @@ export async function doTransform(source, loaderContext, {
         filtersInstances,
         {
             ...options,
+            dynamicTemplates,
             searchPaths: normalizedSearchPaths
         }
     );
@@ -63,6 +66,8 @@ export async function doTransform(source, loaderContext, {
         ...nunjucksOptions,
         // Loader specific options
         jinjaCompat: options.jinjaCompat,
+        checkAddons,
+        dynamicTemplates,
         isAsyncTemplate: hasAsyncTags(nodes)
     });
 

@@ -37,7 +37,7 @@ export function statsCompiler(fixture, options = {}) {
                         options: {...testCase.options, ...options}
                     }
                 }, {
-                    test: /\.(css|txt|md)$/,
+                    test: /\.(css|txt|md|svg)$/,
                     type: 'asset/resource'
                 }]
             }

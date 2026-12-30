@@ -1,17 +1,20 @@
 import assetDynamicCJS from '#dist/cjs/assetDynamic.cjs';
 import assetDynamicAsCJS from '#dist/cjs/assetDynamicAs.cjs';
 import assetDynamicTrailingSlashCJS from '#dist/cjs/assetDynamicTrailingSlash.cjs';
+import assetRepeatedImageCJS from '#dist/cjs/assetRepeatedImage.cjs';
 import assetStaticCJS from '#dist/cjs/assetStatic.cjs';
 import assetStaticAsCJS from '#dist/cjs/assetStaticAs.cjs';
 import assetVariablesCJS from '#dist/cjs/assetVariables.cjs';
 import assetDynamicESM from '#dist/esm/assetDynamic.mjs';
 import assetDynamicAsESM from '#dist/esm/assetDynamicAs.mjs';
 import assetDynamicTrailingSlashESM from '#dist/esm/assetDynamicTrailingSlash.mjs';
+import assetRepeatedImageESM from '#dist/esm/assetRepeatedImage.mjs';
 import assetStaticESM from '#dist/esm/assetStatic.mjs';
 import assetStaticAsESM from '#dist/esm/assetStaticAs.mjs';
 import assetVariablesESM from '#dist/esm/assetVariables.mjs';
 
 export const renders = {
+    'fixtures/assets/repeated-image.njk': {cjs: assetRepeatedImageCJS, esm: assetRepeatedImageESM},
     'fixtures/assets/template.njk': {cjs: assetStaticCJS, esm: assetStaticESM},
     'fixtures/assets/template-as.njk': {cjs: assetStaticAsCJS, esm: assetStaticAsESM},
     'fixtures/assets/dynamic.njk': {cjs: assetDynamicCJS, esm: assetDynamicESM},

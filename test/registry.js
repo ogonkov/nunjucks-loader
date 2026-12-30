@@ -36,6 +36,7 @@ const renderData = {
 export function createTestGroups(root) {
     const fixture = (file) => path.join(root, 'test/fixtures', file);
     const assetsPaths = [fixture('django_project/app_example/static')];
+    const features = {dynamicTemplates: true};
     return [
         {
             name: 'basic',
@@ -65,10 +66,38 @@ export function createTestGroups(root) {
             }
         },
         {
-            name: 'warnings',
-            options: {assetsPaths},
+            name: 'dynamicTemplates',
+            options: {assetsPaths, features},
             entry: {
-                warnings: 'fixtures/templates/dynamic.njk',
+                dynamicTemplates: 'fixtures/templates/dynamic.njk',
+                dynamicFromImport: 'fixtures/templates/dynamic-from-import.njk',
+                unsupportedInclude: 'fixtures/templates/unsupported-include.njk',
+            }
+        },
+        {
+            name: 'warnings',
+            options: {},
+            entry: {
+                warnings: 'fixtures/templates/dynamic.njk?disabled',
+            }
+        },
+        {
+            name: 'overlappingDynamicIncludes',
+            options: {searchPaths: [fixture('templates')], features},
+            entry: {
+                overlappingDynamicIncludes: 'fixtures/templates/overlapping-dynamic-includes.njk',
+            }
+        },
+        {
+            name: 'concurrentDynamicIncludes',
+            options: {
+                features,
+                searchPaths: [fixture('')],
+                filters: {profileName: fixture('filters/profile-name-filter.js')},
+                globals: {foobar: fixture('globals/globals.js')}
+            },
+            entry: {
+                concurrentDynamicIncludes: 'fixtures/templates/concurrent-dynamic-includes.njk',
             }
         },
         {
@@ -127,11 +156,20 @@ export function createTestGroups(root) {
             options: {assetsPaths},
             entry: {
                 assetStatic: 'fixtures/assets/template.njk',
+                assetRepeatedImage: 'fixtures/assets/repeated-image.njk',
                 assetStaticAs: 'fixtures/assets/template-as.njk',
                 assetDynamic: 'fixtures/assets/dynamic.njk',
                 assetDynamicTrailingSlash: 'fixtures/assets/dynamic-trailing-slash.njk',
                 assetDynamicAs: 'fixtures/assets/dynamic-as.njk',
                 assetVariables: 'fixtures/assets/dynamic-variable.njk',
+            }
+        },
+        {
+            name: 'compilationFailures',
+            options: {features},
+            entry: {
+                missingLiteralInclude: 'fixtures/templates/missing-literal-include.njk',
+                missingDynamicInclude: 'fixtures/templates/missing-dynamic-include.njk',
             }
         },
     ];

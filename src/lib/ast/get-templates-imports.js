@@ -30,10 +30,11 @@ function filterUniqueTemplates(templates) {
  * @param {Object} loaderContext
  * @param {nunjucks.nodes.Root} nodes
  * @param {string[]}            searchPaths
+ * @param {boolean}             dynamicTemplates
  * @returns {Promise<[string, ImportWrapper][]>}
  */
-export function getTemplatesImports(loaderContext, nodes, searchPaths) {
-    const templateDeps = getDependenciesTemplates(nodes).filter(function(dep) {
+export function getTemplatesImports(loaderContext, nodes, searchPaths, dynamicTemplates) {
+    const templateDeps = getDependenciesTemplates(nodes, dynamicTemplates).filter(function(dep) {
         if (dep instanceof Error) {
             loaderContext.emitWarning(dep);
 

@@ -1,0 +1,3 @@
+{% set macroName = 'simple' %}
+{% from 'test/fixtures/' + macroName + '-macro.njk' import field %}
+{{ field('user') }}

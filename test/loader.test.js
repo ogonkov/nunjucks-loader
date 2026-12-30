@@ -47,6 +47,20 @@ describe('Simple compilation', function() {
         expect(output(registry['fixtures/builtin-filters.njk'].renderData)).toMatchSnapshot();
     });
 
+    test.each([
+        ['omitted', {}, 'Nunjucks barlter'],
+        ['false', {features: {checkAddons: false}}, 'Nunjucks foolter10']
+    ])('should render a built-in filter with a configured override when checkAddons is %s', async function(_label, options, expected) {
+        const output = await compiler('fixtures/builtin-filters.njk', {
+            ...loaderBaseOptions,
+            ...options,
+            filters: {replace: path.join(__dirname, 'fixtures/filters/foo-filter.js')}
+        });
+        const rendered = output(registry['fixtures/builtin-filters.njk'].renderData);
+
+        expect(rendered).toContain(expected);
+    });
+
     test('should compile builtin tags', async function() {
         const output = await compiler('fixtures/builtin-tags.njk', loaderBaseOptions);
 
@@ -73,15 +87,77 @@ describe('Advanced compilation', function() {
         expect(output()).toMatchSnapshot();
     });
 
-    test('should output warning for dynamic templates imports', async function() {
-        const {stats} = await statsCompiler('fixtures/templates/dynamic.njk', loaderBaseOptions);
+    test('should render dynamic template dependencies', async function() {
+        const output = await compiler('fixtures/templates/dynamic.njk', loaderBaseOptions);
 
+        await expect(output()).resolves.toMatchSnapshot();
+    });
+
+    test.each([
+        ['omitted', {}],
+        ['false', {features: {dynamicTemplates: false}}]
+    ])('should warn about dynamic templates when the option is %s', async function(_label, options) {
+        const {stats} = await statsCompiler('fixtures/templates/dynamic.njk?disabled', {...loaderBaseOptions, ...options});
+
+        expect(stats.hasErrors()).toBe(false);
         expect(stats.toJson().warnings).toContainEqual(expect.objectContaining({
-            message: expect.stringContaining('Skipping "test/fixtures/assets/" + name.')
+            message: expect.stringContaining(
+                'Set features.dynamicTemplates to true to enable them. ' +
+                'Skipping "test/fixtures/assets/ba" + name + ".njk".'
+            )
         }));
         expect(stats.toJson().warnings).toContainEqual(expect.objectContaining({
             message: expect.stringContaining('Skipping "test/fixtures/" + macroName + "-macro.njk".')
         }));
+    });
+
+    test('should render a macro imported with dynamic from import', async function() {
+        const output = await compiler('fixtures/templates/dynamic-from-import.njk', loaderBaseOptions);
+
+        await expect(output()).resolves.toMatchSnapshot();
+    });
+
+    test('should distinguish dynamic includes with overlapping paths', async function() {
+        const output = await compiler('fixtures/templates/overlapping-dynamic-includes.njk', loaderBaseOptions);
+
+        await expect(output()).resolves.toMatchSnapshot();
+    });
+
+    test('should register dynamic template globals in overlapping renders', async function() {
+        const output = await compiler('fixtures/templates/concurrent-dynamic-includes.njk', loaderBaseOptions);
+        const profile = {firstName: 'Ada', lastName: 'Lovelace'};
+        let resolveProfile;
+        const pendingProfile = new Promise(resolve => {
+            resolveProfile = resolve;
+        });
+        const firstRender = output({profile: pendingProfile});
+        const secondRender = await output({profile: Promise.resolve(profile)});
+        resolveProfile(profile);
+
+        expect(secondRender).toContain('<h1>Ada Lovelace</h1>');
+        expect(secondRender).toContain('globals returned value');
+        await expect(firstRender).resolves.toBe(secondRender);
+    });
+
+    test('should warn about an unsupported include expression', async function() {
+        const {stats} = await statsCompiler('fixtures/templates/unsupported-include.njk', loaderBaseOptions);
+
+        expect(stats.hasErrors()).toBe(false);
+        expect(stats.toJson().warnings).toContainEqual(expect.objectContaining({
+            message: expect.stringContaining('Unsupported template path expression')
+        }));
+    });
+
+    test('should fail compilation when a literal include is missing despite ignore missing', async function() {
+        const output = compiler('fixtures/templates/missing-literal-include.njk', loaderBaseOptions);
+
+        await expect(output).rejects.toThrow('Template "./unavailable-partial.njk" not found');
+    });
+
+    test('should fail compilation when a dynamic include pattern has no matches despite ignore missing', async function() {
+        const output = compiler('fixtures/templates/missing-dynamic-include.njk', loaderBaseOptions);
+
+        await expect(output).rejects.toThrow('Template ""./unavailable-partial-" + name + ".njk"" not found');
     });
 
     describe('globals', function() {
