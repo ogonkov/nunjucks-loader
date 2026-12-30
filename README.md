@@ -2,7 +2,6 @@
 [![Coverage Status][coverage-image]][coverage-url] 
 [![node][node]][node-url] 
 [![Build Status][build-image]][build-url] 
-![Dependencies Status][dependencies-image]
 
 # Nunjucks templates loader for Webpack
 
@@ -12,6 +11,9 @@ This Webpack loader compiles [Nunjucks][nunjucks-github] templates.
 > For Webpack 4 support use loader 2.x version
 
 ## Install
+
+Requires Node.js 10.13.0 or later, Webpack `^5.27.0`, and Nunjucks `^3.0.0`.
+
 ```bash
 npm install --save-dev simple-nunjucks-loader
 ```
@@ -128,19 +130,24 @@ of setup and using assets in loader.
 
 ### Asynchronous support
 
-When loader found async tags or async filters or extensions in the template,
-it calls `render` with callback under the hood, and returns `Promise`,
-instead of render result.
+Templates that use async tags, filters, or extensions, including the
+`{% static %}` tag, return a promise. The same applies to templates with
+dynamic references such as `{% include 'partials/' + name + '.njk' %}` when
+[`features.dynamicTemplates`](#featuresdynamictemplates) is enabled.
 
-Because of asynchronous nature of Webpack assets loading, all assets, that
-loaded via `{% static %}` tag, make template to return `Promise` too.
+In an async function, use `await` to handle either synchronous or asynchronous
+rendering.
+
+```js
+const html = await template(context);
+```
 
 ## Options
-Loader supports limited number of [Nunjuncks options][nunjucks-docs-configure].
-It's doesn't support `watch` (we use `webpack` own dependencies watch),
-`noCache`, `web` settings and `express`.
 
-All other options get passed to Nunjunks `Environment` during files loading.
+The loader accepts the options listed below and passes the supported
+[Nunjucks options][nunjucks-docs-configure] to the Nunjucks environment.
+Options such as `watch`, `noCache`, `web`, and `express` are unsupported.
+Webpack watches template dependencies.
 
 |Name|Type|Default|Description|
 |:--:|:--:|:-----:|:----------|
@@ -152,7 +159,8 @@ All other options get passed to Nunjunks `Environment` during files loading.
 |**[`filters`](#filters)**|`Object.<string, string>`|`{}`|Map filters to corresponding module|
 |**[`features.checkAddons`](#featurescheckaddons)**|`{Boolean}`|`true`|Keep existing global, extension, and filter registrations|
 |**[`features.dynamicTemplates`](#featuresdynamictemplates)**|`{Boolean}`|`false`|Enable dynamic template dependencies|
-|<!-- Add custom options above -->**`autoescape`**|`{Boolean}`|`true`|See [Nunjuncks options][nunjucks-docs-configure] for description of options below|
+|**`esModule`**|`{Boolean}`|`false`|Generate an ES module instead of a CommonJS module|
+|<!-- Add custom options above -->**`autoescape`**|`{Boolean}`|`true`|See [Nunjucks options][nunjucks-docs-configure] for description of options below|
 |**`throwOnUndefined`**|`{Boolean}`|`false`||
 |**`trimBlocks`**|`{Boolean}`|`false`||
 |**`lstripBlocks`**|`{Boolean}`|`false`||
@@ -194,7 +202,7 @@ dependency returns a `Promise`. Build-time path matching requires the optional
 ### searchPaths
 
 Loader is searching for full template relative to given string(s) from
-`searchPath` option (or project root, if no paths given).
+`searchPaths` option (or project root, if no paths given).
 
 Path to file couldn't be outside of folders above.
 
@@ -313,15 +321,26 @@ module.exports = {
 
 **extension.js**
 ```js
-// You should use slim bundle to make it work in browser
-const nunjucks = require('nunjucks/browser/nunjucks-slim');
+class CustomExtension {
+    constructor() {
+        this.tags = ['noop'];
+    }
 
-// See example in docs
-// https://mozilla.github.io/nunjucks/api.html#custom-tags
-class CustomExtension {}
+    parse(parser, nodes) {
+        const tag = parser.nextToken();
+        parser.advanceAfterBlockEnd(tag.value);
+        return new nodes.CallExtension(this, 'run');
+    }
+
+    run() {
+        return '';
+    }
+}
 
 module.exports = new CustomExtension();
 ```
+
+Use `{% noop %}` in a template. The tag renders an empty string.
 
 Loader trying to guess which extensions are really used, and keep only required
 imports.
@@ -392,15 +411,13 @@ module.exports = asyncFilter;
 
 [nunjucks-github]:https://github.com/mozilla/nunjucks
 [html-webpack-plugin-github]:https://github.com/jantimon/html-webpack-plugin
-[html-webpack-plugin-options]:https://github.com/jantimon/html-webpack-plugin/#options
-[expose-loader-github]:https://github.com/webpack-contrib/expose-loader
 [nunjucks-docs-precompiling]:https://mozilla.github.io/nunjucks/api.html#precompiling
 [nunjucks-docs-configure]:https://mozilla.github.io/nunjucks/api.html#configure
 [nunjucks-docs-addglobal]:https://mozilla.github.io/nunjucks/api.html#addglobal
 [nunjucks-docs-addextension]:https://mozilla.github.io/nunjucks/api.html#addextension
 [nunjucks-docs-addfilter]:https://mozilla.github.io/nunjucks/api.html#addfilter
 [node-require-esm]: https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require
-[django-settings-staticfiles-dirs]: https://docs.djangoproject.com/en/1.11/ref/settings/#std:setting-STATICFILES_DIRS
+[django-settings-staticfiles-dirs]: https://docs.djangoproject.com/en/5.2/ref/settings/#std:setting-STATICFILES_DIRS
 
 [npm-image]:https://img.shields.io/npm/v/simple-nunjucks-loader.svg
 [npm-url]:http://npmjs.org/package/simple-nunjucks-loader
@@ -408,6 +425,5 @@ module.exports = asyncFilter;
 [coverage-url]:https://coveralls.io/github/ogonkov/nunjucks-loader?branch=master
 [node]: https://img.shields.io/node/v/simple-nunjucks-loader.svg
 [node-url]: https://nodejs.org
-[build-image]:https://github.com/ogonkov/nunjucks-loader/workflows/Tests/badge.svg?branch=master
+[build-image]:https://github.com/ogonkov/nunjucks-loader/actions/workflows/tests.yml/badge.svg?branch=master
 [build-url]:https://github.com/ogonkov/nunjucks-loader/actions?query=branch%3Amaster+workflow%3ATests
-[dependencies-image]:https://api.dependabot.com/badges/status?host=github&repo=ogonkov/nunjucks-loader
