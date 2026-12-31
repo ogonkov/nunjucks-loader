@@ -5,7 +5,6 @@ import {afterEach, describe, expect, jest, test} from '@jest/globals';
 
 import compiler from './compiler.js';
 import {createTestRegistry} from './registry.js';
-import {statsCompiler} from './stats-compiler.js';
 
 jest.setTimeout(30000);
 
@@ -125,13 +124,10 @@ describe('Advanced compilation', function() {
         await expect(firstRender).resolves.toBe(secondRender);
     });
 
-    test('should warn about an unsupported include expression', async function() {
-        const {stats} = await statsCompiler('fixtures/templates/unsupported-include.njk', loaderBaseOptions);
+    test('should fail compilation when an include path literal is not a string', async function() {
+        const output = compiler('fixtures/templates/unsupported-include.njk', loaderBaseOptions);
 
-        expect(stats.hasErrors()).toBe(false);
-        expect(stats.toJson().warnings).toContainEqual(expect.objectContaining({
-            message: expect.stringContaining('Unsupported template path expression')
-        }));
+        await expect(output).rejects.toThrow('ImportLiteral: value should be a string');
     });
 
     test('should fail compilation when a literal include is missing despite ignore missing', async function() {

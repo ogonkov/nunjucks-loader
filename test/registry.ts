@@ -71,7 +71,6 @@ export function createTestGroups(root: string) {
                 dynamicTemplates: 'fixtures/templates/dynamic.njk',
                 dynamicPropertyLookup: 'fixtures/templates/dynamic-property-lookup.njk',
                 dynamicFromImport: 'fixtures/templates/dynamic-from-import.njk',
-                unsupportedInclude: 'fixtures/templates/unsupported-include.njk',
             }
         },
         {
@@ -182,6 +181,7 @@ export function createTestGroups(root: string) {
             options: {},
             entry: {
                 nonStringAssetLiteral: 'fixtures/assets/non-string-literal.njk',
+                nonStringIncludeLiteral: 'fixtures/templates/unsupported-include.njk',
                 missingLiteralInclude: 'fixtures/templates/missing-literal-include.njk',
                 missingDynamicInclude: 'fixtures/templates/missing-dynamic-include.njk',
             }
