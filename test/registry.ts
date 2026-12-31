@@ -74,6 +74,13 @@ export function createTestGroups(root: string) {
             }
         },
         {
+            name: 'computedPathLookups',
+            options: {searchPaths: [fixture('templates/computed-path-lookups')], assetsPaths},
+            entry: {
+                computedPathLookups: 'fixtures/templates/computed-path-lookups.njk',
+            }
+        },
+        {
             name: 'overlappingDynamicIncludes',
             options: {searchPaths: [fixture('templates')]},
             entry: {

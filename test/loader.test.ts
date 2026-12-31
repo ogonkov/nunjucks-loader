@@ -87,6 +87,12 @@ describe('Advanced compilation', function() {
         await expect(output()).resolves.toMatchSnapshot();
     });
 
+    test('should render template and asset paths with computed lookups', async function() {
+        const output = await compiler('fixtures/templates/computed-path-lookups.njk', loaderBaseOptions);
+
+        await expect(output()).resolves.toMatchSnapshot();
+    });
+
     test('should render a macro imported with dynamic from import', async function() {
         const output = await compiler('fixtures/templates/dynamic-from-import.njk', loaderBaseOptions);
 

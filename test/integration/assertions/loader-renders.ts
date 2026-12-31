@@ -3,6 +3,7 @@ import asyncFiltersCJS from '#dist/cjs/asyncFilters.cjs';
 import builtinFiltersCJS from '#dist/cjs/builtinFilters.cjs';
 import builtinTagsCJS from '#dist/cjs/builtinTags.cjs';
 import childCJS from '#dist/cjs/child.cjs';
+import computedPathLookupsCJS from '#dist/cjs/computedPathLookups.cjs';
 import dynamicFromImportCJS from '#dist/cjs/dynamicFromImport.cjs';
 import dynamicPropertyLookupCJS from '#dist/cjs/dynamicPropertyLookup.cjs';
 import dynamicTemplatesCJS from '#dist/cjs/dynamicTemplates.cjs';
@@ -30,6 +31,7 @@ import asyncFiltersESM from '#dist/esm/asyncFilters.mjs';
 import builtinFiltersESM from '#dist/esm/builtinFilters.mjs';
 import builtinTagsESM from '#dist/esm/builtinTags.mjs';
 import childESM from '#dist/esm/child.mjs';
+import computedPathLookupsESM from '#dist/esm/computedPathLookups.mjs';
 import dynamicFromImportESM from '#dist/esm/dynamicFromImport.mjs';
 import dynamicPropertyLookupESM from '#dist/esm/dynamicPropertyLookup.mjs';
 import dynamicTemplatesESM from '#dist/esm/dynamicTemplates.mjs';
@@ -65,6 +67,7 @@ export const renders = {
     'fixtures/django_project/app_example/templates/main/main.njk': {cjs: nonRelativeCJS, esm: nonRelativeESM},
     'fixtures/templates/dynamic.njk': {cjs: dynamicTemplatesCJS, esm: dynamicTemplatesESM},
     'fixtures/templates/dynamic-property-lookup.njk': {cjs: dynamicPropertyLookupCJS, esm: dynamicPropertyLookupESM},
+    'fixtures/templates/computed-path-lookups.njk': {cjs: computedPathLookupsCJS, esm: computedPathLookupsESM},
     'fixtures/templates/dynamic-from-import.njk': {cjs: dynamicFromImportCJS, esm: dynamicFromImportESM},
     'fixtures/templates/overlapping-dynamic-includes.njk': {cjs: overlappingDynamicIncludesCJS, esm: overlappingDynamicIncludesESM},
     'fixtures/templates/reference-collision.njk': {cjs: templateReferenceCollisionCJS, esm: templateReferenceCollisionESM},
