@@ -21,9 +21,6 @@ export function getPathExpression(node: unknown) {
     }
 
     if (isLiteral(node)) {
-        if (typeof node.value !== 'string') {
-            return;
-        }
         value.addLiteral(node.value);
     }
 

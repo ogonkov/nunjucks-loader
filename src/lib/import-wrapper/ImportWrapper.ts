@@ -46,7 +46,7 @@ export class ImportWrapper {
         return this.push(...value.map((value) => new ImportSymbol(value)));
     }
 
-    addLiteral(...value: string[]) {
+    addLiteral(...value: unknown[]) {
         return this.push(...value.map((value) => new ImportLiteral(value)));
     }
 
