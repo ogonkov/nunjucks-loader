@@ -6,14 +6,18 @@ import {isLiteral} from './is-literal.js';
 export function getPathSymbol(node: unknown): string | undefined {
     const properties: string[] = [];
     while (node instanceof nunjucks.nodes.LookupVal) {
-        if (!isLiteral(node.val) || typeof node.val.value !== 'string') {
-            return;
+        const key = node.val;
+        if (isLiteral(key) && typeof key.value === 'string') {
+            properties.push(/^[A-Za-z_$][\w$]*$/.test(key.value)
+                ? `.${key.value}`
+                : `[${JSON.stringify(key.value)}]`);
+        } else {
+            const property = getPathSymbol(key);
+            if (property === undefined) {
+                return;
+            }
+            properties.push(`[${property}]`);
         }
-
-        const property = node.val.value;
-        properties.push(/^[A-Za-z_$][\w$]*$/.test(property)
-            ? `.${property}`
-            : `[${JSON.stringify(property)}]`);
         node = node.target;
     }
 

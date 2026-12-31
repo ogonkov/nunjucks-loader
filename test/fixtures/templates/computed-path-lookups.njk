@@ -1,0 +1,8 @@
+{% set index = 'main' -%}
+{% set alternate = {index: 'other'} -%}
+{% set templates = {main: 'first.njk', other: 'second'} -%}
+{% set assets = {main: 'foo/bar/dynamic-example-1.md', other: 'example-2'} -%}
+{% include templates[index] %}
+{% include templates[alternate.index] + '.njk' %}
+<p>{% static assets[index] %}</p>
+<p>{% static 'foo/bar/dynamic-' + assets[alternate.index] + '.md' %}</p>
