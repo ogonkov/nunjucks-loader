@@ -1,3 +1,6 @@
 {% set obj = { foo: { bar: 'example-1' }, 'foo-bar': { example: 'example-2' } } %}
 <p>{% static 'foo/bar/dynamic-' + obj.foo.bar + '.md' %}</p>
 <p>{% static 'foo/bar/dynamic-' + obj['foo-bar'].example + '.md' %}</p>
+{% set assets = ['foo/bar/dynamic-example-2.md', 'example-1'] %}
+<p>{% static assets[0] %}</p>
+<p>{% static 'foo/bar/dynamic-' + assets[1] + '.md' %}</p>

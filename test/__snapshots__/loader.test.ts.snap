@@ -199,6 +199,9 @@ exports[`Advanced compilation should render a dynamic include with a property lo
 
 <button>Property lookup</button>
 
+
+<button>Property lookup</button>
+
 "
 `;
 
@@ -255,12 +258,6 @@ exports[`Advanced compilation should render template and asset paths with comput
 
 <p>bundles/fixtures/django_project/app_example/static/foo/bar/dynamic-example-1.md</p>
 <p>bundles/fixtures/django_project/app_example/static/foo/bar/dynamic-example-2.md</p>
-<span>Second template</span>
-
-<span>First template</span>
-
-<p>bundles/fixtures/django_project/app_example/static/foo/bar/dynamic-example-2.md</p>
-<p>bundles/fixtures/django_project/app_example/static/foo/bar/dynamic-example-1.md</p>
 "
 `;
 

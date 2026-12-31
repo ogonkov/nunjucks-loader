@@ -2,3 +2,5 @@
 {% set text = 'Property lookup' %}
 {% include 'test/fixtures/but' + obj.foo.bar + '.njk' %}
 {% include 'test/fixtures/but' + obj['foo-bar'].example + '.njk' %}
+{% set names = ['ton'] %}
+{% include 'test/fixtures/but' + names[0] + '.njk' %}
