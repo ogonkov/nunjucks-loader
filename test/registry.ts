@@ -139,6 +139,8 @@ export function createTestGroups(root: string) {
             options: {extensions: {RemoteExtension: fixture('extensions/RemoteAsyncExtension.js')}},
             entry: {
                 asyncExtensions: 'fixtures/extensions/multiple.njk?async',
+                asyncExtensionsChild: 'fixtures/extensions/child.njk?async',
+                asyncExtensionsInclude: 'fixtures/extensions/include.njk?async',
             }
         },
         {

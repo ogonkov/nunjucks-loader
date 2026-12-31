@@ -12,7 +12,8 @@ function runtime(options: RuntimeOptions, {
     extensions = {},
     filters = {},
     templates: precompiled = {},
-    assets = {}
+    assets = {},
+    isAsync = false
 }: RuntimeDependencies) {
     if (options.jinjaCompat === true) {
         nunjucks.installJinjaCompat();
@@ -96,6 +97,7 @@ function runtime(options: RuntimeOptions, {
             return (
                 hasDynamicTemplates ||
                 options.isAsyncTemplate === true ||
+                isAsync === true ||
                 Object.values(filters).some(({async}) => async === true)
             );
         }
@@ -134,12 +136,18 @@ export function mergeDependencies(
         return {...merged};
     }
 
+    const isAsync = children.some(
+        child => child[TEMPLATE_METADATA].isAsync === true ||
+            child[TEMPLATE_METADATA].dependencies?.isAsync === true
+    );
+
     return {
         templates: mergeBucket(table => table.templates),
         globals: mergeBucket(table => table.globals),
         extensions: mergeBucket(table => table.extensions),
         filters: mergeBucket(table => table.filters),
-        assets: mergeBucket(table => table.assets)
+        assets: mergeBucket(table => table.assets),
+        ...(isAsync ? {isAsync: true} : {})
     };
 }
 
@@ -163,7 +171,15 @@ export function createTemplate(
         return nunjucks.render(name, templateContext);
     }
 
+    const metadata = {
+        precompiled,
+        dependencies,
+        get isAsync() {
+            return dependencies.isAsync === true || getOptions().isAsyncTemplate === true;
+        }
+    };
+
     return Object.assign(nunjucksTemplate, {
-        [TEMPLATE_METADATA]: {precompiled, dependencies}
+        [TEMPLATE_METADATA]: metadata
     });
 }

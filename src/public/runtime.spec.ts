@@ -1,5 +1,5 @@
 import {describe, expect, jest, test} from '@jest/globals';
-import {Environment, precompileString, type ContextBlock} from 'nunjucks';
+import {Environment, precompileString, type ContextBlock, type Extension} from 'nunjucks';
 
 import {createTemplate, mergeDependencies} from './runtime.js';
 import type {CompiledTemplate, RuntimeDependencies} from './types.js';
@@ -138,5 +138,58 @@ describe('createTemplate', function() {
         const tpl = createTemplate('foo.njk', precompiled, dependencies, () => ({}));
 
         await expect(tpl({name: 'Foo'})).resolves.toBe('FOO');
+    });
+
+    test('propagates async metadata across statically included descendants while keeping sync parents sync', async function() {
+        interface AsyncExtension extends Extension {
+            run(context: unknown, content: string, callback: (error: null, result: string) => void): void;
+        }
+        const asyncExt: AsyncExtension = {
+            tags: ['later'],
+            parse(parser, nodes) {
+                const token = parser.nextToken();
+                const args = parser.parseSignature(null, true);
+                parser.advanceAfterBlockEnd(typeof token?.value === 'string' ? token.value : undefined);
+                return new nodes.CallExtensionAsync(this, 'run', args);
+            },
+            run(_context, content, callback) {
+                queueMicrotask(() => callback(null, `Async: ${content}`));
+            }
+        };
+        const env = new Environment().addExtension('later', asyncExt);
+        const leafPrecompiled = compile('{% later "leaf" %}', env);
+        const leafDeps = mergeDependencies([], {
+            templates: {'leaf.njk': {path: 'leaf.njk', module: leafPrecompiled}},
+            extensions: {later: {module: asyncExt}}
+        });
+        const leaf = createTemplate('leaf.njk', leafPrecompiled, leafDeps, () => ({isAsyncTemplate: true}));
+
+        const middlePrecompiled = compile('{% include "leaf.njk" %}', env);
+        const middleDeps = mergeDependencies([leaf], {
+            templates: {'middle.njk': {path: 'middle.njk', module: middlePrecompiled}}
+        });
+        const middle = createTemplate('middle.njk', middlePrecompiled, middleDeps, () => ({isAsyncTemplate: false}));
+
+        const topPrecompiled = compile('{% include "middle.njk" %}', env);
+        const topDeps = mergeDependencies([middle], {
+            templates: {'top.njk': {path: 'top.njk', module: topPrecompiled}}
+        });
+        const top = createTemplate('top.njk', topPrecompiled, topDeps, () => ({isAsyncTemplate: false}));
+
+        await expect(middle()).resolves.toBe('Async: leaf');
+        await expect(top()).resolves.toBe('Async: leaf');
+
+        const syncChildPrecompiled = compile('Sync child');
+        const syncChildDeps = mergeDependencies([], {
+            templates: {'sync-child.njk': {path: 'sync-child.njk', module: syncChildPrecompiled}}
+        });
+        const syncChild = createTemplate('sync-child.njk', syncChildPrecompiled, syncChildDeps, () => ({isAsyncTemplate: false}));
+        const syncParentPrecompiled = compile('{% include "sync-child.njk" %}');
+        const syncParentDeps = mergeDependencies([syncChild], {
+            templates: {'sync-parent.njk': {path: 'sync-parent.njk', module: syncParentPrecompiled}}
+        });
+        const syncParent = createTemplate('sync-parent.njk', syncParentPrecompiled, syncParentDeps, () => ({isAsyncTemplate: false}));
+
+        expect(syncParent()).toBe('Sync child');
     });
 });

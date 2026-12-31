@@ -12,6 +12,7 @@ export interface CompiledTemplateModule {
     [TEMPLATE_METADATA]: {
         precompiled: CompiledTemplate;
         dependencies: RuntimeDependencies;
+        isAsync?: boolean;
     };
 }
 
@@ -54,6 +55,7 @@ export interface RuntimeDependencies {
     extensions?: Record<string, RuntimeAddon<Extension>>;
     filters?: Record<string, RuntimeFilter>;
     templates?: PrecompiledTemplates;
+    isAsync?: boolean;
 }
 
 export interface LocalDependencies extends Pick<RuntimeDependencies, 'assets' | 'globals' | 'templates'> {

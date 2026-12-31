@@ -199,6 +199,33 @@ describe('Advanced compilation', function() {
             await expect(asyncRender).resolves.toMatchSnapshot();
 
         });
+
+        test('should compile static include whose child uses an async extension', async function() {
+            const output = await compiler('fixtures/extensions/include.njk?async', loaderBaseOptions);
+
+            jest.useFakeTimers();
+
+            const asyncRender = output();
+
+            jest.runAllTimers();
+
+            await expect(asyncRender).resolves.toContain('<div id="el100500">(async):');
+        });
+
+        test('should compile inherited template whose parent uses an async extension', async function() {
+            const output = await compiler('fixtures/extensions/child.njk?async', loaderBaseOptions);
+
+            jest.useFakeTimers();
+
+            const asyncRender = output();
+
+            jest.runAllTimers();
+
+            const result = await asyncRender;
+
+            expect(result).toContain('<div id="el100500">(async):');
+            expect(result).toContain('<p>Child template for custom tag check</p>');
+        });
     });
 
     describe('filters', function() {
