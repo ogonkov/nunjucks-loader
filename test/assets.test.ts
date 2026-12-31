@@ -12,7 +12,7 @@ describe('Assets', function() {
     test('should fail compilation when a static asset path literal is not a string', async function() {
         const output = compiler('fixtures/assets/non-string-literal.njk', loaderOptions);
 
-        await expect(output).rejects.toThrow('Static asset path literal must be a string');
+        await expect(output).rejects.toThrow('ImportLiteral: value should be a string');
     });
 
     test('should load static assets', async function() {
