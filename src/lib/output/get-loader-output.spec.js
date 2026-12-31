@@ -2,14 +2,15 @@ import {isAbsolute, relative, resolve, sep} from 'path';
 
 import {expect, it} from '@jest/globals';
 
-import {AddonWrapper} from '../src/lib/addons-wrapper/AddonWrapper.js';
-import {FilterWrapper} from '../src/lib/addons-wrapper/FilterWrapper.js';
-import {ImportWrapper} from '../src/lib/import-wrapper/ImportWrapper.js';
-import {getLoaderOutput} from '../src/lib/output/get-loader-output.js';
-import {getTemplateImports} from '../src/lib/output/get-template-imports.js';
+import {AddonWrapper} from '../addons-wrapper/AddonWrapper.js';
+import {FilterWrapper} from '../addons-wrapper/FilterWrapper.js';
+import {ImportWrapper} from '../import-wrapper/ImportWrapper.js';
+
+import {getLoaderOutput} from './get-loader-output.js';
+import {getTemplateImports} from './get-template-imports.js';
 
 const loaderContext = {
-    context: resolve(__dirname, '..'),
+    context: resolve(__dirname, '../../..'),
     utils: {
         contextify(context, request) {
             return isAbsolute(request) ? `./${relative(context, request).split(sep).join('/')}` : request;
