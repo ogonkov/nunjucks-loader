@@ -1,6 +1,5 @@
 import {getModule} from '../../public/utils/get-module.js';
-import {IMPORTS_PREFIX, TEMPLATE_DEPENDENCIES} from '../constants.js';
-import {getModuleOutput} from '../output/get-module-output.js';
+import {IMPORTS_PREFIX} from '../constants.js';
 import {getImportStr} from '../utils/get-import-str.js';
 import {stringifyRequest} from '../utils/stringify-request.js';
 import {toVar} from '../utils/to-var.js';
@@ -88,11 +87,5 @@ export class AddonWrapper {
             stringifyRequest(this.#loaderContext, this.#importPath),
             this.#es
         )(this.importVar);
-    }
-
-    get dependencyInject() {
-        return `${TEMPLATE_DEPENDENCIES}.${this.#type}['${this.#name}'] = {
-            module: ${getModuleOutput(this.importVar)}
-        };`;
     }
 }

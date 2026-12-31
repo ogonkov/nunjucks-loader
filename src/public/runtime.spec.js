@@ -1,12 +1,11 @@
 import {describe, expect, jest, test} from '@jest/globals';
 import {Environment, precompileString} from 'nunjucks';
 
-import runtime from './runtime.js';
+import {createTemplate, mergeDependencies} from './runtime.js';
 
-function compile(template) {
-    const environment = new Environment();
+function compile(template, env = new Environment()) {
     const source = precompileString(template, {
-        env: environment,
+        env,
         name: 'template.njk',
         wrapper: templates => templates[0].template
     });
@@ -14,8 +13,41 @@ function compile(template) {
     return new Function(source)();
 }
 
-describe('render', function() {
-    test.each([false, true])('should render a static template (dynamic templates: %s)', async function(dynamicTemplates) {
+test('merges later child dependencies and then local entries without mutating the children', function() {
+    const first = {globals: {inherited: {module: 1}, local: {module: 1}}};
+    const second = {globals: {inherited: {module: 2}, local: {module: 2}}};
+    const precompiled = compile('');
+
+    const merged = mergeDependencies([
+        createTemplate('first.njk', precompiled, first, () => ({})),
+        createTemplate('second.njk', precompiled, second, () => ({}))
+    ], {globals: {local: {module: 3}}});
+
+    expect(merged.globals).toEqual({inherited: {module: 2}, local: {module: 3}});
+    expect(first.globals.inherited.module).toBe(1);
+    expect(second.globals.local.module).toBe(2);
+});
+
+test('unwraps local addon exports once and preserves filter async metadata', function() {
+    const value = {default: 'nested'};
+    const falsyDefault = {default: false};
+    const filter = (input) => input;
+    const childDependencies = mergeDependencies([], {globals: {inherited: {module: {default: value}}}});
+    const child = createTemplate('child.njk', compile(''), childDependencies, () => ({}));
+
+    const merged = mergeDependencies([child], {
+        globals: {local: {module: {default: value}}, falsyDefault: {module: falsyDefault}},
+        filters: {filter: {module: {default: filter}, async: true}}
+    });
+
+    expect(merged.globals.inherited.module).toBe(value);
+    expect(merged.globals.local.module).toBe(value);
+    expect(merged.globals.falsyDefault.module).toBe(falsyDefault);
+    expect(merged.filters.filter).toEqual({module: filter, async: true});
+});
+
+describe('createTemplate', function() {
+    test.each([false, true])('renders a static template synchronously or asynchronously when requested (dynamic templates: %s)', async function(dynamicTemplates) {
         const contextSpy = jest.fn();
 
         const precompiled = {
@@ -25,29 +57,22 @@ describe('render', function() {
                 cb(null, 'Foo');
             }
         };
-        const tpl = runtime({dynamicTemplates}, {
-            globals: undefined,
-            extensions: undefined,
-            filters: undefined,
+        const dependencies = {
             templates: {
                 'foo.njk': {
                     path: 'foo.njk',
                     module: precompiled
                 }
             }
-        });
+        };
+        const tpl = createTemplate('foo.njk', precompiled, dependencies, () => ({dynamicTemplates}));
+        const asyncTpl = createTemplate('foo.njk', precompiled, dependencies, () => ({dynamicTemplates, isAsyncTemplate: true}));
+        const context = {username: 'Joe Doe'};
 
-        expect(tpl.render('foo.njk', {
-            username: 'Joe Doe'
-        })).toBe('Foo');
-        expect(tpl.isAsync()).toBe(false);
-        await expect(tpl.renderAsync('foo.njk', {username: 'Joe Doe'})).resolves.toBe('Foo');
-        await expect(tpl.renderAsync('missing.njk')).rejects.toThrow('template not found');
-        expect(contextSpy).toHaveBeenCalledWith(
-            expect.objectContaining({
-                username: 'Joe Doe'
-            })
-        );
+        expect(tpl(context)).toBe('Foo');
+        await expect(asyncTpl(context)).resolves.toBe('Foo');
+        expect(contextSpy).toHaveBeenNthCalledWith(1, expect.objectContaining(context));
+        expect(contextSpy).toHaveBeenNthCalledWith(2, expect.objectContaining(context));
     });
 
     test.each([
@@ -55,7 +80,9 @@ describe('render', function() {
         ['true', {checkAddons: true}, '0,1 / HELLO'],
         ['false', {checkAddons: false}, 'custom range / custom:hello']
     ])('registers globals and filters when checkAddons is %s', function(_label, options, expected) {
-        const tpl = runtime(options, {
+        const name = 'foo.njk';
+        const precompiled = compile('{{ range(2) }} / {{ "hello" | upper }}');
+        const tpl = createTemplate(name, precompiled, {
             globals: {
                 range: {module: () => 'custom range'}
             },
@@ -63,53 +90,51 @@ describe('render', function() {
                 upper: {module: value => `custom:${value}`}
             },
             templates: {
-                'foo.njk': {
-                    path: 'foo.njk',
-                    module: compile('{{ range(2) }} / {{ "hello" | upper }}')
-                }
+                [name]: {path: name, module: precompiled}
             }
-        });
+        }, () => options);
 
-        expect(tpl.render('foo.njk')).toBe(expected);
+        expect(tpl()).toBe(expected);
     });
 
     test.each([
         [true, 'initial'],
         [false, 'loaded']
     ])('registers extensions from lazy dependencies when checkAddons is %s', async function(checkAddons, expected) {
-        const tpl = runtime({dynamicTemplates: true, checkAddons}, {
+        const name = 'foo.njk';
+        const precompiled = compile('{% include "partials/example.njk" %}');
+        const child = {
+            root(env, context, frame, runtime, cb) {
+                cb(null, env.getExtension('Example').value);
+            }
+        };
+        const loadChild = () => createTemplate('partials/example.njk', child, {
+            extensions: {
+                Example: {module: {value: 'loaded'}}
+            }
+        }, () => ({}));
+        const tpl = createTemplate(name, precompiled, {
             extensions: {
                 Example: {module: {value: 'initial'}}
             },
             templates: {
+                [name]: {path: name, module: precompiled},
                 dynamic: {
                     path: /^partials\/(.+)\.njk$/,
-                    module: () => ({
-                        __nunjucks_precompiled_template__: {
-                            root(env, context, frame, runtime, cb) {
-                                cb(null, env.getExtension('Example').value);
-                            }
-                        },
-                        __nunjucks_module_dependencies__: {
-                            extensions: {
-                                Example: {module: {value: 'loaded'}}
-                            }
-                        }
-                    })
+                    module: loadChild
                 }
             }
-        });
+        }, () => ({dynamicTemplates: true, checkAddons}));
 
-        await expect(tpl.renderAsync('partials/example.njk')).resolves.toBe(expected);
+        await expect(tpl()).resolves.toBe(expected);
     });
-});
 
-describe('isAsync', function() {
-    test.each([false, true])('renders a dynamic entry (default export: %s)', async function(hasDefault) {
+    test.each([false, true])('renders a dynamic include (default export: %s)', async function(hasDefault) {
         const loadPartial = jest.fn((directory, name) => {
-            const template = {
-                __nunjucks_precompiled_template__: compile('{{ directory }}/{{ name | uppercase }}'),
-                __nunjucks_module_dependencies__: {
+            const template = createTemplate(
+                `partials/${directory}/${name}.njk`,
+                compile('{{ directory }}/{{ name | uppercase }}'),
+                {
                     globals: {
                         directory: {module: directory},
                         name: {module: name}
@@ -119,14 +144,20 @@ describe('isAsync', function() {
                             module: (value) => value.toUpperCase()
                         }
                     }
-                }
-            };
+                },
+                () => ({})
+            );
             return hasDefault ? Promise.resolve({default: template}) : template;
         });
-        const tpl = runtime({dynamicTemplates: true}, {
+        const precompiled = compile('{% include partial or "plain.njk" %}');
+        const tpl = createTemplate('foo.njk', precompiled, {
             templates: {
                 'foo.njk': {
                     path: 'foo.njk',
+                    module: precompiled
+                },
+                'plain.njk': {
+                    path: 'plain.njk',
                     module: compile('Foo')
                 },
                 dynamic: {
@@ -134,48 +165,49 @@ describe('isAsync', function() {
                     module: loadPartial
                 }
             }
-        });
+        }, () => ({dynamicTemplates: true}));
 
-        expect(tpl.isAsync()).toBe(true);
-        await expect(tpl.renderAsync('foo.njk')).resolves.toBe('Foo');
-        await expect(tpl.renderAsync('partials/nav/header.njk')).resolves.toBe('nav/HEADER');
+        await expect(tpl()).resolves.toBe('Foo');
+        await expect(tpl({partial: 'partials/nav/header.njk'})).resolves.toBe('nav/HEADER');
         expect(loadPartial).toHaveBeenCalledWith('nav', 'header');
-        await expect(tpl.renderAsync('missing.njk')).rejects.toThrow('template not found');
+        await expect(tpl({partial: 'missing.njk'})).rejects.toThrow('template not found');
     });
 
     test('keeps rendering synchronous when lazy template metadata is present and the feature is disabled', function() {
+        const name = 'foo.njk';
+        const precompiled = compile('Foo');
         const loadPartial = jest.fn();
-        const tpl = runtime({}, {
+        const tpl = createTemplate(name, precompiled, {
             templates: {
-                'foo.njk': {
-                    path: 'foo.njk',
-                    module: compile('Foo')
-                },
+                [name]: {path: name, module: precompiled},
                 dynamic: {
                     path: /^partials\/(.+)\.njk$/,
                     module: loadPartial
                 }
             }
-        });
+        }, () => ({}));
 
-        expect(tpl.isAsync()).toBe(false);
-        expect(tpl.render('foo.njk')).toBe('Foo');
+        expect(tpl()).toBe('Foo');
         expect(loadPartial).not.toHaveBeenCalled();
     });
 
-    test('should return true with async filters', function() {
-        const tpl = runtime({}, {
-            globals: undefined,
-            extensions: undefined,
-            templates: undefined,
+    test('returns a promise when rendering with an async filter', async function() {
+        const filter = (value, callback) => {
+            setImmediate(() => callback(null, value.toUpperCase()));
+        };
+        const env = new Environment().addFilter('uppercase', filter, true);
+        const precompiled = compile('{{ name | uppercase }}', env);
+        const dependencies = {
+            templates: {'foo.njk': {path: 'foo.njk', module: precompiled}},
             filters: {
-                foo: {
+                uppercase: {
                     async: true,
-                    module: (value) => value
+                    module: filter
                 }
             }
-        });
+        };
+        const tpl = createTemplate('foo.njk', precompiled, dependencies, () => ({}));
 
-        expect(tpl.isAsync()).toBe(true);
+        await expect(tpl({name: 'Foo'})).resolves.toBe('FOO');
     });
 });

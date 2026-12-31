@@ -3,7 +3,7 @@ import {getImportStr} from '../utils/get-import-str.js';
 import {stringifyRequest} from '../utils/stringify-request.js';
 
 
-export function getDynamicImport(loaderContext, assetPath, assetImport, {
+export function getDynamicImport(loaderContext, assetImport, {
     esModule,
     importVar
 } = {}) {

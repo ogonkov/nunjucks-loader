@@ -1,18 +1,9 @@
-import {TEMPLATE_DEPENDENCIES} from '../constants.js';
-
-
-export function getDynamicMeta(assetPath, assetImport, {
-    metaKey,
+export function getDynamicMeta(assetPath, {
     importVar,
     depsKey
 }) {
-    const isDynamicImport = assetImport.isDynamic();
+    const isDynamicImport = assetPath.isDynamic();
+    const path = isDynamicImport ? assetPath.toRegExp().toString() : JSON.stringify(assetPath.toString());
 
-    return `${TEMPLATE_DEPENDENCIES}.${metaKey}['${depsKey}'] = {
-        path: ${isDynamicImport ?
-            assetPath.toRegExp().toString() :
-            JSON.stringify(assetPath.toString())
-        },
-        module: ${importVar}
-    };`
+    return `${JSON.stringify(depsKey)}: {path: ${path}, module: ${importVar}}`;
 }

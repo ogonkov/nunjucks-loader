@@ -1,10 +1,9 @@
-import {getAssets} from '../ast/get-assets.js';
-import {getTemplatesImports} from '../ast/get-templates-imports.js';
+import {AddonWrapper} from '../addons-wrapper/AddonWrapper.js';
 import {getUsedExtensions} from '../ast/get-used-extensions.js';
 import {getUsedFilters} from '../ast/get-used-filters.js';
 import {getUsedGlobals} from '../ast/get-used-globals.js';
 
-import {getAddonsMeta} from './get-addons-meta.js';
+import {indexAddonPaths} from './index-addon-paths.js';
 
 /**
  * @typedef {Object} NunjucksOptions
@@ -16,63 +15,37 @@ import {getAddonsMeta} from './get-addons-meta.js';
  * @property {string}                  [templatesPath]
  */
 
-
-/**
- * @typedef {Object} TemplatePossiblePaths
- * @property {string}   name
- * @property {string[]} paths
- */
-
-/**
- * @typedef {Object} PrecompiledDependencyLink
- * @property {string} originalName Name as it appear in template
- * @property {string} fullPath     Resolved absolute path
- */
-
-/**
- * @typedef {Object} PrecompiledDependency
- * @property {string}                      precompiled
- * @property {PrecompiledDependencyLink[]} dependencies
- */
-
-/**
- * @param {Object} loaderContext
- * @param {nunjucks.nodes.Root} nodes
- * @param {InstancesList} extensions
- * @param {InstancesList} filters
- * @param {Object} loaderOptions
- * @returns {Promise<Object>}
- */
-export async function getUsedDependencies(
+export function getUsedDependencies(
     loaderContext,
-    nodes,
+    metadata,
     extensions,
     filters,
     loaderOptions
 ) {
     const {
-        searchPaths,
-        assetsPaths,
         globals,
-        esModule,
-        dynamicTemplates
+        esModule
     } = loaderOptions;
 
-    const [templates, assets, _globals] = await Promise.all([
-        getTemplatesImports(loaderContext, nodes, searchPaths, dynamicTemplates),
-        getAssets(nodes, assetsPaths),
-        getAddonsMeta(globals, {
-            es: esModule,
-            type: 'globals',
-            loaderContext
-        })
-    ]);
+    const {
+        globalCallNames,
+        filterNames,
+        extensionReferences
+    } = metadata;
+
+    const indexedGlobals = indexAddonPaths(globals);
+    const usedGlobalNames = getUsedGlobals(globalCallNames, indexedGlobals);
+    const globalWrappers = usedGlobalNames.map(name => new AddonWrapper({
+        name,
+        importPath: indexedGlobals.items[name],
+        es: esModule,
+        type: 'globals',
+        loaderContext
+    }));
 
     return {
-        templates,
-        globals: getUsedGlobals(nodes, _globals),
-        extensions: getUsedExtensions(nodes, extensions),
-        filters: getUsedFilters(nodes, filters),
-        assets
+        globals: globalWrappers,
+        extensions: getUsedExtensions(extensionReferences, extensions),
+        filters: getUsedFilters(filterNames, filters)
     };
 }
