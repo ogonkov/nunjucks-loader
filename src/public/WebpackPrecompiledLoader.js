@@ -1,3 +1,4 @@
+import {TEMPLATE_METADATA} from './template-metadata.js';
 import {findPathDescriptor} from './utils/find-path-descriptor.js';
 import {getModule} from './utils/get-module.js';
 import {getRegexMatches} from './utils/get-regex-matches.js';
@@ -94,11 +95,11 @@ export class AsyncWebpackPrecompiledLoader extends BasePrecompiledLoader {
 
         const captures = typeof path === 'string' ? [] : getRegexMatches(name, path);
         Promise.resolve().then(() => templateModule(...captures)).then(template => {
-            const {__nunjucks_precompiled_template__, __nunjucks_module_dependencies__} = getModule(template);
-            if (__nunjucks_module_dependencies__) {
-                this.#registerDependencies(__nunjucks_module_dependencies__);
+            const {precompiled, dependencies} = getModule(template)[TEMPLATE_METADATA];
+            if (dependencies) {
+                this.#registerDependencies(dependencies);
             }
-            return toSource(name, __nunjucks_precompiled_template__);
+            return toSource(name, precompiled);
         }).then(
             source => callback(null, source),
             error => callback(error instanceof Error ? error : new Error(String(error)), null)

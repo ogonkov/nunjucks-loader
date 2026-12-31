@@ -1,18 +1,16 @@
-import nunjucks from 'nunjucks';
-
-import {getUsagesOf} from './get-usages-of.js';
-
 /**
- * @template TNode
- * @param {nunjucks.nodes.Root} nodes
- * @param {Array[]}             instances
- * @returns {TNode[]}
+ * Match extension references in first-use order, keeping one addon per name.
  */
-export function getUsedExtensions(nodes, instances) {
-    return getUsagesOf(nunjucks.nodes.CallExtension, nodes)(
-        instances, ({extName}) => (({name, instance}) => {
-            // Sometime `extName` is instance of custom tag
-            return name === extName || instance === extName
-        })
+export function getUsedExtensions(references, instances) {
+    return (
+        references
+            .map(extName => instances.find(({name, instance}) => {
+                // Sometimes `extName` is an instance of a custom tag.
+                return name === extName || instance === extName;
+            }))
+            .filter((addon) => Boolean(addon))
+            .filter(({name: addonName}, i, list) => (
+                i === list.findIndex(({name}) => addonName === name)
+            ))
     );
 }

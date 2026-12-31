@@ -6,7 +6,8 @@
   "files": [
     "lib",
     "public",
-    "types"
+    "types",
+    "!**/*.snap"
   ],
   "scripts": {
     "build:cjs": "babel src --env-name cjs --out-dir=. --copy-files --no-copy-ignored --ignore \"src/**/*.spec.js\"",

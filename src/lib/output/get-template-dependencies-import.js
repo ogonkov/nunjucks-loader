@@ -1,4 +1,4 @@
-import {IMPORTS_PREFIX, TEMPLATE_DEPENDENCIES} from '../constants.js';
+import {IMPORTS_PREFIX} from '../constants.js';
 import {getImportStr} from '../utils/get-import-str.js';
 import {stringifyRequest} from '../utils/stringify-request.js';
 import {toVar} from '../utils/to-var.js';
@@ -6,94 +6,27 @@ import {toVar} from '../utils/to-var.js';
 import {getDynamicImport} from './get-dynamic-import.js';
 import {getDynamicMeta} from './get-dynamic-meta.js';
 
-function getAssignments(assignments) {
-    if (assignments === '') {
-        return '{};';
-    }
-
-    return `{${assignments}};`;
-}
-
-function joinAssignments(assignment, importVar, key) {
-    return [
-        assignment[key],
-        `...${importVar}.${TEMPLATE_DEPENDENCIES}.${key}`
-    ].filter(Boolean).join(',\n');
-}
-
-function getImports(imports, assignments) {
-    return `
-    const ${TEMPLATE_DEPENDENCIES} = {};
-    ${imports}
-    ${TEMPLATE_DEPENDENCIES}.templates = ${getAssignments(assignments.templates)}
-    ${TEMPLATE_DEPENDENCIES}.globals = ${getAssignments(assignments.globals)}
-    ${TEMPLATE_DEPENDENCIES}.extensions = ${getAssignments(assignments.extensions)}
-    ${TEMPLATE_DEPENDENCIES}.filters = ${getAssignments(assignments.filters)}
-    ${TEMPLATE_DEPENDENCIES}.assets = ${getAssignments(assignments.assets)}
-    `;
-}
-
-function foldDependenciesToImports(
+export function getTemplateDependenciesImport(
     loaderContext,
     esModule,
-    [imports, assignment],
-    [, fullPath],
+    {original: path, resolved: fullPath},
     i
 ) {
-    const path = stringifyRequest(loaderContext, fullPath.toString());
-    const importVar = toVar(`${IMPORTS_PREFIX}_dep_${i}`);
-    const join = joinAssignments.bind(null, assignment, importVar);
+    if (!fullPath.isDynamic()) {
+        const request = stringifyRequest(loaderContext, fullPath.toString());
+        const importVar = toVar(`${IMPORTS_PREFIX}_dep_${i}`);
 
-    return [
-        `
-        ${imports}
-        ${getImportStr(path, esModule)(importVar)}
-        `,
-        {
-            templates: join('templates'),
-            globals: join('globals'),
-            extensions: join('extensions'),
-            filters: join('filters'),
-            assets: join('assets')
-        }
-    ];
-}
+        return {
+            declaration: getImportStr(request, esModule)(importVar),
+            childTemplate: importVar
+        };
+    }
 
-/**
- * Import nested templates dependencies
- *
- * @example
- *     var __nunjucks_module_dependencies__ = {}
- *     import dep0 from './nested-template.njk';
- *     __nunjucks_module_dependencies__.templates = {
- *         ...dep0.__nunjucks_module_dependencies__.templates
- *     };
- *
- * @param {Object} loaderContext
- * @param {boolean} esModule
- * @param {Array<string[]>} dependencies
- * @returns {string}
- */
-export function getTemplateDependenciesImport(loaderContext, esModule, dependencies) {
-    const staticDependencies = dependencies.filter(([, fullPath]) => !fullPath.isDynamic());
-    const dynamicDependencies = dependencies.filter(([, fullPath]) => fullPath.isDynamic());
-    const staticImports = getImports(
-        ...staticDependencies.reduce(foldDependenciesToImports.bind(null, loaderContext, esModule), ['', {
-            templates: '',
-            globals: '',
-            extensions: '',
-            filters: '',
-            assets: ''
-        }])
-    );
-    const dynamicImports = dynamicDependencies.map(([path, fullPath]) => {
-        const depsKey = path.getHash();
-        const importVar = toVar(`${IMPORTS_PREFIX}_dynamic_dep_${depsKey}`);
-        return `
-            ${getDynamicImport(loaderContext, path, fullPath, {esModule, importVar})}
-            ${getDynamicMeta(path, fullPath, {metaKey: 'templates', importVar, depsKey})}
-        `;
-    }).join('');
+    const depsKey = path.getHash();
+    const importVar = toVar(`${IMPORTS_PREFIX}_dynamic_dep_${depsKey}`);
 
-    return staticImports + dynamicImports;
+    return {
+        declaration: getDynamicImport(loaderContext, fullPath, {esModule, importVar}),
+        entry: getDynamicMeta(path, {importVar, depsKey})
+    };
 }
