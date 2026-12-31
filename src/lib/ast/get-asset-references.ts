@@ -4,6 +4,7 @@ import {StaticExtension} from '../../public/static-extension/StaticExtension.js'
 
 import {getNodesValues} from './get-nodes-values.js';
 import {getPathExpression} from './get-path-expression.js';
+import {isLiteral} from './is-literal.js';
 
 function isExtension(node: NodeType, ExtensionClass: Function) {
     return 'extName' in node ? (
@@ -18,6 +19,10 @@ function getNodeValue(node: nunjucks.nodes.CallExtensionAsync) {
     }
 
     const [asset] = node.args.children;
+
+    if (isLiteral(asset) && typeof asset.value !== 'string') {
+        throw new TypeError('Static asset path literal must be a string');
+    }
 
     return getPathExpression(asset);
 }

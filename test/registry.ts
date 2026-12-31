@@ -181,6 +181,7 @@ export function createTestGroups(root: string) {
             name: 'compilationFailures',
             options: {},
             entry: {
+                nonStringAssetLiteral: 'fixtures/assets/non-string-literal.njk',
                 missingLiteralInclude: 'fixtures/templates/missing-literal-include.njk',
                 missingDynamicInclude: 'fixtures/templates/missing-dynamic-include.njk',
             }
